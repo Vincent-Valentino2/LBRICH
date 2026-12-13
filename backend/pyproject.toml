@@ -1,0 +1,31 @@
+[project]
+name = "lbrich-backend"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Vincent-Valentino2", email = "vincent.valentino@students.mikroskil.ac.id" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "certifi>=2026.11.20",
+    "edge-tts>=7.4.2",
+    "fastapi>=0.166.0",
+    "google-api-python-client>=2.204.0",
+    "google-auth>=2.63.4",
+    "google-auth-oauthlib>=1.5.0",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "playwright>=1.65.3",
+    "pydantic-settings>=2.16.4",
+    "python-multipart>=0.0.34",
+    "scipy>=1.18.1",
+    "sqlalchemy>=2.1.10",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+lbrich-backend = "lbrich_backend:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

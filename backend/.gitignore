@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.db
+*.db-shm
+*.db-wal
+media/
+.flow-profile/
+.env
+secrets/

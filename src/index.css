@@ -1,0 +1,160 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    /* Creator Pop — light */
+    --background: #f5f9fa;
+    --foreground: #1d1f20;
+    --card: #ffffff;
+    --card-foreground: #1d1f20;
+    --popover: #ffffff;
+    --popover-foreground: #1d1f20;
+    --primary: #6c4df7;
+    --primary-foreground: #ffffff;
+    --secondary: #eef4f6;
+    --secondary-foreground: #1d1f20;
+    --muted: #eef4f6;
+    --muted-foreground: #595e5e;
+    --accent: #f1edff;
+    --accent-foreground: #4b2fd6;
+    --destructive: #e5114f;
+    --border: #dfe5e7;
+    --input: #dfe5e7;
+    --ring: #6c4df7;
+    --chart-1: #6c4df7;
+    --chart-2: #00b8e6;
+    --chart-3: #2fd99a;
+    --chart-4: #f9a83f;
+    --chart-5: #ff1476;
+    --radius: 1rem;
+    --sidebar: #e9eff2;
+    --sidebar-foreground: #1d1f20;
+    --sidebar-primary: #6c4df7;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #ffffff;
+    --sidebar-accent-foreground: #6c4df7;
+    --sidebar-border: transparent;
+    --sidebar-ring: #6c4df7;
+}
+
+.dark {
+    /* Creator Pop — dark */
+    --background: #0e0e13;
+    --foreground: #f5f9fa;
+    --card: #17171f;
+    --card-foreground: #f5f9fa;
+    --popover: #1c1c26;
+    --popover-foreground: #f5f9fa;
+    --primary: #7c63ff;
+    --primary-foreground: #ffffff;
+    --secondary: #22222d;
+    --secondary-foreground: #f5f9fa;
+    --muted: #1e1e28;
+    --muted-foreground: #9fa5a7;
+    --accent: #2a2540;
+    --accent-foreground: #c9bdff;
+    --destructive: #ff4d7d;
+    --border: #2a2a36;
+    --input: #2f2f3c;
+    --ring: #7c63ff;
+    --chart-1: #8b75ff;
+    --chart-2: #00d0ff;
+    --chart-3: #5bf6bb;
+    --chart-4: #ffdd33;
+    --chart-5: #ff1476;
+    --sidebar: #08080b;
+    --sidebar-foreground: #f5f9fa;
+    --sidebar-primary: #7c63ff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #17171f;
+    --sidebar-accent-foreground: #c9bdff;
+    --sidebar-border: transparent;
+    --sidebar-ring: #7c63ff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+  h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"] {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+}
+/* ---------- Lo-Fi scene animations ---------- */
+@keyframes lofi-fall {
+  from { transform: translate3d(0, -10%, 0); }
+  to { transform: translate3d(var(--drift, 0px), 110cqh, 0); }
+}
+@keyframes lofi-twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+@keyframes lofi-float {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 20px), -60cqh, 0); opacity: 0; }
+}
+@keyframes lofi-bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+@keyframes lofi-wave {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lofi-anim * { animation: none !important; }
+}

@@ -1,0 +1,425 @@
+{
+  "format": "cinematic",
+  "version": 1,
+  "title": "Cure (1997) — The Detective Who Needed a Reason",
+  "subtitle": "The full story, told from inside Detective Takabe's head",
+  "film": { "title": "Cure", "year": 1997, "director": "Kiyoshi Kurosawa", "tmdb_query": "Cure 1997" },
+  "spoilers": "full",
+  "pov": "takabe",
+  "notes": "A shot with `fx` is made by the free effects engine (light, flame, smoke, film) instead of Veo. Narration is original writing: no lines are transcribed or translated from the film. Characters are drawn from the text designs below only, not from the actors. Violence is implied, never shown. Each shot's `dur` is a target; the edit re-times shots to the narration's word timings, and a `cue` word is where the shot cuts in.",
+
+  "voice": { "engine": "edge", "id": "en-US-AndrewNeural", "rate": "-10%", "pitch": "-2Hz", "upgrade": "ElevenLabs: low, dry, close-mic male" },
+
+  "look": {
+    "aspect": "16:9",
+    "letterbox": "2.39",
+    "grade": "cold-green",
+    "grain": 0.35,
+    "subtitles": "small, bottom, white, no pops",
+    "style": "1990s Tokyo, 35mm film still, muted green-grey fluorescent light, heavy shadows, static wide composition, shallow depth only on close-ups, film grain, desaturated, no text, no gore"
+  },
+
+  "bible": {
+    "logline": "A detective who has always found the reason gets a string of murders that have none, and the man responsible keeps asking him the one question he can't answer: who are you?",
+    "pov_rule": "We only see what Takabe sees or is told. The one exception is the last two scenes, where he is no longer the man we started with.",
+    "voice_rule": "Close third person ('Takabe...'). First person ('I') only in the cold open and the outro: the switch is the hint.",
+    "never_learns": [
+      "Whether Mamiya chose him or simply found him",
+      "Whether what he hears on the old recording changes him, or only gives him permission"
+    ],
+    "motifs": {
+      "flame": "Mamiya's lighter. The only warm colour in the film.",
+      "water": "A spilled glass running across a table; puddles in the abandoned building.",
+      "x": "Two strokes. Never shown on skin: only as a drawn mark, a shadow, a scratch on a wall.",
+      "washer": "The empty washing machine spinning: Takabe's home life, going round with nothing inside.",
+      "corridor": "Long empty corridors: police station, hospital. The camera gets closer each act."
+    },
+    "camera_rule": "Acts 1-2: wide and static, far from people. Act 3 on: slow push-ins. Act 5: close, then suddenly wide and still again."
+  },
+
+  "cast": [
+    { "id": "takabe", "ref": "REF-TAKABE", "design": "Japanese man in his mid-40s, short black hair going grey at the temples, heavy-lidded tired eyes, faint stubble, rumpled charcoal suit, loosened dark tie, beige trench coat. Stiff posture, hands often in pockets." },
+    { "id": "mamiya", "ref": "REF-MAMIYA", "design": "Thin Japanese man in his mid-20s, shoulder-length untidy black hair, pale, calm empty expression, oversized dark grey overcoat over a wrinkled white shirt, a cheap silver lighter in his fingers." },
+    { "id": "fumie", "ref": "REF-FUMIE", "design": "Japanese woman around 40, hair loosely tied back, pale knitted cardigan over a plain dress, slightly lost gaze. Mostly framed from behind, in profile or at a distance." },
+    { "id": "sakuma", "ref": "REF-SAKUMA", "design": "Japanese man in his 40s, round wire glasses, dark turtleneck, tweed jacket, neat hair. Surrounded by books and papers." },
+    { "id": "teacher", "ref": "REF-TEACHER", "design": "Mild Japanese man in his 50s, thinning hair, cardigan and tie, red eyes from crying." },
+    { "id": "waitress", "ref": "REF-WAITRESS", "design": "Young Japanese woman in a plain 1990s family-restaurant uniform and apron, hair in a ponytail." }
+  ],
+
+  "locations": [
+    { "id": "black", "ambience": null },
+    { "id": "hotel", "desc": "Cheap 1990s business hotel corridor and room, rain on the window, police tape", "ambience": "rain-window" },
+    { "id": "precinct", "desc": "Cramped 1990s Tokyo police office, metal desks, cork board, fluorescent tubes", "ambience": "office-hum" },
+    { "id": "sakuma-study", "desc": "Cluttered study, bookshelves to the ceiling, desk lamp, ashtray", "ambience": "clock-room" },
+    { "id": "apartment", "desc": "Small Tokyo apartment, tatami and linoleum, a top-loading washing machine by the door, fluorescent kitchen light", "ambience": "fridge-hum" },
+    { "id": "interview", "desc": "Bare interrogation room, grey walls, one metal table, two chairs, a glass of water", "ambience": "room-tone-low" },
+    { "id": "hospital", "desc": "Old public hospital, long green-tiled corridor, buzzing tube lights", "ambience": "hospital-hum" },
+    { "id": "beach", "desc": "Grey winter beach, flat sea, no people", "ambience": "waves-far" },
+    { "id": "ruin", "desc": "Abandoned wooden-and-concrete building by a river, broken windows, puddles on the floor, light shafts", "ambience": "drip-wind" },
+    { "id": "restaurant", "desc": "Bright 1990s family restaurant, vinyl booths, window onto a grey street", "ambience": "diner-murmur" }
+  ],
+
+  "sfx_library": ["office-hum", "fridge-hum", "room-tone-low", "waves-far", "hospital-hum", "drip-wind", "diner-murmur", "clock-room", "lighter-click", "flame-breath", "rain-window", "washer-spin-empty", "lid-close", "phone-ring-far", "chair-scrape", "punch-muffled", "water-spill", "drone-low", "drone-rise", "stinger-hit", "film-projector", "phonograph-crackle", "gunshot-room", "tinnitus", "footsteps-corridor", "cutlery", "knife-lift", "silence"],
+
+  "music": { "rule": "Almost none. A low drone under acts 3-5. No melody until the end card.", "end_card": "sparse piano, 3 notes, repeat" },
+
+  "scenes": [
+    {
+      "id": "s01", "act": 0, "name": "Cold open", "location": "black",
+      "lines": [
+        { "say": "I used to need a reason.", "hold_after": 1.5 },
+        { "say": "Every case I ever closed, I closed by finding it. Money. Jealousy. Fear. Under every killing, somewhere, there was a why." },
+        { "say": "I don't need one anymore.", "hold_after": 1.2 },
+        { "say": "Let me tell you how I lost it.", "hold_after": 2.0 }
+      ],
+      "shots": [
+        { "id": "s01-01", "kind": "black", "dur": 3, "sfx": ["lighter-click"] },
+        { "id": "s01-02", "kind": "video", "fx": ["flame"], "frame": "extreme close-up, centred", "keyframe": "a single lighter flame in total darkness, a man's fingers barely visible below it", "motion": "the flame flickers gently, nothing else moves", "cue": "reason", "sfx": ["flame-breath"], "dur": 7 },
+        { "id": "s01-03", "kind": "still", "frame": "wide, high angle", "keyframe": "an empty 1990s Tokyo street at night in the rain, one streetlight, wet asphalt reflecting green light", "move": "push-in slow", "cue": "Money", "dur": 6 },
+        { "id": "s01-04", "kind": "video", "fx": ["flicker"], "frame": "medium, from behind", "keyframe": "REF-TAKABE seen from behind, standing still at the end of a long dark corridor, one fluorescent tube above him", "motion": "the fluorescent tube flickers once; he does not move", "cue": "anymore", "sfx": ["drone-low"], "dur": 6 },
+        { "id": "s01-05", "kind": "title", "text": "CURE (1997)\nTakabe's story", "cue": "lost", "dur": 4, "sfx": ["stinger-hit"] }
+      ]
+    },
+
+    {
+      "id": "s02", "act": 1, "name": "The hotel", "location": "hotel",
+      "lines": [
+        { "say": "Tokyo, winter, 1997. Detective Kenichi Takabe stands in a hotel room where a woman has been killed." },
+        { "say": "The killer is still in the building. He hasn't run. He's an ordinary office worker, and when they find him, he simply says yes. He did it." },
+        { "say": "Takabe asks him why. The man looks at him as if the question were in a language he doesn't speak.", "hold_after": 1.0 },
+        { "say": "On the side of her neck, someone has cut an X. One stroke. Then another." }
+      ],
+      "shots": [
+        { "id": "s02-01", "kind": "video", "fx": ["rain-shadow"], "frame": "wide, static, end of corridor", "keyframe": "a narrow cheap hotel corridor, police tape across one doorway, rain light from a window at the far end, two uniformed officers small in frame", "motion": "rain shadows slide down the wall; an officer shifts his weight", "sfx": ["rain-window"], "dur": 7 },
+        { "id": "s02-02", "kind": "still", "frame": "wide, doorway", "keyframe": "REF-TAKABE in a trench coat standing in a hotel room doorway, looking down at something out of frame, a crumpled bedsheet at the edge of the frame", "move": "none", "cue": "killed", "dur": 6 },
+        { "id": "s02-03", "kind": "still", "frame": "medium, side", "keyframe": "an ordinary Japanese office worker in a grey suit sitting on a stairwell step, hands calmly on his knees, blank face, a police officer standing over him", "move": "push-in slow", "cue": "ordinary", "dur": 7 },
+        { "id": "s02-04", "kind": "video", "frame": "two-shot, profile, wide gap between them", "keyframe": "REF-TAKABE crouched in front of the seated office worker in a stairwell, looking into his face; the man looks back, puzzled", "motion": "the office worker slowly tilts his head, as if confused by a question", "cue": "why", "dur": 7 },
+        { "id": "s02-05", "kind": "still", "frame": "insert, top-down", "keyframe": "a police notebook open on a table, a pencil sketch of a simple X made of two crossed strokes, nothing else", "move": "push-in slow", "cue": "X", "sfx": ["stinger-hit"], "dur": 5 }
+      ]
+    },
+
+    {
+      "id": "s03", "act": 1, "name": "The board", "location": "precinct",
+      "lines": [
+        { "say": "It isn't the first. This month there have been three killings, by three different killers who have never met." },
+        { "say": "None of them has a record. None of them has a motive. All of them confess." },
+        { "say": "And on every victim, the same X." },
+        { "say": "Takabe pins the photographs side by side. He believes in patterns. Patterns are where reasons hide.", "hold_after": 1.0 }
+      ],
+      "shots": [
+        { "id": "s03-01", "kind": "video", "fx": ["flicker", "smoke"], "frame": "wide, static", "keyframe": "a cramped 1990s Tokyo police office late at night, metal desks, piles of folders, one detective at a cork board at the back, green fluorescent tubes", "motion": "one fluorescent tube flickers; cigarette smoke drifts", "sfx": ["office-hum"], "dur": 7 },
+        { "id": "s03-02", "kind": "still", "frame": "insert", "keyframe": "three black-and-white ID photographs of three different ordinary Japanese people pinned on a cork board, a salaryman, a schoolteacher, a police officer, red string unconnected", "move": "drift right", "cue": "record", "dur": 6 },
+        { "id": "s03-03", "kind": "still", "frame": "insert, close", "keyframe": "a hand drawing an X with a red marker on a city map pinned to a cork board, three X marks already on it", "move": "push-in slow", "cue": "same", "dur": 5 },
+        { "id": "s03-04", "kind": "video", "frame": "medium, over the shoulder", "keyframe": "REF-TAKABE from behind, facing a cork board full of photos and a map, his tie loosened, one hand on the back of his neck", "motion": "he slowly lowers his hand and stays still", "cue": "patterns", "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s04", "act": 1, "name": "Sakuma", "location": "sakuma-study",
+      "lines": [
+        { "say": "He takes it to Sakuma, a psychologist, and the closest thing Takabe has to a friend." },
+        { "say": "Sakuma looks at the photographs for a long time. Then he says what Takabe doesn't want to hear: people don't do this without a reason, and these people don't have one." },
+        { "say": "Could someone have made them do it? Sakuma almost laughs. Hypnosis doesn't work like that, he says. You can't make anyone do what they don't already, somewhere, want." },
+        { "say": "Takabe drives home thinking about that last part.", "hold_after": 1.5 }
+      ],
+      "shots": [
+        { "id": "s04-01", "kind": "still", "frame": "wide", "keyframe": "REF-SAKUMA at a desk in a cluttered study lined with books, a desk lamp the only light, REF-TAKABE sitting across from him in his coat", "move": "push-in slow", "dur": 6 },
+        { "id": "s04-02", "kind": "video", "frame": "close on hands", "keyframe": "a man's hands turning over crime-scene photographs on a desk under a lamp, photos face down, an ashtray with a burning cigarette", "motion": "the hands slowly turn one photograph over; smoke curls up", "cue": "photographs", "dur": 7 },
+        { "id": "s04-03", "kind": "still", "frame": "medium close", "keyframe": "REF-SAKUMA leaning back in his chair, glasses pushed up, a thin dry smile, lamp light on half his face", "move": "none", "cue": "laughs", "dur": 6 },
+        { "id": "s04-04", "kind": "video", "fx": ["sweep"], "frame": "inside the car, profile", "keyframe": "REF-TAKABE driving at night, face lit by passing orange streetlights, rain on the windscreen", "motion": "streetlight glow passes across his face at a steady rhythm; wipers move", "cue": "drives", "sfx": ["rain-window"], "dur": 8 }
+      ]
+    },
+
+    {
+      "id": "s05", "act": 2, "name": "The washing machine", "location": "apartment",
+      "lines": [
+        { "say": "Home is a small apartment, and a wife named Fumie." },
+        { "say": "She's ill, in a way the doctors describe carefully and can't fix. She forgets where she is. She forgets what she was doing." },
+        { "say": "Tonight the washing machine is running. Takabe lifts the lid.", "hold_after": 0.8 },
+        { "say": "It's empty. It's been spinning, empty, for hours.", "hold_after": 1.5 },
+        { "say": "He closes the lid. He doesn't say anything. He's very good at not saying anything." }
+      ],
+      "shots": [
+        { "id": "s05-01", "kind": "still", "frame": "wide, static, from the entrance", "keyframe": "a small dim 1990s Tokyo apartment seen from the front door, a narrow kitchen with a single fluorescent tube, a top-loading washing machine just inside the door", "move": "none", "sfx": ["fridge-hum"], "dur": 6 },
+        { "id": "s05-02", "kind": "still", "frame": "wide, from behind", "keyframe": "REF-FUMIE seen from behind, sitting very still at a small kitchen table facing a blank wall, a cup of tea untouched beside her", "move": "push-in slow", "cue": "Fumie", "dur": 7 },
+        { "id": "s05-03", "kind": "video", "frame": "medium, static", "keyframe": "a top-loading washing machine by an apartment door, its lid closed, vibrating, a man's coat sleeve at the edge of frame", "motion": "the machine vibrates and rocks slightly as it spins", "cue": "running", "sfx": ["washer-spin-empty"], "dur": 6 },
+        { "id": "s05-04", "kind": "video", "frame": "top-down, close", "keyframe": "looking down into an open top-loading washing machine, the steel drum completely empty, spinning", "motion": "the empty steel drum spins steadily", "cue": "empty", "dur": 7 },
+        { "id": "s05-05", "kind": "video", "frame": "medium, side", "keyframe": "REF-TAKABE standing beside a washing machine with one hand on its closed lid, eyes down, face unreadable", "motion": "he slowly takes his hand off the lid", "cue": "closes", "sfx": ["lid-close"], "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s06", "act": 2, "name": "Dinner", "location": "apartment",
+      "lines": [
+        { "say": "At dinner she apologizes for something she can't remember doing. He tells her it's fine." },
+        { "say": "It isn't fine. He's tired in a way sleep doesn't touch. And under the tiredness is something he never looks at directly." },
+        { "say": "He loves her. And some nights, he wishes he could walk out the door, and keep walking.", "hold_after": 2.0 }
+      ],
+      "shots": [
+        { "id": "s06-01", "kind": "still", "frame": "wide, static, far end of the room", "keyframe": "REF-TAKABE and REF-FUMIE eating dinner at a tiny kitchen table under a harsh fluorescent tube, far apart, not looking at each other", "move": "none", "sfx": ["cutlery"], "dur": 8 },
+        { "id": "s06-02", "kind": "still", "frame": "close, profile", "keyframe": "REF-TAKABE chewing slowly at a dinner table, eyes fixed on his bowl, exhausted", "move": "push-in slow", "cue": "tired", "dur": 7 },
+        { "id": "s06-03", "kind": "video", "fx": ["shadow-sway"], "frame": "wide, hallway, from the kitchen", "keyframe": "the front door of a small apartment at the end of a short dark hallway, a pair of men's shoes beside it", "motion": "nothing moves; a faint shadow of someone in the kitchen sways on the wall", "cue": "door", "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s07", "act": 2, "name": "Awake", "location": "apartment",
+      "lines": [],
+      "shots": [
+        { "id": "s07-01", "kind": "video", "fx": ["rain-shadow"], "frame": "high angle, wide", "keyframe": "REF-TAKABE lying awake on a futon in a dark room, eyes open, REF-FUMIE asleep turned away from him, blue streetlight through a window", "motion": "the shadow of rain slides over them; he blinks once", "sfx": ["washer-spin-empty", "rain-window"], "dur": 8 }
+      ]
+    },
+
+    {
+      "id": "s08", "act": 3, "name": "The teacher", "location": "interview",
+      "lines": [
+        { "say": "The next killer is a schoolteacher. He killed his wife. He weeps the whole time he confesses." },
+        { "say": "But he tells Takabe something new. A few days ago, he found a young man wandering on the beach. Lost. No memory at all. He brought him home for a night." },
+        { "say": "Now the young man is gone. And the wife is dead.", "hold_after": 1.0 }
+      ],
+      "shots": [
+        { "id": "s08-01", "kind": "still", "frame": "wide, static", "keyframe": "REF-TEACHER sitting at a metal table in a bare grey interrogation room, head bowed, crying into his hands, REF-TAKABE standing by the wall", "move": "push-in slow", "sfx": ["room-tone-low"], "dur": 7 },
+        { "id": "s08-02", "kind": "video", "frame": "extreme wide", "keyframe": "a grey empty winter beach, flat sea, a single thin figure in a long dark coat walking along the waterline far away", "motion": "small waves roll in; the distant figure keeps walking", "cue": "beach", "sfx": ["waves-far"], "dur": 8 },
+        { "id": "s08-03", "kind": "still", "frame": "medium", "keyframe": "REF-MAMIYA sitting on a sea wall in an oversized coat, looking at the sea, face calm and empty, out of focus in the background a middle-aged man approaching", "move": "push-in slow", "cue": "Lost", "dur": 6 },
+        { "id": "s08-04", "kind": "still", "frame": "wide", "keyframe": "an ordinary Japanese living room at night, tidy, a kotatsu table, two teacups, nobody in the room, a chair knocked over", "move": "none", "cue": "gone", "sfx": ["drone-low"], "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s09", "act": 3, "name": "The others", "location": "precinct",
+      "lines": [
+        { "say": "Then a police officer shoots his partner. Then a doctor kills a man in a hospital washroom." },
+        { "say": "Each of them, Takabe learns, had met the same young man. Only a conversation. Nothing they can repeat." },
+        { "say": "For the first time, the pattern has a face." }
+      ],
+      "shots": [
+        { "id": "s09-01", "kind": "still", "frame": "wide", "keyframe": "an empty police box at night, its door open, a bicycle lying on its side outside, a single light on", "move": "push-in slow", "dur": 5 },
+        { "id": "s09-02", "kind": "still", "frame": "wide, symmetrical", "keyframe": "an empty white-tiled hospital washroom, one stall door ajar, a doctor's white coat folded neatly on the sink", "move": "none", "cue": "doctor", "dur": 5 },
+        { "id": "s09-03", "kind": "video", "frame": "insert", "keyframe": "a police sketch artist's pencil drawing of a young man with long untidy hair and empty eyes, lying on a desk under a lamp", "motion": "a hand slides the sketch into the lamp light", "cue": "same", "dur": 6 },
+        { "id": "s09-04", "kind": "still", "frame": "insert, close", "keyframe": "the cork board with three ID photographs, and now a fourth pinned in the centre: a pencil sketch of a young man's face, red strings running to it from all of them", "move": "push-in slow", "cue": "face", "sfx": ["stinger-hit"], "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s10", "act": 3, "name": "Mamiya", "location": "hospital",
+      "lines": [
+        { "say": "They find him in a hospital, admitted as a patient with no name." },
+        { "say": "His name, it turns out, is Mamiya. He used to study psychology. Now he can't tell you what day it is, or what he said a minute ago." }
+      ],
+      "shots": [
+        { "id": "s10-01", "kind": "video", "frame": "wide, one-point perspective", "keyframe": "a long green-tiled hospital corridor, buzzing tube lights, two detectives walking away from camera toward a door at the far end", "motion": "the two men walk slowly down the corridor; one light flickers", "sfx": ["hospital-hum", "footsteps-corridor"], "dur": 8 },
+        { "id": "s10-02", "kind": "video", "frame": "medium, through a doorway", "keyframe": "REF-MAMIYA sitting on the edge of a hospital bed in a plain room, looking at nothing, flicking a cheap silver lighter open and shut", "motion": "he opens and closes the lighter lid, slowly, again and again", "cue": "Mamiya", "sfx": ["lighter-click"], "dur": 8 }
+      ]
+    },
+
+    {
+      "id": "s11", "act": 3, "name": "The question", "location": "interview",
+      "lines": [
+        { "say": "Takabe sits across from him. Mamiya doesn't answer questions. He gives them back." },
+        { "say": "He asks who Takabe is. Not as a trick. He seems to genuinely want to know." },
+        { "say": "A detective, Takabe says. Mamiya says that's a job. He asks again.", "hold_after": 1.0 },
+        { "say": "Mamiya strikes the lighter. Takabe watches the flame. Water tips from a glass and runs across the table, and for a moment, the room is very quiet.", "hold_after": 2.5 }
+      ],
+      "shots": [
+        { "id": "s11-01", "kind": "still", "frame": "wide, static, side-on, table between them", "keyframe": "a bare grey interrogation room, REF-TAKABE and REF-MAMIYA sitting on opposite sides of a metal table, a glass of water between them", "move": "push-in slow", "sfx": ["room-tone-low"], "dur": 7 },
+        { "id": "s11-02", "kind": "video", "frame": "medium close", "keyframe": "REF-MAMIYA across an interrogation table, head slightly tilted, calm curious eyes looking straight at the viewer", "motion": "he tilts his head a little further and blinks slowly", "cue": "asks", "dur": 7 },
+        { "id": "s11-03", "kind": "still", "frame": "medium close, reverse", "keyframe": "REF-TAKABE across an interrogation table, jaw tight, holding a pen he isn't writing with", "move": "push-in slow", "cue": "detective", "dur": 6 },
+        { "id": "s11-04", "kind": "video", "fx": ["flame"], "frame": "close, centred", "keyframe": "a cheap silver lighter's flame burning in a grey room, a man's thin fingers holding it, out of focus a face behind it", "motion": "the flame rises and flickers; the face behind stays perfectly still", "cue": "lighter", "sfx": ["lighter-click", "flame-breath"], "dur": 7 },
+        { "id": "s11-05", "kind": "video", "frame": "top-down, close", "keyframe": "a glass of water on its side on a grey metal table, water spreading across the surface toward the edge", "motion": "the water slowly spreads and starts to drip over the edge", "cue": "Water", "sfx": ["water-spill", "drone-low"], "dur": 8 }
+      ]
+    },
+
+    {
+      "id": "s12", "act": 3, "name": "The crack", "location": "interview",
+      "lines": [
+        { "say": "Then Mamiya starts talking about Fumie." },
+        { "say": "About things Takabe has never told anyone. That he's tired of her. That he blames her. That part of him wants to be free." },
+        { "say": "Takabe hits him. Then he hits him again.", "hold_after": 1.0 },
+        { "say": "In his whole career, he has never lost control in an interrogation room. Mamiya doesn't seem hurt. He seems pleased." }
+      ],
+      "shots": [
+        { "id": "s12-01", "kind": "video", "frame": "close, profile", "keyframe": "REF-MAMIYA leaning forward over the table, speaking softly, his face close to the viewer", "motion": "his lips move slowly; he leans in a little more", "cue": "Fumie", "dur": 7 },
+        { "id": "s12-02", "kind": "still", "frame": "extreme close-up", "keyframe": "REF-TAKABE's eyes, wide, fixed, a vein visible at his temple, harsh light", "move": "push-in slow", "cue": "blames", "sfx": ["drone-rise"], "dur": 6 },
+        { "id": "s12-03", "kind": "video", "frame": "wide, static, high corner", "keyframe": "a bare interrogation room from a high corner, a chair knocked over, one man standing over another who is slumped against the wall", "motion": "the standing man's shoulders rise and fall with heavy breathing", "cue": "hits", "sfx": ["chair-scrape", "punch-muffled"], "dur": 6 },
+        { "id": "s12-04", "kind": "still", "frame": "close", "keyframe": "REF-MAMIYA sitting against a grey wall, hair over his face, a faint calm smile, unhurt", "move": "push-in slow", "cue": "pleased", "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s13", "act": 3, "name": "Corridor", "location": "precinct",
+      "lines": [
+        { "say": "Afterwards, alone in the corridor, Takabe is shaking.", "hold_after": 1.0 },
+        { "say": "Not because Mamiya was wrong.", "hold_after": 0.8 },
+        { "say": "Because he wasn't.", "hold_after": 2.5 }
+      ],
+      "shots": [
+        { "id": "s13-01", "kind": "video", "frame": "wide, one-point perspective", "keyframe": "REF-TAKABE alone in a long police-station corridor, leaning his back against the wall, small in the frame, green fluorescent light", "motion": "he slides slowly down the wall a little; the tube light buzzes and flickers", "sfx": ["office-hum"], "dur": 8 },
+        { "id": "s13-02", "kind": "still", "frame": "insert, close", "keyframe": "a man's hand trembling, holding an unlit cigarette, the lighter in his other hand not working", "move": "none", "cue": "wrong", "dur": 5 },
+        { "id": "s13-03", "kind": "black", "cue": "wasn't", "dur": 3, "sfx": ["silence"] }
+      ]
+    },
+
+    {
+      "id": "s14", "act": 4, "name": "Mesmer", "location": "sakuma-study",
+      "lines": [
+        { "say": "Sakuma looks into Mamiya's past. A student who became obsessed with mesmerism: the old eighteenth-century idea that one mind could reach into another, and move it." },
+        { "say": "Mamiya's notes go further back still, to a Japanese mesmerist from the end of the eighteen-hundreds. A man who, the story goes, could change people with a word, and a gesture." }
+      ],
+      "shots": [
+        { "id": "s14-01", "kind": "still", "frame": "insert, top-down", "keyframe": "an old leather-bound book open on a desk, an 18th-century engraving of a man passing his hands over a seated woman, a magnifying glass on the page", "move": "drift down", "dur": 7 },
+        { "id": "s14-02", "kind": "video", "frame": "close", "keyframe": "REF-SAKUMA reading under a desk lamp late at night, glasses reflecting the page, a stack of yellowed notebooks beside him", "motion": "he turns a page slowly; lamp light flickers on his lenses", "cue": "notes", "dur": 7 },
+        { "id": "s14-03", "kind": "still", "frame": "insert", "keyframe": "a faded sepia photograph from the Meiji era, a Japanese man in a dark kimono, face scratched out, standing beside a seated woman with her eyes closed", "move": "push-in slow", "cue": "mesmerist", "sfx": ["drone-low"], "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s15", "act": 4, "name": "The film", "location": "sakuma-study",
+      "lines": [
+        { "say": "Sakuma finds a scrap of film from that era. A woman. A man beside her. A single gesture through the air. It lasts a few seconds." },
+        { "say": "He watches it again. And again.", "hold_after": 2.0 }
+      ],
+      "shots": [
+        { "id": "s15-01", "kind": "video", "fx": ["projector"], "frame": "medium, from behind", "keyframe": "REF-SAKUMA from behind, sitting in a dark room facing a small flickering projection on the wall", "motion": "the projector light flickers on the back of his head and the wall", "sfx": ["film-projector"], "dur": 7 },
+        { "id": "s15-02", "kind": "video", "fx": ["oldfilm"], "frame": "full frame, old film", "keyframe": "scratched black-and-white early silent film frame, a woman in Meiji-era clothes sitting still, a man's hand raised slowly in front of her face, heavy film damage", "motion": "flickering silent-film motion; the raised hand traces a slow cross in the air", "cue": "gesture", "dur": 6 },
+        { "id": "s15-03", "kind": "still", "frame": "close", "keyframe": "REF-SAKUMA's face lit only by a flickering projector, glasses off, eyes unblinking", "move": "push-in slow", "cue": "again", "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s16", "act": 4, "name": "Fumie", "location": "apartment",
+      "lines": [
+        { "say": "At home, Takabe opens the door and, for one second, sees Fumie hanging from the ceiling." },
+        { "say": "He blinks. She isn't. The room is ordinary. He isn't sure what that makes him.", "hold_after": 1.5 },
+        { "say": "He takes her to a psychiatric hospital, and leaves her there. He tells himself it's for her." }
+      ],
+      "shots": [
+        { "id": "s16-01", "kind": "still", "frame": "wide, from the door", "keyframe": "a dim apartment hallway seen from the open front door, a woman's long shadow cast high on the far wall, her feet not touching the floor, only the shadow visible", "move": "none", "sfx": ["stinger-hit"], "dur": 3 },
+        { "id": "s16-02", "kind": "still", "frame": "wide, from the door, identical framing", "keyframe": "the same dim apartment hallway from the open front door, completely ordinary and empty, a coat on a hook", "move": "none", "cue": "blinks", "sfx": ["silence"], "dur": 5 },
+        { "id": "s16-03", "kind": "video", "frame": "wide, long lens", "keyframe": "REF-TAKABE and REF-FUMIE walking side by side down a long hospital corridor, a nurse leading them, seen from far behind", "motion": "they walk slowly away from camera", "cue": "hospital", "sfx": ["hospital-hum", "footsteps-corridor"], "dur": 8 },
+        { "id": "s16-04", "kind": "still", "frame": "medium, from inside a room", "keyframe": "REF-FUMIE sitting on a hospital bed by a window, looking at the door, REF-TAKABE's back leaving through it", "move": "push-in slow", "cue": "leaves", "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s17", "act": 4, "name": "Sakuma's wall", "location": "sakuma-study",
+      "lines": [
+        { "say": "Then Sakuma stops answering his phone." },
+        { "say": "Takabe finds him dead. On the wall of the study, drawn in big careful strokes: an X.", "hold_after": 1.5 },
+        { "say": "Sakuma was so sure no one could be made to do anything. Takabe stands in the room and remembers how sure he used to be, too." }
+      ],
+      "shots": [
+        { "id": "s17-01", "kind": "still", "frame": "insert", "keyframe": "an old rotary telephone ringing on a cluttered desk, nobody there, papers everywhere", "move": "none", "sfx": ["phone-ring-far"], "dur": 5 },
+        { "id": "s17-02", "kind": "video", "fx": ["dust"], "frame": "wide, static", "keyframe": "a cluttered study in daylight, books on the floor, an overturned chair, a large X drawn in dark paint across the wallpaper", "motion": "dust floats in a shaft of light; nothing else moves", "cue": "wall", "sfx": ["drone-rise"], "dur": 8 },
+        { "id": "s17-03", "kind": "still", "frame": "medium, from behind", "keyframe": "REF-TAKABE from behind, standing in the middle of a ransacked study, facing a wall with a large painted X", "move": "push-in slow", "cue": "sure", "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s18", "act": 4, "name": "Gone", "location": "hospital",
+      "lines": [
+        { "say": "And Mamiya is gone.", "hold_after": 1.5 }
+      ],
+      "shots": [
+        { "id": "s18-01", "kind": "video", "frame": "medium, static", "keyframe": "an empty hospital bed in a plain room, the sheets thrown back, a window open, a cheap silver lighter left on the pillow", "motion": "a thin curtain moves in the wind", "cue": "gone", "sfx": ["drone-low"], "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s19", "act": 5, "name": "The ruin", "location": "ruin",
+      "lines": [
+        { "say": "Takabe follows the old mesmerist's trail to an abandoned building by the river. Rust. Standing water. Light through broken glass." },
+        { "say": "Inside is an old phonograph, and a recording almost a hundred years old." },
+        { "say": "And Mamiya, waiting. As if they'd agreed to meet.", "hold_after": 1.5 }
+      ],
+      "shots": [
+        { "id": "s19-01", "kind": "video", "frame": "extreme wide", "keyframe": "an abandoned wooden and concrete building beside a grey river, weeds, broken windows, overcast sky, REF-TAKABE small in the frame walking toward it", "motion": "he walks slowly toward the building; reeds move in the wind", "sfx": ["drip-wind"], "dur": 8 },
+        { "id": "s19-02", "kind": "video", "fx": ["dust"], "frame": "wide, interior", "keyframe": "inside a derelict building, puddles on a rotten wooden floor reflecting shafts of light from broken windows, old furniture under dust sheets", "motion": "water drips into a puddle, rings spread; dust moves in the light", "cue": "Rust", "dur": 7 },
+        { "id": "s19-03", "kind": "still", "frame": "insert", "keyframe": "an antique horn phonograph on a dusty table, a wax cylinder recording beside it, light from a broken window", "move": "push-in slow", "cue": "phonograph", "sfx": ["phonograph-crackle"], "dur": 6 },
+        { "id": "s19-04", "kind": "still", "frame": "wide, deep", "keyframe": "REF-MAMIYA sitting calmly on a chair in the far corner of a derelict room, in shadow, facing the camera, hands in his lap", "move": "push-in slow", "cue": "waiting", "dur": 7 }
+      ]
+    },
+
+    {
+      "id": "s20", "act": 5, "name": "Cure", "location": "ruin",
+      "lines": [
+        { "say": "Takabe doesn't ask him anything this time. He raises his gun.", "hold_after": 3.0 },
+        { "say": "Mamiya is dead. Takabe doesn't leave.", "hold_after": 1.0 },
+        { "say": "He winds the old machine. He lowers the needle. And he listens.", "hold_after": 3.0 }
+      ],
+      "shots": [
+        { "id": "s20-01", "kind": "still", "frame": "medium close", "keyframe": "REF-TAKABE in a derelict room, arm raised holding a revolver pointed out of frame, face completely calm", "move": "push-in slow", "cue": "raises", "dur": 4 },
+        { "id": "s20-02", "kind": "black", "cue": "gun", "sfx": ["gunshot-room", "tinnitus"], "dur": 3 },
+        { "id": "s20-03", "kind": "still", "frame": "extreme wide, static", "keyframe": "a derelict room from far away, an empty chair in the corner, gunsmoke hanging in a shaft of light, one man standing", "move": "none", "cue": "dead", "dur": 6 },
+        { "id": "s20-04", "kind": "video", "frame": "close", "keyframe": "a man's hand lowering the needle of an antique horn phonograph onto a turning wax cylinder", "motion": "the cylinder turns; the needle settles onto it", "cue": "needle", "sfx": ["phonograph-crackle"], "dur": 7 },
+        { "id": "s20-05", "kind": "video", "frame": "medium close", "keyframe": "REF-TAKABE sitting alone in a derelict room beside an antique phonograph, listening, his eyes slowly closing, light on his face", "motion": "his eyes close slowly; his shoulders relax for the first time", "cue": "listens", "sfx": ["phonograph-crackle", "drone-low"], "dur": 9 }
+      ]
+    },
+
+    {
+      "id": "s21", "act": 5, "name": "The ward", "location": "hospital",
+      "lines": [
+        { "say": "Later, at Fumie's hospital, a nurse walks down a corridor with a pair of scissors in her hand.", "hold_after": 2.5 }
+      ],
+      "shots": [
+        { "id": "s21-01", "kind": "video", "frame": "wide, one-point perspective, tracking backwards", "keyframe": "a nurse in a white 1990s uniform walking down a long green-tiled hospital corridor toward the camera, face calm, a pair of scissors held loosely at her side", "motion": "she walks steadily toward the camera; tube lights pass overhead", "sfx": ["hospital-hum", "footsteps-corridor"], "dur": 8 },
+        { "id": "s21-02", "kind": "still", "frame": "wide, through an open door", "keyframe": "a hospital room through a half-open door, a woman lying very still on a bed by the window, a cardigan folded on the chair, nothing else visible", "move": "none", "cue": "scissors", "sfx": ["silence"], "dur": 6 }
+      ]
+    },
+
+    {
+      "id": "s22", "act": 5, "name": "The restaurant", "location": "restaurant",
+      "lines": [
+        { "say": "Takabe eats a full meal at a family restaurant. He hasn't had an appetite in months. Today he finishes everything." },
+        { "say": "He looks rested." },
+        { "say": "A waitress refills his coffee. They talk for a moment. He's kind to her.", "hold_after": 1.0 },
+        { "say": "After he's gone, she walks back toward the kitchen.", "hold_after": 4.0 }
+      ],
+      "shots": [
+        { "id": "s22-01", "kind": "still", "frame": "wide, static, from across the room", "keyframe": "a bright 1990s family restaurant, vinyl booths, a grey street outside the window, REF-TAKABE alone in a booth with an empty plate, nearly no one else there", "move": "none", "sfx": ["diner-murmur", "cutlery"], "dur": 8 },
+        { "id": "s22-02", "kind": "still", "frame": "medium", "keyframe": "REF-TAKABE in a restaurant booth, relaxed, a faint easy expression, tie neat, an empty plate pushed aside", "move": "push-in slow", "cue": "rested", "dur": 6 },
+        { "id": "s22-03", "kind": "video", "frame": "two-shot, side", "keyframe": "REF-WAITRESS pouring coffee for REF-TAKABE in a restaurant booth, both smiling slightly as they talk", "motion": "she pours coffee and nods at something he says", "cue": "refills", "dur": 7 },
+        { "id": "s22-04", "kind": "video", "frame": "wide, static", "keyframe": "an empty restaurant booth with a finished coffee cup, a waitress in the background walking toward a kitchen pass, a knife rack on the wall behind the counter", "motion": "the waitress walks slowly toward the kitchen and stops by the counter; she reaches toward the knife rack and the shot ends before her hand arrives", "cue": "kitchen", "sfx": ["diner-murmur", "drone-low"], "dur": 9 },
+        { "id": "s22-05", "kind": "black", "dur": 3, "sfx": ["silence"] }
+      ]
+    },
+
+    {
+      "id": "s23", "act": 6, "name": "Outro", "location": "black",
+      "lines": [
+        { "say": "I said I used to need a reason.", "hold_after": 1.2 },
+        { "say": "I don't need one anymore.", "hold_after": 2.0 },
+        { "say": "Cure never tells you where Takabe ends and Mamiya begins. It only asks how much of who we are is really ours, and how little it would take for a stranger to reach in and find the rest." },
+        { "say": "Watch it in the dark. And if someone asks you who you are, take your time with the answer.", "hold_after": 2.0 }
+      ],
+      "shots": [
+        { "id": "s23-01", "kind": "video", "fx": ["flame-out"], "frame": "extreme close-up, centred", "keyframe": "a single lighter flame in total darkness, the same as the opening", "motion": "the flame flickers, shrinks, and goes out", "sfx": ["flame-breath"], "dur": 7 },
+        { "id": "s23-02", "kind": "still", "frame": "wide", "keyframe": "an empty interrogation room, two chairs facing each other across a metal table, a glass of water standing upright, a single tube light", "move": "push-in slow", "cue": "Cure", "music": "end_card", "dur": 10 },
+        { "id": "s23-03", "kind": "card", "text": "CURE (1997)\nDirected by Kiyoshi Kurosawa", "poster": "tmdb", "cue": "Watch", "dur": 7 }
+      ]
+    }
+  ],
+
+  "shorts": [
+    {
+      "id": "short-1", "title": "Every killer confessed. None of them knew why.",
+      "hook": "Three killers. Three strangers. One mark on every victim, and not one of them can tell you why.",
+      "from": "s02", "to": "s03", "end_card": "The full story is on the channel.", "spoilers": "none"
+    },
+    {
+      "id": "short-2", "title": "The washing machine that was always empty",
+      "hook": "Every night he came home, the washing machine was running. There was never anything inside.",
+      "from": "s05", "to": "s07", "end_card": "Cure (1997). Full story on the channel.", "spoilers": "none"
+    },
+    {
+      "id": "short-3", "title": "The suspect only asked one question",
+      "hook": "The suspect didn't answer a single question. He just kept asking one back.",
+      "from": "s11", "to": "s12", "end_card": "What happens next is in the full story.", "spoilers": "none"
+    }
+  ],
+
+  "thumbnail": {
+    "keyframe": "REF-TAKABE's face half in shadow, lit only by a lighter flame held just below the frame, a faint X-shaped shadow across the wall behind him",
+    "text": "NO REASON",
+    "alt_text": "WHO ARE YOU?"
+  }
+}

@@ -1,0 +1,1074 @@
+{
+  "video_title": "Every Weird Historical Event Explained in a Simple Way",
+  "video_title_id": "Semua Kejadian Sejarah Paling Aneh Dijelasin dengan Simpel",
+  "items": [
+    {
+      "name": "The Great Emu War",
+      "name_id": "Perang Emu",
+      "icon_query": "an emu bird",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1932, thousands of emus were eating Australian farmers' wheat.",
+              "say_id": "Tahun 1932, ribuan emu ngabisin gandum petani di Australia.",
+              "picture": "a flock of big birds eating a wheat field while a farmer stick figure panics",
+              "camera": "none"
+            },
+            {
+              "say": "So the army came with machine guns, but the birds scattered too fast to hit.",
+              "say_id": "Tentara datang bawa senapan mesin, tapi burungnya mencar terlalu cepat buat ditembak.",
+              "picture": "a soldier stick figure behind a machine gun while birds run off in every direction",
+              "camera": "none"
+            },
+            {
+              "say": "After a month, the army went home. The emus won.",
+              "say_id": "Sebulan kemudian, tentaranya pulang. Emu yang menang.",
+              "picture": "a big bird wearing a tiny crown on a hill, soldiers walking away",
+              "camera": "none"
+            }
+          ]
+        }
+      ],
+      "is_short_highlight": true,
+      "short_hook": "Australia sent soldiers with machine guns to fight birds, and lost.",
+      "short_hook_id": "Australia pernah kirim tentara bersenjata mesin buat lawan burung, dan kalah."
+    },
+    {
+      "name": "The Dancing Plague",
+      "name_id": "Wabah Menari",
+      "icon_query": "a dancing person",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1518, a woman in Strasbourg started dancing in the street and couldn't stop.",
+              "say_id": "Tahun 1518, seorang wanita di Strasbourg joget di jalan dan nggak bisa berhenti.",
+              "picture": "a woman stick figure dancing alone in an old street, looking exhausted",
+              "camera": "none"
+            },
+            {
+              "say": "Within weeks, dozens of people were dancing with her, for days.",
+              "say_id": "Dalam beberapa minggu, puluhan orang ikut joget, berhari-hari.",
+              "picture": "a crowd of tired stick figures dancing in a town square",
+              "camera": "none"
+            },
+            {
+              "say": "Nobody knows exactly why it happened.",
+              "say_id": "Sampai sekarang nggak ada yang tahu pasti kenapa.",
+              "picture": "a doctor stick figure scratching his head with a big question mark",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Great Molasses Flood",
+      "name_id": "Banjir Molase",
+      "icon_query": "a big wave",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1919, a giant tank of sugar syrup burst in Boston.",
+              "say_id": "Tahun 1919, tangki raksasa berisi sirup gula meledak di Boston.",
+              "picture": "a huge round tank cracking open next to small houses",
+              "camera": "none"
+            },
+            {
+              "say": "A sticky brown wave, taller than a house, rolled through the streets.",
+              "say_id": "Ombak sirup cokelat yang lebih tinggi dari rumah nyapu jalanan.",
+              "picture": "a tall brown wave rolling down a street toward a running stick figure",
+              "camera": "none"
+            },
+            {
+              "say": "It was sweet, slow to clean, and very deadly.",
+              "say_id": "Manis, susah dibersihin, dan sangat mematikan.",
+              "picture": "a rescuer stick figure stuck up to the knees in thick syrup",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Pig War",
+      "name_id": "Perang Babi",
+      "icon_query": "a pig",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1859, an American farmer shot a British pig that was eating his potatoes.",
+              "say_id": "Tahun 1859, petani Amerika nembak babi milik orang Inggris yang makan kentangnya.",
+              "picture": "an angry farmer stick figure with a rifle and a pig eating potatoes",
+              "camera": "none"
+            },
+            {
+              "say": "Soon, hundreds of soldiers and three warships were facing each other.",
+              "say_id": "Nggak lama, ratusan tentara dan tiga kapal perang saling berhadapan.",
+              "picture": "two lines of soldiers facing each other with warships behind, a pig in the middle",
+              "camera": "none"
+            },
+            {
+              "say": "Nobody fired a shot. The only casualty was the pig.",
+              "say_id": "Nggak ada yang nembak. Korban satu-satunya cuma si babi.",
+              "picture": "a small pig with angel wings and a halo",
+              "camera": "none"
+            }
+          ]
+        }
+      ],
+      "is_short_highlight": true,
+      "short_hook": "Two countries almost went to war over one pig.",
+      "short_hook_id": "Dua negara hampir perang gara-gara satu babi."
+    },
+    {
+      "name": "The War of the Bucket",
+      "name_id": "Perang Ember",
+      "icon_query": "a wooden bucket",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1325, soldiers from Modena stole a wooden bucket from rival Bologna.",
+              "say_id": "Tahun 1325, tentara Modena nyuri ember kayu dari kota saingan, Bologna.",
+              "picture": "a soldier stick figure running away with a wooden bucket, grinning",
+              "camera": "none"
+            },
+            {
+              "say": "Bologna wanted it back, and the two cities fought a real battle.",
+              "say_id": "Bologna mau embernya balik, dan dua kota itu perang beneran.",
+              "picture": "two small armies charging at each other on a field",
+              "camera": "none"
+            },
+            {
+              "say": "Modena won, and it still keeps the bucket today.",
+              "say_id": "Modena menang, dan embernya masih disimpan sampai sekarang.",
+              "picture": "a wooden bucket inside a glass box in a museum",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tulip Mania",
+      "name_id": "Demam Tulip",
+      "icon_query": "a tulip flower",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In the 1630s, the Dutch went crazy for rare striped tulips.",
+              "say_id": "Tahun 1630-an, orang Belanda tergila-gila sama tulip bergaris yang langka.",
+              "picture": "a rich stick figure in a top hat hugging a striped tulip",
+              "camera": "none"
+            },
+            {
+              "say": "Stories say one bulb sold for the price of a house.",
+              "say_id": "Katanya satu umbi tulip pernah laku seharga satu rumah.",
+              "picture": "a tiny bulb on one side of a scale and a house on the other side",
+              "camera": "none"
+            },
+            {
+              "say": "Then buyers stopped paying, and prices crashed overnight.",
+              "say_id": "Lalu pembeli berhenti beli, dan harganya anjlok dalam semalam.",
+              "picture": "a price chart line falling off a cliff and a sad seller stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Great Stink",
+      "name_id": "Bau Busuk London",
+      "icon_query": "a nose",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1858, London's toilets all emptied straight into the river Thames.",
+              "say_id": "Tahun 1858, semua kotoran di London dibuang langsung ke Sungai Thames.",
+              "picture": "a pipe pouring dirty water into a river beside a city",
+              "camera": "none"
+            },
+            {
+              "say": "A hot summer made the smell so bad that Parliament could barely work.",
+              "say_id": "Musim panas bikin baunya parah sampai parlemen hampir nggak bisa kerja.",
+              "picture": "politician stick figures holding their noses around a table",
+              "camera": "none"
+            },
+            {
+              "say": "So they finally built a huge sewer system that saved thousands of lives.",
+              "say_id": "Akhirnya mereka bangun saluran raksasa yang nyelamatin ribuan nyawa.",
+              "picture": "workers digging a long brick tunnel under a city",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Kentucky Meat Shower",
+      "name_id": "Hujan Daging Kentucky",
+      "icon_query": "a falling piece of meat",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1876, chunks of meat fell from a clear sky onto a farm in Kentucky.",
+              "say_id": "Tahun 1876, potongan daging jatuh dari langit cerah ke sebuah peternakan di Kentucky.",
+              "picture": "small red chunks falling around a shocked woman stick figure",
+              "camera": "none"
+            },
+            {
+              "say": "Two men even tasted it.",
+              "say_id": "Dua orang bahkan nyobain dagingnya.",
+              "picture": "two stick figures chewing with disgusted faces",
+              "camera": "none"
+            },
+            {
+              "say": "The best guess: a flock of vultures threw up while flying over.",
+              "say_id": "Tebakan terbaik: sekawanan burung nasar muntah pas terbang di atasnya.",
+              "picture": "big birds flying above with a red arrow pointing down",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Year Without a Summer",
+      "name_id": "Tahun Tanpa Musim Panas",
+      "icon_query": "a snowflake",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1815, Mount Tambora in Indonesia had a gigantic eruption.",
+              "say_id": "Tahun 1815, Gunung Tambora di Indonesia meletus dahsyat.",
+              "picture": "a huge volcano erupting with a giant ash cloud",
+              "camera": "none"
+            },
+            {
+              "say": "Its ash cooled the whole planet, so in 1816 it snowed in June.",
+              "say_id": "Abunya bikin bumi dingin, jadi tahun 1816 turun salju di bulan Juni.",
+              "picture": "a stick figure in shorts shivering in falling snow",
+              "camera": "none"
+            },
+            {
+              "say": "Crops failed across Europe and America, and people went hungry.",
+              "say_id": "Panen gagal di Eropa dan Amerika, dan banyak orang kelaparan.",
+              "picture": "a farmer stick figure looking at dead plants in the cold rain",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The London Beer Flood",
+      "name_id": "Banjir Bir London",
+      "icon_query": "a beer barrel",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1814, a giant vat of beer burst at a London brewery.",
+              "say_id": "Tahun 1814, tong bir raksasa pecah di sebuah pabrik bir London.",
+              "picture": "a huge wooden barrel bursting with wood flying",
+              "camera": "none"
+            },
+            {
+              "say": "Over a million litres of beer smashed through a wall into the street.",
+              "say_id": "Lebih dari sejuta liter bir ngejebol tembok dan banjirin jalan.",
+              "picture": "a foamy wave pouring through a broken brick wall into a street",
+              "camera": "none"
+            },
+            {
+              "say": "A court called it an act of God. Nobody was blamed.",
+              "say_id": "Pengadilan bilang itu kehendak Tuhan. Nggak ada yang disalahin.",
+              "picture": "a judge stick figure shrugging behind a desk",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Battle of Karánsebes",
+      "name_id": "Pertempuran Karánsebes",
+      "icon_query": "a soldier helmet",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1788, the story goes, an Austrian army got into a fight with itself.",
+              "say_id": "Tahun 1788, katanya, pasukan Austria berantem sama dirinya sendiri.",
+              "picture": "two groups of soldiers in the same uniform pointing at each other",
+              "camera": "none"
+            },
+            {
+              "say": "Scouts argued over drinks, someone shouted that the enemy was coming, and everyone panicked.",
+              "say_id": "Pengintai ribut soal minuman, ada yang teriak musuh datang, dan semua panik.",
+              "picture": "soldiers running in panic in the dark, a barrel of drink tipped over",
+              "camera": "none"
+            },
+            {
+              "say": "They ran away from an enemy that wasn't even there.",
+              "say_id": "Mereka kabur dari musuh yang bahkan nggak ada.",
+              "picture": "an empty field with only a question mark where an enemy should be",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Defenestration of Prague",
+      "name_id": "Pelemparan dari Jendela Praha",
+      "icon_query": "a window",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1618, angry nobles in Prague threw two officials out of a castle window.",
+              "say_id": "Tahun 1618, bangsawan yang marah di Praha melempar dua pejabat dari jendela kastil.",
+              "picture": "two stick figures falling from a tall castle window",
+              "camera": "none"
+            },
+            {
+              "say": "They fell about twenty metres, and survived, landing in a pile of dung.",
+              "say_id": "Mereka jatuh sekitar dua puluh meter, dan selamat, mendarat di tumpukan kotoran.",
+              "picture": "two stick figures sitting in a brown pile, dazed but alive",
+              "camera": "none"
+            },
+            {
+              "say": "It helped start a war that lasted thirty years.",
+              "say_id": "Kejadian itu ikut memicu perang yang berlangsung tiga puluh tahun.",
+              "picture": "a calendar with many pages flying away and tiny soldiers",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Laughter Epidemic",
+      "name_id": "Wabah Tertawa",
+      "icon_query": "a laughing face",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1962, three girls at a school in Tanzania started laughing and couldn't stop.",
+              "say_id": "Tahun 1962, tiga siswi di sebuah sekolah di Tanzania tertawa dan nggak bisa berhenti.",
+              "picture": "three girl stick figures laughing at their desks",
+              "camera": "none"
+            },
+            {
+              "say": "The laughing spread to other students, then to nearby villages.",
+              "say_id": "Ketawanya nular ke siswa lain, lalu ke desa-desa sekitar.",
+              "picture": "many stick figures laughing and holding their bellies",
+              "camera": "none"
+            },
+            {
+              "say": "Schools had to close for months.",
+              "say_id": "Sekolah-sekolah sampai harus tutup berbulan-bulan.",
+              "picture": "a school building with a closed sign and a padlock",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Cadaver Synod",
+      "name_id": "Sidang Mayat",
+      "icon_query": "a skull",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 897, Pope Stephen the Sixth put his dead predecessor on trial.",
+              "say_id": "Tahun 897, Paus Stefanus Keenam mengadili paus sebelumnya yang sudah meninggal.",
+              "picture": "a skeleton in a pope hat sitting on a chair in a courtroom",
+              "camera": "none"
+            },
+            {
+              "say": "The corpse was dug up, dressed in robes, and sat on a throne.",
+              "say_id": "Mayatnya digali, didandani jubah, lalu didudukkan di singgasana.",
+              "picture": "a skeleton in robes on a throne, a judge pointing at it",
+              "camera": "none"
+            },
+            {
+              "say": "The dead pope was found guilty. He didn't argue.",
+              "say_id": "Paus yang sudah meninggal itu dinyatakan bersalah. Dia nggak membantah.",
+              "picture": "a skeleton with a red X stamp next to it and a smug judge",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hiroo Onoda",
+      "name_id": "Hiroo Onoda",
+      "icon_query": "a rifle",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "Hiroo Onoda was a Japanese soldier hiding in the Philippine jungle.",
+              "say_id": "Hiroo Onoda adalah tentara Jepang yang bersembunyi di hutan Filipina.",
+              "picture": "a soldier stick figure crouching between jungle leaves",
+              "camera": "none"
+            },
+            {
+              "say": "He didn't believe World War Two had ended, so he kept fighting.",
+              "say_id": "Dia nggak percaya Perang Dunia Kedua sudah selesai, jadi dia terus bertempur.",
+              "picture": "a soldier stick figure tearing up a leaflet that says nothing",
+              "camera": "none"
+            },
+            {
+              "say": "He only surrendered in 1974, twenty-nine years late.",
+              "say_id": "Dia baru menyerah tahun 1974, telat dua puluh sembilan tahun.",
+              "picture": "an old soldier stick figure handing over a sword, a calendar behind him",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Anglo-Zanzibar War",
+      "name_id": "Perang Inggris-Zanzibar",
+      "icon_query": "a small boat",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1896, Britain and Zanzibar went to war.",
+              "say_id": "Tahun 1896, Inggris dan Zanzibar berperang.",
+              "picture": "a big warship facing a small palace on a beach",
+              "camera": "none"
+            },
+            {
+              "say": "British ships shelled the palace, and Zanzibar quickly gave up.",
+              "say_id": "Kapal Inggris menembaki istana, dan Zanzibar langsung menyerah.",
+              "picture": "a palace with smoke and a white flag going up",
+              "camera": "none"
+            },
+            {
+              "say": "The whole war lasted about forty minutes, the shortest in history.",
+              "say_id": "Seluruh perang cuma sekitar empat puluh menit, paling singkat dalam sejarah.",
+              "picture": "a stopwatch showing a short time and a surprised stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mike the Headless Chicken",
+      "name_id": "Mike si Ayam Tanpa Kepala",
+      "icon_query": "a chicken",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1945, a farmer in Colorado cut off a chicken's head for dinner.",
+              "say_id": "Tahun 1945, seorang petani di Colorado memotong kepala ayam buat makan malam.",
+              "picture": "a farmer stick figure holding an axe next to a chicken",
+              "camera": "none"
+            },
+            {
+              "say": "But the chicken, Mike, kept walking around, because part of his brain was left.",
+              "say_id": "Tapi ayamnya, Mike, tetap jalan-jalan, karena sebagian otaknya masih tersisa.",
+              "picture": "a headless chicken walking happily across a farmyard",
+              "camera": "none"
+            },
+            {
+              "say": "Mike lived another eighteen months and toured the country as a star.",
+              "say_id": "Mike hidup delapan belas bulan lagi dan keliling negeri jadi bintang.",
+              "picture": "a headless chicken on a small stage with a crowd clapping",
+              "camera": "none"
+            }
+          ]
+        }
+      ],
+      "is_short_highlight": true,
+      "short_hook": "A chicken lived for 18 months without its head.",
+      "short_hook_id": "Seekor ayam hidup 18 bulan tanpa kepala."
+    },
+    {
+      "name": "The Toledo War",
+      "name_id": "Perang Toledo",
+      "icon_query": "a map",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1835, Ohio and Michigan both claimed the city of Toledo.",
+              "say_id": "Tahun 1835, Ohio dan Michigan sama-sama ngaku memiliki kota Toledo.",
+              "picture": "two stick figures pulling a small town on a map like a rope",
+              "camera": "none"
+            },
+            {
+              "say": "Both sent militias, but the only injury was one sheriff stabbed with a penknife.",
+              "say_id": "Dua-duanya kirim milisi, tapi korban luka cuma satu sheriff yang ditusuk pisau lipat.",
+              "picture": "a sheriff stick figure with a tiny bandage looking annoyed",
+              "camera": "none"
+            },
+            {
+              "say": "Ohio got Toledo. Michigan got a huge, wild peninsula instead.",
+              "say_id": "Ohio dapat Toledo. Michigan dapat semenanjung besar sebagai gantinya.",
+              "picture": "a stick figure sulking, then smiling at a big forest map",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Acoustic Kitty",
+      "name_id": "Kucing Mata-Mata",
+      "icon_query": "a cat",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In the 1960s, the CIA tried to turn a cat into a spy.",
+              "say_id": "Tahun 1960-an, CIA mencoba menjadikan kucing sebagai mata-mata.",
+              "picture": "a cat wearing tiny headphones next to a man in sunglasses",
+              "camera": "none"
+            },
+            {
+              "say": "They hid a microphone and an antenna inside the cat's body.",
+              "say_id": "Mereka menyembunyikan mikrofon dan antena di dalam tubuh kucing.",
+              "picture": "a cat with a thin antenna in its tail and a red circle around it",
+              "camera": "none"
+            },
+            {
+              "say": "But cats don't take orders, and the project was dropped.",
+              "say_id": "Tapi kucing nggak mau disuruh-suruh, dan proyeknya dibatalkan.",
+              "picture": "a cat walking away from a frustrated agent stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Bat Bombs",
+      "name_id": "Bom Kelelawar",
+      "icon_query": "a bat",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In World War Two, America tested strapping tiny firebombs to bats.",
+              "say_id": "Saat Perang Dunia Kedua, Amerika mencoba memasang bom api kecil ke kelelawar.",
+              "picture": "a bat with a tiny bomb strapped to it",
+              "camera": "none"
+            },
+            {
+              "say": "The plan was to drop them over cities, where they would roost and burn.",
+              "say_id": "Rencananya, kelelawar dijatuhkan ke kota, bersarang, lalu membakar bangunan.",
+              "picture": "bats flying out of a box over small rooftops",
+              "camera": "none"
+            },
+            {
+              "say": "During a test, some escaped and burned down the test airfield.",
+              "say_id": "Saat uji coba, beberapa kabur dan membakar lapangan uji mereka sendiri.",
+              "picture": "an airfield building on fire and a shocked officer stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Emperor Norton",
+      "name_id": "Kaisar Norton",
+      "icon_query": "a crown",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1859, a broke businessman declared himself Emperor of the United States.",
+              "say_id": "Tahun 1859, pengusaha bangkrut menyatakan diri sebagai Kaisar Amerika Serikat.",
+              "picture": "a stick figure in a fancy uniform and crown waving a paper",
+              "camera": "none"
+            },
+            {
+              "say": "San Francisco played along, and some shops accepted his homemade money.",
+              "say_id": "Warga San Francisco ikut main, dan beberapa toko menerima uang buatannya.",
+              "picture": "a shopkeeper stick figure taking a paper note from the emperor",
+              "camera": "none"
+            },
+            {
+              "say": "When he died, about thirty thousand people came to his funeral.",
+              "say_id": "Saat dia meninggal, sekitar tiga puluh ribu orang datang ke pemakamannya.",
+              "picture": "a huge crowd of stick figures with hats off",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Christmas Truce",
+      "name_id": "Gencatan Senjata Natal",
+      "icon_query": "a football",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "On Christmas 1914, British and German soldiers stopped fighting.",
+              "say_id": "Saat Natal 1914, tentara Inggris dan Jerman berhenti bertempur.",
+              "picture": "two trenches with soldiers peeking out, snow falling",
+              "camera": "none"
+            },
+            {
+              "say": "They met between the trenches, swapped gifts, and sang carols.",
+              "say_id": "Mereka bertemu di antara parit, tukar hadiah, dan nyanyi lagu Natal.",
+              "picture": "two soldier stick figures shaking hands and exchanging a small gift",
+              "camera": "none"
+            },
+            {
+              "say": "Some even played football. Then the war went on.",
+              "say_id": "Beberapa bahkan main bola. Lalu perangnya lanjut lagi.",
+              "picture": "soldier stick figures kicking a ball on a snowy field",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The War of Jenkins' Ear",
+      "name_id": "Perang Telinga Jenkins",
+      "icon_query": "an ear",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "A British captain named Jenkins said Spanish guards cut off his ear.",
+              "say_id": "Kapten Inggris bernama Jenkins bilang penjaga Spanyol memotong telinganya.",
+              "picture": "a captain stick figure holding his head where an ear is missing",
+              "camera": "none"
+            },
+            {
+              "say": "Years later, he showed the ear to Parliament, in a jar.",
+              "say_id": "Bertahun-tahun kemudian, dia menunjukkan telinga itu ke parlemen, di dalam toples.",
+              "picture": "a stick figure holding up a jar with an ear inside to shocked politicians",
+              "camera": "none"
+            },
+            {
+              "say": "In 1739, Britain went to war with Spain, and named it after the ear.",
+              "say_id": "Tahun 1739, Inggris perang dengan Spanyol, dan perangnya dinamai pakai telinga itu.",
+              "picture": "two warships firing at each other with a small ear drawn above them",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Great Moon Hoax",
+      "name_id": "Hoaks Besar Bulan",
+      "icon_query": "the moon",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1835, a New York newspaper said a telescope had found life on the Moon.",
+              "say_id": "Tahun 1835, koran New York bilang teleskop menemukan kehidupan di Bulan.",
+              "picture": "a stick figure looking through a giant telescope at the Moon",
+              "camera": "none"
+            },
+            {
+              "say": "It described unicorns, and people with bat wings.",
+              "say_id": "Koran itu menggambarkan unicorn, dan manusia bersayap kelelawar.",
+              "picture": "a small figure with bat wings and a unicorn standing on the Moon",
+              "camera": "none"
+            },
+            {
+              "say": "Thousands believed it, and the paper's sales went through the roof.",
+              "say_id": "Ribuan orang percaya, dan penjualan korannya meledak.",
+              "picture": "a crowd grabbing newspapers from a boy stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Carrington Event",
+      "name_id": "Peristiwa Carrington",
+      "icon_query": "the sun",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1859, a huge solar storm hit the Earth.",
+              "say_id": "Tahun 1859, badai matahari raksasa menghantam Bumi.",
+              "picture": "a big angry sun shooting flames toward a small Earth",
+              "camera": "none"
+            },
+            {
+              "say": "Telegraph wires threw sparks, and some kept working with their batteries unplugged.",
+              "say_id": "Kabel telegraf mengeluarkan percikan, dan sebagian tetap jalan meski baterainya dicabut.",
+              "picture": "a telegraph operator stick figure jumping back from sparks",
+              "camera": "none"
+            },
+            {
+              "say": "Northern lights were seen as far south as the Caribbean.",
+              "say_id": "Aurora terlihat sampai sejauh Karibia.",
+              "picture": "colourful wavy lights over a beach with palm trees",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Wojtek the Bear",
+      "name_id": "Wojtek si Beruang",
+      "icon_query": "a bear",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In World War Two, Polish soldiers adopted a bear cub called Wojtek.",
+              "say_id": "Saat Perang Dunia Kedua, tentara Polandia mengadopsi anak beruang bernama Wojtek.",
+              "picture": "soldier stick figures feeding a bottle to a bear cub",
+              "camera": "none"
+            },
+            {
+              "say": "He was officially made a soldier, with a rank and a number.",
+              "say_id": "Dia resmi dijadikan tentara, lengkap dengan pangkat dan nomor.",
+              "picture": "a bear wearing a small soldier cap saluting",
+              "camera": "none"
+            },
+            {
+              "say": "In battle, he helped carry heavy boxes of ammunition.",
+              "say_id": "Saat bertempur, dia bantu mengangkut kotak amunisi yang berat.",
+              "picture": "a bear carrying a big wooden crate next to soldiers",
+              "camera": "none"
+            }
+          ]
+        }
+      ],
+      "is_short_highlight": true,
+      "short_hook": "A real bear served in the army and carried ammunition.",
+      "short_hook_id": "Seekor beruang beneran jadi tentara dan mengangkut amunisi."
+    },
+    {
+      "name": "Violet Jessop",
+      "name_id": "Violet Jessop",
+      "icon_query": "a ship",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "Violet Jessop worked on ships, and three of them had disasters.",
+              "say_id": "Violet Jessop bekerja di kapal, dan tiga di antaranya kena musibah.",
+              "picture": "a woman stick figure in a nurse uniform on a ship deck",
+              "camera": "none"
+            },
+            {
+              "say": "She survived the Titanic sinking, and a crash on its sister ship.",
+              "say_id": "Dia selamat dari tenggelamnya Titanic, dan tabrakan kapal saudaranya.",
+              "picture": "a sinking ship and a woman stick figure in a lifeboat",
+              "camera": "none"
+            },
+            {
+              "say": "Then she survived the sinking of a third sister ship, too.",
+              "say_id": "Lalu dia juga selamat dari tenggelamnya kapal saudara yang ketiga.",
+              "picture": "a woman stick figure holding three fingers up, dripping wet",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The 1904 Olympic Marathon",
+      "name_id": "Maraton Olimpiade 1904",
+      "icon_query": "a running shoe",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "The first man to finish had ridden most of the way in a car.",
+              "say_id": "Pelari pertama yang finis ternyata naik mobil hampir sepanjang rute.",
+              "picture": "a runner stick figure waving from the back seat of an old car",
+              "camera": "none"
+            },
+            {
+              "say": "The real winner was given rat poison and brandy as a boost during the race.",
+              "say_id": "Pemenang aslinya diberi racun tikus dan brendi sebagai penambah tenaga selama lomba.",
+              "picture": "a tired runner stick figure being handed a bottle by a coach",
+              "camera": "none"
+            },
+            {
+              "say": "Another runner ate rotten apples, then stopped for a nap.",
+              "say_id": "Pelari lain makan apel busuk, lalu berhenti buat tidur siang.",
+              "picture": "a runner stick figure sleeping under a tree next to apples",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Urine Tax",
+      "name_id": "Pajak Air Seni",
+      "icon_query": "a coin",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In ancient Rome, urine was collected to clean clothes and tan leather.",
+              "say_id": "Di Romawi kuno, air seni dikumpulkan buat mencuci baju dan menyamak kulit.",
+              "picture": "a stick figure washing a toga in a big tub",
+              "camera": "none"
+            },
+            {
+              "say": "Emperor Vespasian put a tax on it.",
+              "say_id": "Kaisar Vespasianus lalu memajakinya.",
+              "picture": "an emperor stick figure holding a coin next to a public toilet",
+              "camera": "none"
+            },
+            {
+              "say": "His son complained, and Vespasian said: money doesn't stink.",
+              "say_id": "Anaknya protes, dan Vespasianus bilang: uang itu nggak bau.",
+              "picture": "an emperor stick figure sniffing a coin and smiling",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Lord Byron's Bear",
+      "name_id": "Beruang Lord Byron",
+      "icon_query": "a teddy bear",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "When the poet Lord Byron studied at Cambridge, dogs were not allowed.",
+              "say_id": "Saat penyair Lord Byron kuliah di Cambridge, anjing dilarang.",
+              "picture": "a sign with a crossed out dog next to a college gate",
+              "camera": "none"
+            },
+            {
+              "say": "So he brought a pet bear instead.",
+              "say_id": "Jadi dia malah membawa beruang peliharaan.",
+              "picture": "a young man stick figure walking a bear on a leash",
+              "camera": "none"
+            },
+            {
+              "say": "The rules said nothing about bears.",
+              "say_id": "Aturannya sama sekali nggak menyebut beruang.",
+              "picture": "a confused professor stick figure reading a long rule book",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Beard Tax",
+      "name_id": "Pajak Jenggot",
+      "icon_query": "a beard",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1698, Russia's Tsar Peter the Great wanted Russia to look more modern.",
+              "say_id": "Tahun 1698, Tsar Peter Agung ingin Rusia kelihatan lebih modern.",
+              "picture": "a tall tsar stick figure pointing at a picture of a clean shaved man",
+              "camera": "none"
+            },
+            {
+              "say": "So men who wanted to keep their beards had to pay a tax.",
+              "say_id": "Jadi pria yang mau tetap berjenggot harus bayar pajak.",
+              "picture": "a man with a long beard handing over coins",
+              "camera": "none"
+            },
+            {
+              "say": "They even had to carry a token to prove they had paid.",
+              "say_id": "Mereka bahkan harus bawa token sebagai bukti sudah bayar.",
+              "picture": "a bearded man showing a small round token to a guard",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mary Toft",
+      "name_id": "Mary Toft",
+      "icon_query": "a rabbit",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1726, an English woman named Mary Toft claimed she gave birth to rabbits.",
+              "say_id": "Tahun 1726, wanita Inggris bernama Mary Toft mengaku melahirkan kelinci.",
+              "picture": "a woman stick figure in bed with small rabbits around her",
+              "camera": "none"
+            },
+            {
+              "say": "Some of the King's own doctors believed her.",
+              "say_id": "Beberapa dokter Raja sendiri percaya.",
+              "picture": "doctor stick figures in wigs staring at a rabbit in amazement",
+              "camera": "none"
+            },
+            {
+              "say": "Then she confessed it was a hoax, and the doctors were laughed at for years.",
+              "say_id": "Lalu dia mengaku itu tipuan, dan para dokternya ditertawakan bertahun-tahun.",
+              "picture": "people laughing and pointing at an embarrassed doctor stick figure",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Gimli Glider",
+      "name_id": "Gimli Glider",
+      "icon_query": "an airplane",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1983, a Canadian airliner ran out of fuel in the middle of a flight.",
+              "say_id": "Tahun 1983, pesawat penumpang Kanada kehabisan bahan bakar di tengah penerbangan.",
+              "picture": "an airplane in the sky with an empty fuel gauge",
+              "camera": "none"
+            },
+            {
+              "say": "The fuel had been measured in pounds instead of kilograms.",
+              "say_id": "Bahan bakarnya dihitung pakai pon, bukan kilogram.",
+              "picture": "a stick figure looking at a calculator with a big red X",
+              "camera": "none"
+            },
+            {
+              "say": "The pilots glided it down onto an old airfield, and everyone survived.",
+              "say_id": "Pilotnya melayang turun ke lapangan terbang tua, dan semua selamat.",
+              "picture": "a plane landing on a runway while people cheer",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Napoleon's Rabbit Attack",
+      "name_id": "Napoleon Diserang Kelinci",
+      "icon_query": "a rabbit's head",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1807, the story goes, Napoleon's staff set up a rabbit hunt for him.",
+              "say_id": "Tahun 1807, katanya, staf Napoleon menyiapkan perburuan kelinci untuknya.",
+              "picture": "a short stick figure in a bicorne hat holding a hunting gun",
+              "camera": "none"
+            },
+            {
+              "say": "But the rabbits were tame, and ran at Napoleon instead of away.",
+              "say_id": "Tapi kelincinya jinak, dan malah lari ke arah Napoleon, bukan kabur.",
+              "picture": "many rabbits running toward a surprised man in a bicorne hat",
+              "camera": "none"
+            },
+            {
+              "say": "The great general had to retreat to his carriage.",
+              "say_id": "Jenderal hebat itu harus mundur ke keretanya.",
+              "picture": "a man in a bicorne hat jumping into a carriage, rabbits behind",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dagen H",
+      "name_id": "Dagen H",
+      "icon_query": "a car",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "In 1967, the whole of Sweden switched from driving on the left to the right.",
+              "say_id": "Tahun 1967, seluruh Swedia pindah dari menyetir di kiri ke kanan.",
+              "picture": "cars on a road with a big arrow switching sides",
+              "camera": "none"
+            },
+            {
+              "say": "At five in the morning, every car stopped, moved across the road, and waited.",
+              "say_id": "Jam lima pagi, semua mobil berhenti, pindah ke sisi jalan lain, dan menunggu.",
+              "picture": "many cars stopped in the middle of a road at dawn",
+              "camera": "none"
+            },
+            {
+              "say": "Then they carried on, on the other side.",
+              "say_id": "Lalu mereka lanjut jalan, di sisi yang lain.",
+              "picture": "cars driving on the right with a smiling traffic officer",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Stone of Scone Heist",
+      "name_id": "Pencurian Batu Scone",
+      "icon_query": "a stone block",
+      "segments": [
+        {
+          "beats": [
+            {
+              "say": "On Christmas Day 1950, four Scottish students broke into Westminster Abbey.",
+              "say_id": "Saat Natal 1950, empat mahasiswa Skotlandia menyelinap ke Westminster Abbey.",
+              "picture": "four student stick figures sneaking into a big church at night",
+              "camera": "none"
+            },
+            {
+              "say": "They took the Stone of Scone, used to crown kings, back to Scotland.",
+              "say_id": "Mereka membawa Batu Scone, yang dipakai untuk menobatkan raja, pulang ke Skotlandia.",
+              "picture": "students carrying a heavy stone block into an old car",
+              "camera": "none"
+            },
+            {
+              "say": "They even dropped it and broke it on the way.",
+              "say_id": "Mereka bahkan sempat menjatuhkannya sampai patah di jalan.",
+              "picture": "a stone block broken into two pieces and worried students",
+              "camera": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "outro": [
+    {
+      "beats": [
+        {
+          "say": "Which one was the weirdest? Tell me in the comments.",
+          "say_id": "Menurut lo mana yang paling aneh? Tulis di komentar.",
+          "picture": "a stick figure scratching his head next to a pig, a bucket and an emu",
+          "camera": "none"
+        }
+      ]
+    }
+  ]
+}

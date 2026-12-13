@@ -1,0 +1,31 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# --- never commit: private data and sign-ins ---
+# YouTube / Google / TikTok / Meta sign-in files and client secrets
+backend/secrets/
+**/client_secret*.json
+**/*token*.json
+.env
+.env.*
+*.pem
+*.key
+# the database (channels, jobs, content; can hold account info)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+# media: pictures, clips, renders, music (many GB)
+backend/media/
+# the Flow Chrome profile (a signed-in Google browser session)
+backend/.flow-profile/
+.flow-profile/
+
+# --- build and tool folders ---
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.claude/settings.local.json

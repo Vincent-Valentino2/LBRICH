@@ -1,0 +1,1463 @@
+{
+  "format": "cinematic",
+  "version": 1,
+  "title": "Oldboy (2003) — Fifteen Years in One Room",
+  "subtitle": "The full story, told from inside Oh Dae-su's head",
+  "genre": "psychological",
+  "film": {
+    "title": "Oldboy",
+    "year": 2003,
+    "director": "Park Chan-wook",
+    "tmdb_query": "Oldboy 2003"
+  },
+  "spoilers": "full",
+  "pov": "daesu",
+  "channel_id": "bcc18b690e23",
+  "target_minutes": 10,
+  "notes": "Narration is original writing: no lines are transcribed or translated from the film. Characters are drawn from the text designs only, not from the actors. Violence is implied, never shown. Two people play Dae-su: REF-DAESU88 before the room, REF-DAESU after it.",
+  "voice": {
+    "engine": "edge",
+    "id": "en-US-AndrewNeural",
+    "rate": "-10%",
+    "pitch": "-2Hz"
+  },
+  "look": {
+    "aspect": "16:9",
+    "letterbox": "2.39",
+    "grade": "cold-green",
+    "grain": 0.35,
+    "style": "Seoul 1988 and 2003, 35mm film still, sickly green and amber practical light, deep shadows, saturated reds as the only warm colour, symmetrical static compositions, film grain, no text, no gore"
+  },
+  "bible": {
+    "logline": "A man locked in a room for fifteen years without a reason is suddenly let go, and has five days to learn why, without realising the answer was built to destroy him.",
+    "pov_rule": "We only see what Dae-su sees or is told. The flashbacks to the school are his memory coming back.",
+    "voice_rule": "Close third person ('Dae-su...'). First person ('I') only in the cold open and the last line.",
+    "motifs": {
+      "dumplings": "Fifteen years of the same meal: his prison, and later his only clue.",
+      "wings": "The paper angel wings: his daughter, lost on the pavement, found again in the album.",
+      "hand": "The ink tally on his hand, one line a year.",
+      "corridor": "The long green corridor: the one time he wins by force."
+    },
+    "camera_rule": "Room scenes: wide and static. From the release on: slow push-ins. The penthouse: very wide, then very close."
+  },
+  "cast": [
+    {
+      "id": "daesu",
+      "ref": "REF-DAESU",
+      "name": "Oh Dae-su",
+      "role": "point of view, after fifteen years in the room",
+      "design": "Korean man in his late 40s, wild thick black hair to the collar with grey streaks, heavy brows, gaunt cheeks, intense dark eyes, faint scar on the chin, cheap ill-fitting dark grey suit with an open-collar white shirt. Broad shoulders, hard knuckles, stands slightly hunched like a boxer."
+    },
+    {
+      "id": "daesu88",
+      "ref": "REF-DAESU88",
+      "name": "Young Dae-su",
+      "role": "the same man in 1988, before the room",
+      "design": "Korean man in his early 30s, round soft face, neat side-parted short black hair, flushed cheeks, loosened patterned tie, wrinkled beige office shirt and brown suit trousers, cheap wristwatch. Loud, sloppy, harmless."
+    },
+    {
+      "id": "mido",
+      "ref": "REF-MIDO",
+      "name": "Mi-do",
+      "role": "young sushi chef who decides to help him",
+      "design": "Korean woman of about 20, small and slight, chin-length black bob with a straight fringe, large curious eyes, no makeup, white chef's jacket at work, oversized grey hoodie at home. Quick, direct, unafraid."
+    },
+    {
+      "id": "woojin",
+      "ref": "REF-WOOJIN",
+      "name": "Lee Woo-jin",
+      "role": "the man who paid for the room",
+      "design": "Korean man who looks about 35, slim and very still, smooth pale face, short neat black hair swept back, thin elegant eyebrows, faint polite smile, perfectly tailored charcoal suit and camel overcoat, black leather gloves."
+    },
+    {
+      "id": "joohwan",
+      "ref": "REF-JOOHWAN",
+      "name": "Joo-hwan",
+      "role": "Dae-su's oldest friend",
+      "design": "Korean man in his early 30s in 1988, tall and thin, square glasses, short neat hair, navy windbreaker over a sweater, a patient, tired expression."
+    },
+    {
+      "id": "park",
+      "ref": "REF-PARK",
+      "name": "Park",
+      "role": "runs the private prison",
+      "design": "Stocky Korean man in his 50s, slicked-back thinning hair, gold-rimmed tinted glasses, shiny maroon shirt open at the neck, gold chain, cigarette in hand, the smug face of a small businessman."
+    },
+    {
+      "id": "suah",
+      "ref": "REF-SUAH",
+      "name": "Soo-ah",
+      "role": "Woo-jin's sister, seen only in the past",
+      "design": "Korean schoolgirl of about 17 in the 1970s, long straight black hair held back with a white band, navy sailor-collar school uniform, gentle smile, slightly sad eyes."
+    }
+  ],
+  "locations": [
+    {
+      "id": "black",
+      "ambience": null
+    },
+    {
+      "id": "police",
+      "desc": "1988 Seoul police station at night, scuffed green walls, metal desks, fluorescent tubes",
+      "ambience": "office-hum"
+    },
+    {
+      "id": "street",
+      "desc": "1988 Seoul back street at night in heavy rain, one lit phone booth, wet asphalt",
+      "ambience": "rain-window"
+    },
+    {
+      "id": "room",
+      "desc": "windowless cell made up like a cheap hotel room: flowered wallpaper, bed, desk, TV, a painting, a steel door with a slot",
+      "ambience": "fridge-hum"
+    },
+    {
+      "id": "rooftop",
+      "desc": "gravel rooftop of an office building at dusk, water tanks, the city all around",
+      "ambience": "drip-wind"
+    },
+    {
+      "id": "sushi",
+      "desc": "small late-night sushi bar, wooden counter, glass case of fish, warm low light",
+      "ambience": "diner-murmur"
+    },
+    {
+      "id": "apartment",
+      "desc": "Mi-do's tiny one-room apartment, floor mattress, kitchenette, a lamp, plants on the sill",
+      "ambience": "fridge-hum"
+    },
+    {
+      "id": "city",
+      "desc": "2003 Seoul streets, back alleys and food stalls at night, neon and delivery scooters",
+      "ambience": "diner-murmur"
+    },
+    {
+      "id": "prison",
+      "desc": "the hidden 7.5th floor: a shabby office and a long narrow green corridor lit by fluorescent tubes",
+      "ambience": "footsteps-corridor"
+    },
+    {
+      "id": "school",
+      "desc": "an old high school in the afternoon: empty corridors, classrooms, a dusty library of yearbooks",
+      "ambience": "clock-room"
+    },
+    {
+      "id": "dam",
+      "desc": "a high concrete dam over a grey river at dusk, a railing, wind",
+      "ambience": "waves-far"
+    },
+    {
+      "id": "penthouse",
+      "desc": "a minimal glass penthouse at the top of a tower at night, marble floor, the city below, a private elevator",
+      "ambience": "room-tone-low"
+    },
+    {
+      "id": "snow",
+      "desc": "a wide empty field of snow under a white sky, one bare tree",
+      "ambience": "drip-wind"
+    }
+  ],
+  "music": {
+    "rule": "Almost none. A low drone from the 7.5th floor on. A waltz-like piano only on the end card.",
+    "end_card": "sparse piano, 3 notes, repeat"
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "act": 0,
+      "name": "Cold open",
+      "location": "black",
+      "lines": [
+        {
+          "say": "For fifteen years, I ate the same meal.",
+          "hold_after": 1.2
+        },
+        {
+          "say": "Fried dumplings. Pushed through a slot at the bottom of a steel door, every day."
+        },
+        {
+          "say": "I never saw who made them. I never found out why I was there.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "When they finally let me out, I thought the question was why they locked me up.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "It wasn't. The question was why they let me go.",
+          "hold_after": 2.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s01-01",
+          "kind": "black",
+          "dur": 3,
+          "sfx": [
+            "lid-close"
+          ]
+        },
+        {
+          "id": "s01-02",
+          "kind": "still",
+          "frame": "extreme close-up, low",
+          "keyframe": "a dented metal tray of fried dumplings sliding through a narrow slot at the bottom of a steel door, harsh light from outside",
+          "move": "push-in slow",
+          "cue": "dumplings",
+          "fx": [
+            "flicker"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s01-03",
+          "kind": "video",
+          "frame": "wide, static, from behind",
+          "keyframe": "REF-DAESU seen from behind, sitting on the edge of a bed in a windowless room, lit only by the blue glow of a television",
+          "motion": "the TV light flickers across the wall; he does not move",
+          "cue": "never",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "drone-low"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s01-04",
+          "kind": "still",
+          "frame": "close-up, centred",
+          "keyframe": "REF-DAESU's face in deep shadow, wild hair, eyes fixed straight ahead, a single line of light across his eyes",
+          "move": "push-in slow",
+          "cue": "thought",
+          "dur": 6
+        },
+        {
+          "id": "s01-05",
+          "kind": "title",
+          "text": "OLDBOY (2003)\nOh Dae-su's story",
+          "cue": "go",
+          "sfx": [
+            "stinger-hit"
+          ],
+          "dur": 4
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "act": 1,
+      "name": "The worst birthday",
+      "location": "police",
+      "lines": [
+        {
+          "say": "Seoul, 1988. Oh Dae-su sells things for a living. He has a wife, a little daughter, and a drinking problem."
+        },
+        {
+          "say": "Tonight is his daughter's birthday. Her present is under his arm: a pair of white paper angel wings in a box with a ribbon."
+        },
+        {
+          "say": "He never gets it home. He spends the night in a police station instead, too drunk to stand, making a scene for anyone who'll watch.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "Around midnight, his oldest friend, Joo-hwan, comes to take him home.",
+          "hold_after": 1.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s02-01",
+          "kind": "video",
+          "frame": "wide, static",
+          "keyframe": "a cramped 1988 Seoul police station at night, scuffed green walls, metal desks, two tired officers, a drunk man in a brown suit slumped on a bench at the back",
+          "motion": "a fluorescent tube flickers; an officer turns a page",
+          "fx": [
+            "flicker"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s02-02",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "a small white gift box tied with a red ribbon on a police station bench, a pair of folded white paper angel wings peeking out",
+          "move": "push-in slow",
+          "cue": "wings",
+          "fx": [
+            "dust"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s02-03",
+          "kind": "still",
+          "frame": "medium, eye level",
+          "keyframe": "REF-DAESU88 laughing loudly with his tie undone, sitting in front of a police desk, an annoyed officer glaring at him",
+          "move": "drift right",
+          "cue": "scene",
+          "dur": 6
+        },
+        {
+          "id": "s02-04",
+          "kind": "still",
+          "frame": "wide, doorway",
+          "keyframe": "REF-JOOHWAN in a navy windbreaker standing in the police station doorway, bowing apologetically to an officer, rain on his shoulders",
+          "move": "none",
+          "cue": "Joo-hwan",
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "act": 1,
+      "name": "The phone booth",
+      "location": "street",
+      "lines": [
+        {
+          "say": "Outside it's pouring. Dae-su stumbles into a phone booth to call his little girl and say happy birthday."
+        },
+        {
+          "say": "He passes the receiver to Joo-hwan for a moment, so his friend can say it too."
+        },
+        {
+          "say": "When Joo-hwan turns back, the booth is empty.",
+          "hold_after": 1.5
+        },
+        {
+          "say": "The paper wings lie on the wet pavement. Dae-su is gone.",
+          "hold_after": 2.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s03-01",
+          "kind": "video",
+          "frame": "wide, high angle",
+          "keyframe": "a 1988 Seoul back street at night in heavy rain, a single lit phone booth, two men crowded inside it",
+          "motion": "rain streams down; the booth light hums",
+          "fx": [
+            "rain-shadow"
+          ],
+          "sfx": [
+            "rain-window"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s03-02",
+          "kind": "still",
+          "frame": "medium, through glass",
+          "keyframe": "REF-JOOHWAN holding a phone receiver, turning to look behind him, the phone booth door swinging open onto the empty rainy street",
+          "move": "push-in slow",
+          "cue": "empty",
+          "sfx": [
+            "phone-ring-far"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s03-03",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "a soaked white gift box and crushed paper angel wings lying in a puddle on dark asphalt, rain hitting the water",
+          "move": "push-in slow",
+          "cue": "wings",
+          "dur": 6
+        },
+        {
+          "id": "s03-04",
+          "kind": "black",
+          "dur": 3,
+          "sfx": [
+            "drone-rise"
+          ],
+          "cue": "gone"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "act": 1,
+      "name": "The room",
+      "location": "room",
+      "lines": [
+        {
+          "say": "He wakes up in a room."
+        },
+        {
+          "say": "A bed. A desk. A television. A painting on the wall. Flowered wallpaper. No window. A steel door with a slot at the bottom."
+        },
+        {
+          "say": "He asks the door why. He asks it a thousand times. The door never answers. Only the dumplings come.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "And every night, at the same hour, gas hisses from a vent in the ceiling, and he sleeps.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s04-01",
+          "kind": "still",
+          "frame": "wide, static",
+          "keyframe": "a windowless room made up like a cheap hotel room, faded flowered wallpaper, a single bed, a desk, an old television, a framed painting, a steel door; REF-DAESU88 sitting up in the bed, confused",
+          "move": "none",
+          "cue": "room",
+          "dur": 7
+        },
+        {
+          "id": "s04-02",
+          "kind": "still",
+          "frame": "close-up, low angle",
+          "keyframe": "REF-DAESU88 pounding both fists against a steel door, mouth open, face red",
+          "move": "push-in slow",
+          "cue": "thousand",
+          "sfx": [
+            "punch-muffled"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s04-03",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "a dented metal tray of fried dumplings and a cup of water left on the floor in front of a slot in a steel door",
+          "move": "none",
+          "cue": "dumplings",
+          "dur": 6
+        },
+        {
+          "id": "s04-04",
+          "kind": "video",
+          "frame": "close-up, looking up",
+          "keyframe": "a small metal vent in a yellowed ceiling, a thin pale mist starting to drift out of it",
+          "motion": "a faint mist slowly curls down out of the vent",
+          "cue": "gas",
+          "fx": [
+            "smoke"
+          ],
+          "sfx": [
+            "drone-low"
+          ],
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "act": 1,
+      "name": "The news",
+      "location": "room",
+      "lines": [
+        {
+          "say": "A year in, the television tells him his wife has been murdered."
+        },
+        {
+          "say": "The police have a suspect. His fingerprints are all over the scene. The suspect is Oh Dae-su."
+        },
+        {
+          "say": "His daughter has been sent overseas, to be adopted by strangers."
+        },
+        {
+          "say": "To everyone outside, he's a killer on the run. And he can't even prove he's still alive.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s05-01",
+          "kind": "video",
+          "frame": "medium, static",
+          "keyframe": "an old television in a dark room showing a news broadcast, its blue light on the flowered wallpaper",
+          "motion": "the screen light flickers and shifts",
+          "fx": [
+            "flicker"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s05-02",
+          "kind": "still",
+          "frame": "close-up",
+          "keyframe": "REF-DAESU88's face lit blue by a television, completely frozen, tears on his cheeks",
+          "move": "push-in slow",
+          "cue": "suspect",
+          "dur": 6
+        },
+        {
+          "id": "s05-03",
+          "kind": "still",
+          "frame": "insert, screen",
+          "keyframe": "a blurry photograph of a small smiling girl on an old television screen, scan lines across it",
+          "move": "push-in slow",
+          "cue": "daughter",
+          "fx": [
+            "oldfilm"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s05-04",
+          "kind": "still",
+          "frame": "wide, high angle",
+          "keyframe": "REF-DAESU88 curled on the floor of the windowless room, small in the frame, the TV glow on him",
+          "move": "none",
+          "cue": "alive",
+          "sfx": [
+            "drone-low"
+          ],
+          "dur": 7
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "act": 2,
+      "name": "Fifteen years",
+      "location": "room",
+      "lines": [
+        {
+          "say": "So he makes a plan."
+        },
+        {
+          "say": "He writes down every person he ever wronged. Notebook after notebook of names. Somewhere in that list is the reason."
+        },
+        {
+          "say": "He hits the wall until his knuckles turn to stone. He boxes with the television until he's faster than the people on it."
+        },
+        {
+          "say": "Every night, with a pair of steel chopsticks, he scrapes at the wall behind his bed."
+        },
+        {
+          "say": "And every year, he marks his hand with ink. One line. Then another. Then fifteen.",
+          "hold_after": 2.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s06-01",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "a stack of cheap notebooks on a desk, every page covered edge to edge in handwritten names",
+          "move": "push-in slow",
+          "cue": "names",
+          "dur": 6
+        },
+        {
+          "id": "s06-02",
+          "kind": "video",
+          "frame": "medium, eye level",
+          "keyframe": "REF-DAESU, older now with wild hair, shadow-boxing in front of a television in the windowless room, sweat on his face",
+          "motion": "he throws fast punches at the air; the TV light flickers",
+          "cue": "boxes",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "punch-muffled"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s06-03",
+          "kind": "still",
+          "frame": "extreme close-up",
+          "keyframe": "a pair of steel chopsticks scraping a small dark hole in crumbling plaster behind a bed, plaster dust falling",
+          "move": "push-in slow",
+          "cue": "chopsticks",
+          "fx": [
+            "dust"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s06-04",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "the back of a man's hand resting on a desk, fifteen small crude ink tally lines across it",
+          "move": "push-in slow",
+          "cue": "fifteen",
+          "sfx": [
+            "stinger-hit"
+          ],
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "act": 2,
+      "name": "Out",
+      "location": "rooftop",
+      "lines": [
+        {
+          "say": "In the fifteenth year, the hole reaches the outside. He pushes a finger through and feels rain.",
+          "hold_after": 1.2
+        },
+        {
+          "say": "That same night, the gas comes early."
+        },
+        {
+          "say": "He wakes up on a rooftop in the middle of the city, climbing out of an open trunk, wearing a new suit."
+        },
+        {
+          "say": "He's free. He has no idea why.",
+          "hold_after": 2.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s07-01",
+          "kind": "still",
+          "frame": "extreme close-up",
+          "keyframe": "a fingertip pushed through a small rough hole in a wall, raindrops landing on it, a sliver of night outside",
+          "move": "push-in slow",
+          "cue": "rain",
+          "fx": [
+            "rain-shadow"
+          ],
+          "sfx": [
+            "rain-window"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s07-02",
+          "kind": "video",
+          "frame": "wide, static",
+          "keyframe": "a gravel rooftop at dusk, water tanks, the city all around, an open old-fashioned travel trunk; REF-DAESU climbing out of it in a cheap new suit",
+          "motion": "wind moves his hair as he slowly stands",
+          "cue": "rooftop",
+          "sfx": [
+            "drip-wind"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s07-03",
+          "kind": "still",
+          "frame": "medium, from behind",
+          "keyframe": "REF-DAESU standing at the edge of a rooftop at dusk, looking out over a huge modern city he doesn't recognise",
+          "move": "push-out slow",
+          "cue": "free",
+          "dur": 7
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "act": 2,
+      "name": "The sushi bar",
+      "location": "sushi",
+      "lines": [
+        {
+          "say": "He walks until he finds a sushi bar. He tells the young chef behind the counter that he wants to eat something alive."
+        },
+        {
+          "say": "Her name is Mi-do. She serves it to him and watches him eat it. Then she watches him slide off the stool and hit the floor."
+        },
+        {
+          "say": "He wakes up in her apartment. She's read the notebooks in his pocket. She isn't scared of him. She wants to know how the story ends.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s08-01",
+          "kind": "still",
+          "frame": "wide, eye level",
+          "keyframe": "a small late-night sushi bar with a wooden counter, warm low light, REF-MIDO in a white chef's jacket behind the counter, REF-DAESU alone on a stool",
+          "move": "drift left",
+          "sfx": [
+            "cutlery"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s08-02",
+          "kind": "still",
+          "frame": "close-up",
+          "keyframe": "REF-MIDO leaning on the sushi counter, watching someone off-screen with wide curious eyes",
+          "move": "push-in slow",
+          "cue": "Mi-do",
+          "dur": 6
+        },
+        {
+          "id": "s08-03",
+          "kind": "still",
+          "frame": "wide, low angle",
+          "keyframe": "REF-DAESU lying on the floor beside an overturned bar stool, REF-MIDO leaning over the counter to look down at him",
+          "move": "none",
+          "cue": "floor",
+          "sfx": [
+            "chair-scrape"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s08-04",
+          "kind": "still",
+          "frame": "medium, lamp light",
+          "keyframe": "a tiny apartment at night, REF-DAESU asleep on a floor mattress, REF-MIDO in a grey hoodie sitting cross-legged nearby reading a battered notebook",
+          "move": "push-in slow",
+          "cue": "notebooks",
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "act": 2,
+      "name": "The voice",
+      "location": "apartment",
+      "lines": [
+        {
+          "say": "In the pocket of the new suit there's a wallet full of cash, and a phone."
+        },
+        {
+          "say": "It rings. A calm, educated voice. The man knows about the room. He knows about the dumplings. He sounds like he's enjoying himself."
+        },
+        {
+          "say": "Dae-su has one clue in the whole world, and it's his sense of taste.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s09-01",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "a fat leather wallet stuffed with banknotes and a silver flip phone on a small kitchen table",
+          "move": "push-in slow",
+          "dur": 6
+        },
+        {
+          "id": "s09-02",
+          "kind": "video",
+          "frame": "close-up",
+          "keyframe": "a silver flip phone on a kitchen table, its screen glowing in the dark",
+          "motion": "the phone buzzes and the screen light pulses",
+          "cue": "rings",
+          "sfx": [
+            "phone-ring-far"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s09-03",
+          "kind": "still",
+          "frame": "close-up, side",
+          "keyframe": "REF-DAESU holding a flip phone to his ear in a dark kitchen, jaw clenched, eyes wide",
+          "move": "push-in slow",
+          "cue": "enjoying",
+          "sfx": [
+            "drone-low"
+          ],
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "act": 2,
+      "name": "The taste",
+      "location": "city",
+      "lines": [
+        {
+          "say": "Fifteen years of the same dumplings. He'd know them anywhere."
+        },
+        {
+          "say": "With Mi-do beside him, he eats his way across the city, one takeaway place after another, until a single bite stops him cold."
+        },
+        {
+          "say": "He follows the delivery driver to an ordinary building. Between the seventh floor and the eighth, there's a floor that isn't on any sign.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s10-01",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "dozens of open takeaway boxes of fried dumplings covering a small table, chopsticks everywhere",
+          "move": "drift right",
+          "cue": "anywhere",
+          "dur": 6
+        },
+        {
+          "id": "s10-02",
+          "kind": "still",
+          "frame": "close-up",
+          "keyframe": "REF-DAESU chewing slowly with his eyes shut, REF-MIDO watching him across a cluttered table",
+          "move": "push-in slow",
+          "cue": "bite",
+          "sfx": [
+            "stinger-hit"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s10-03",
+          "kind": "video",
+          "frame": "wide, static",
+          "keyframe": "a narrow Seoul alley at night with neon signs, a delivery scooter pulling away, REF-DAESU following on foot at a distance",
+          "motion": "a passing car's headlights sweep across the walls",
+          "cue": "follows",
+          "fx": [
+            "sweep"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s10-04",
+          "kind": "still",
+          "frame": "low angle",
+          "keyframe": "a dim concrete stairwell, a painted 7 on one wall and an 8 above it, and between them an unmarked grey steel door",
+          "move": "push-in slow",
+          "cue": "sign",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "drone-rise"
+          ],
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "act": 3,
+      "name": "The 7.5th floor",
+      "location": "prison",
+      "lines": [
+        {
+          "say": "It's a business. People pay to make other people disappear for a while. No questions asked."
+        },
+        {
+          "say": "The man who runs it, Park, won't say who paid. Dae-su helps him change his mind, with a claw hammer and a great deal of patience."
+        },
+        {
+          "say": "Park hands over a cassette: the client's voice. Then Dae-su steps into the corridor, and the corridor is full of Park's men."
+        },
+        {
+          "say": "There's one way out, and it goes through every one of them.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s11-01",
+          "kind": "still",
+          "frame": "wide, static",
+          "keyframe": "a shabby office with wood panelling and a cheap desk, REF-PARK sitting behind it with a cigarette, sweating",
+          "move": "push-in slow",
+          "cue": "business",
+          "fx": [
+            "smoke"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s11-02",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "a claw hammer resting on a cluttered office desk next to an overflowing ashtray",
+          "move": "push-in slow",
+          "cue": "hammer",
+          "sfx": [
+            "knife-lift"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s11-03",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "an unlabelled cassette tape held between two fingers",
+          "move": "none",
+          "cue": "cassette",
+          "dur": 6
+        },
+        {
+          "id": "s11-04",
+          "kind": "video",
+          "frame": "wide, symmetrical, long lens",
+          "keyframe": "a long narrow corridor lit by green fluorescent tubes, a crowd of men with pipes and bats at the far end, REF-DAESU a dark silhouette in the foreground holding a hammer",
+          "motion": "the tubes flicker; the men shift their weight",
+          "cue": "corridor",
+          "fx": [
+            "flicker"
+          ],
+          "sfx": [
+            "footsteps-corridor",
+            "punch-muffled"
+          ],
+          "dur": 8
+        },
+        {
+          "id": "s11-05",
+          "kind": "still",
+          "frame": "wide, static",
+          "keyframe": "the same green corridor afterwards, blurry shapes of men on the floor, REF-DAESU leaning against the wall at the far end, breathing hard",
+          "move": "push-in slow",
+          "cue": "every",
+          "sfx": [
+            "tinnitus"
+          ],
+          "dur": 7
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "act": 3,
+      "name": "The man in the coat",
+      "location": "city",
+      "lines": [
+        {
+          "say": "He makes it to the street and collapses. A stranger in a good coat helps him into a taxi and tells the driver where to take him."
+        },
+        {
+          "say": "Later, Dae-su realises the stranger knew exactly where Mi-do lived."
+        },
+        {
+          "say": "The stranger is the voice. His name is Lee Woo-jin. Rich, young-looking, and perfectly calm.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "He proposes a game. Five days. If Dae-su can find out why he was locked away, Woo-jin will kill himself. If he can't, Mi-do will die."
+        },
+        {
+          "say": "Dae-su could kill him right there. Woo-jin knows he won't. Not before he knows why.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s12-01",
+          "kind": "still",
+          "frame": "wide, night",
+          "keyframe": "a man in a camel overcoat helping a bloodied REF-DAESU into the back of a taxi on a neon-lit street",
+          "move": "none",
+          "cue": "taxi",
+          "sfx": [
+            "rain-window"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s12-02",
+          "kind": "still",
+          "frame": "medium, street lamp",
+          "keyframe": "REF-WOOJIN standing alone under a street lamp in a camel overcoat and black gloves, hands folded, a faint polite smile",
+          "move": "push-in slow",
+          "cue": "Woo-jin",
+          "sfx": [
+            "drone-low"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s12-03",
+          "kind": "still",
+          "frame": "two-shot, wide gap",
+          "keyframe": "REF-DAESU and REF-WOOJIN facing each other across an empty street at night, far apart",
+          "move": "none",
+          "cue": "game",
+          "dur": 7
+        },
+        {
+          "id": "s12-04",
+          "kind": "title",
+          "text": "FIVE DAYS",
+          "cue": "Five",
+          "sfx": [
+            "stinger-hit"
+          ],
+          "dur": 3
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "act": 3,
+      "name": "Mi-do",
+      "location": "apartment",
+      "lines": [
+        {
+          "say": "Mi-do doesn't leave. She knows what he is: a man with fifteen years missing and blood on his sleeves. She stays anyway."
+        },
+        {
+          "say": "In the tiny apartment, the two of them fall for each other, fast and strangely, as if it had been decided somewhere else."
+        },
+        {
+          "say": "For the first time since 1988, Dae-su isn't alone.",
+          "hold_after": 1.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s13-01",
+          "kind": "still",
+          "frame": "medium, warm lamp",
+          "keyframe": "REF-MIDO bandaging REF-DAESU's bruised hand at a small kitchen table under a warm lamp",
+          "move": "push-in slow",
+          "cue": "stays",
+          "dur": 6
+        },
+        {
+          "id": "s13-02",
+          "kind": "still",
+          "frame": "wide, silhouette",
+          "keyframe": "two silhouettes sitting close together at a small apartment window at night, city lights beyond",
+          "move": "none",
+          "cue": "fall",
+          "fx": [
+            "dust"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s13-03",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "a young woman's hand resting on the back of a man's hand that has fifteen faded ink lines across it",
+          "move": "push-in slow",
+          "cue": "alone",
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "act": 4,
+      "name": "The old school",
+      "location": "school",
+      "lines": [
+        {
+          "say": "The answer is in his past, so he goes back to it. His old high school."
+        },
+        {
+          "say": "Old yearbooks. Woo-jin was there, a year behind him. And so was Woo-jin's sister, Soo-ah."
+        },
+        {
+          "say": "Dae-su remembers her. Then he remembers more.",
+          "hold_after": 2.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s14-01",
+          "kind": "video",
+          "frame": "wide, static",
+          "keyframe": "an empty old school corridor in the late afternoon, sunlight through tall windows, dust in the air",
+          "motion": "dust motes drift slowly through the light",
+          "cue": "school",
+          "fx": [
+            "dust"
+          ],
+          "sfx": [
+            "clock-room"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s14-02",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "an old school yearbook open on a library table, rows of small black-and-white student photos",
+          "move": "push-in slow",
+          "cue": "yearbooks",
+          "dur": 6
+        },
+        {
+          "id": "s14-03",
+          "kind": "still",
+          "frame": "insert, photograph",
+          "keyframe": "a faded black-and-white yearbook photo of REF-SUAH in a sailor-collar school uniform, smiling",
+          "move": "push-in slow",
+          "cue": "Soo-ah",
+          "fx": [
+            "oldfilm"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s14-04",
+          "kind": "still",
+          "frame": "close-up",
+          "keyframe": "REF-DAESU at a library table, his hand frozen on a yearbook page, his face going pale",
+          "move": "push-in slow",
+          "cue": "more",
+          "sfx": [
+            "drone-rise"
+          ],
+          "dur": 6
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "act": 4,
+      "name": "What he saw",
+      "location": "school",
+      "lines": [
+        {
+          "say": "Long before the room, a schoolboy took a shortcut through an empty classroom and saw something through a window: Woo-jin and his sister, far closer than a brother and sister should be."
+        },
+        {
+          "say": "He didn't mean anything by it. He told one friend. Joo-hwan.",
+          "hold_after": 1.0
+        },
+        {
+          "say": "Then he changed schools and forgot all about it. The rumour didn't forget. It grew, the way rumours do, until Soo-ah couldn't bear it."
+        },
+        {
+          "say": "She went to the dam. Her brother went with her. He held her hand, and then he let it go.",
+          "hold_after": 2.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s15-01",
+          "kind": "still",
+          "frame": "medium, from behind",
+          "keyframe": "a teenage boy in a 1970s school uniform seen from behind, looking through a dusty classroom window into the room beyond",
+          "move": "push-in slow",
+          "cue": "window",
+          "fx": [
+            "oldfilm",
+            "dust"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s15-02",
+          "kind": "still",
+          "frame": "insert, frosted glass",
+          "keyframe": "two blurred shapes behind frosted glass, impossible to make out, warm afternoon light",
+          "move": "none",
+          "cue": "closer",
+          "fx": [
+            "oldfilm"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s15-03",
+          "kind": "still",
+          "frame": "medium, two-shot",
+          "keyframe": "two schoolboys in 1970s uniforms whispering beside a row of bicycles, one of them laughing",
+          "move": "drift left",
+          "cue": "friend",
+          "fx": [
+            "oldfilm"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s15-04",
+          "kind": "video",
+          "frame": "wide, static, far",
+          "keyframe": "a high concrete dam at dusk over a grey river, two tiny figures standing at the railing, a girl's long hair and skirt moving in the wind",
+          "motion": "the wind moves her hair; the water churns far below",
+          "cue": "dam",
+          "fx": [
+            "oldfilm"
+          ],
+          "sfx": [
+            "waves-far"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s15-05",
+          "kind": "black",
+          "dur": 3,
+          "cue": "go"
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "act": 5,
+      "name": "The penthouse",
+      "location": "penthouse",
+      "lines": [
+        {
+          "say": "Dae-su goes up Woo-jin's tower with the answer. He thinks he's won."
+        },
+        {
+          "say": "Woo-jin listens politely. Then he corrects him. The real question was never why he locked Dae-su up. It was why he let him out.",
+          "hold_after": 1.5
+        },
+        {
+          "say": "He slides a purple box across the table. Inside is a photo album. It begins with a little girl and a pair of white paper wings.",
+          "hold_after": 1.2
+        },
+        {
+          "say": "It ends with Mi-do.",
+          "hold_after": 3.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s16-01",
+          "kind": "still",
+          "frame": "wide, static",
+          "keyframe": "a minimal glass penthouse at night with a marble floor and the city glittering far below, REF-WOOJIN seated at a long glass table, REF-DAESU standing far from him",
+          "move": "push-in slow",
+          "cue": "tower",
+          "dur": 7
+        },
+        {
+          "id": "s16-02",
+          "kind": "still",
+          "frame": "close-up",
+          "keyframe": "REF-WOOJIN's calm face in cold light, a faint smile",
+          "move": "push-in slow",
+          "cue": "corrects",
+          "dur": 6
+        },
+        {
+          "id": "s16-03",
+          "kind": "still",
+          "frame": "insert, detail",
+          "keyframe": "a square purple gift box on a glass table, a black-gloved hand pushing it forward",
+          "move": "push-in slow",
+          "cue": "purple",
+          "dur": 6
+        },
+        {
+          "id": "s16-04",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "an open photo album, a faded photo of a little girl wearing white paper angel wings at a birthday table",
+          "move": "push-in slow",
+          "cue": "wings",
+          "fx": [
+            "oldfilm"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s16-05",
+          "kind": "still",
+          "frame": "insert, top-down",
+          "keyframe": "a photo album page with a recent snapshot of REF-MIDO in a white chef's jacket behind a sushi counter",
+          "move": "push-in slow",
+          "cue": "Mi-do",
+          "sfx": [
+            "stinger-hit",
+            "tinnitus"
+          ],
+          "dur": 7
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "act": 5,
+      "name": "The price",
+      "location": "penthouse",
+      "lines": [
+        {
+          "say": "None of it was chance. The sushi bar. The phone call. The pull between them. A hypnotist planted it, in both of them, while they slept."
+        },
+        {
+          "say": "Woo-jin's revenge was never the room. It was this moment."
+        },
+        {
+          "say": "Dae-su gets down on the marble and begs. He'll be a dog. He'll be anything, if Mi-do never finds out."
+        },
+        {
+          "say": "And to prove he'll never tell, he silences himself, in the one way that can't be undone.",
+          "hold_after": 2.5
+        }
+      ],
+      "shots": [
+        {
+          "id": "s17-01",
+          "kind": "still",
+          "frame": "insert, dim",
+          "keyframe": "an old wooden metronome ticking on a small table in a dim room, a woman's hand resting beside it",
+          "move": "push-in slow",
+          "cue": "hypnotist",
+          "fx": [
+            "oldfilm"
+          ],
+          "sfx": [
+            "clock-room"
+          ],
+          "dur": 6
+        },
+        {
+          "id": "s17-02",
+          "kind": "still",
+          "frame": "wide, high angle",
+          "keyframe": "REF-DAESU on his knees on a vast marble floor, very small in the frame, REF-WOOJIN standing over him",
+          "move": "none",
+          "cue": "begs",
+          "dur": 7
+        },
+        {
+          "id": "s17-03",
+          "kind": "still",
+          "frame": "close-up, low angle",
+          "keyframe": "REF-WOOJIN looking down, his face unreadable, city lights behind him",
+          "move": "push-in slow",
+          "cue": "anything",
+          "dur": 6
+        },
+        {
+          "id": "s17-04",
+          "kind": "black",
+          "dur": 4,
+          "sfx": [
+            "knife-lift"
+          ],
+          "cue": "silences"
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "act": 5,
+      "name": "The elevator",
+      "location": "penthouse",
+      "lines": [
+        {
+          "say": "Woo-jin has nothing left. His sister is gone. His revenge is finished."
+        },
+        {
+          "say": "He steps into his private elevator, the doors slide shut, and his story ends there.",
+          "hold_after": 3.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s18-01",
+          "kind": "video",
+          "frame": "medium, symmetrical",
+          "keyframe": "REF-WOOJIN standing perfectly still inside a golden-lit private elevator, facing out, the doors beginning to close",
+          "motion": "the elevator doors slowly slide shut on him",
+          "cue": "elevator",
+          "sfx": [
+            "room-tone-low"
+          ],
+          "dur": 7
+        },
+        {
+          "id": "s18-02",
+          "kind": "black",
+          "dur": 4,
+          "sfx": [
+            "gunshot-room"
+          ],
+          "cue": "ends"
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "act": 6,
+      "name": "Snow",
+      "location": "snow",
+      "lines": [
+        {
+          "say": "Months later, in a field of snow, Dae-su finds the hypnotist again. He asks her to take the secret away, and leave only the man who loves Mi-do."
+        },
+        {
+          "say": "She does what she can. When he opens his eyes, Mi-do is there, holding him.",
+          "hold_after": 1.2
+        },
+        {
+          "say": "He smiles. Or almost. Nobody, not even Dae-su, can say which half of him came back.",
+          "hold_after": 2.0
+        },
+        {
+          "say": "I spent fifteen years asking why. I never asked what I'd do with the answer.",
+          "hold_after": 3.0
+        }
+      ],
+      "shots": [
+        {
+          "id": "s19-01",
+          "kind": "still",
+          "frame": "wide, static",
+          "keyframe": "a vast field of snow under a white sky, one bare tree, two tiny dark figures sitting facing each other",
+          "move": "push-in slow",
+          "cue": "snow",
+          "dur": 7
+        },
+        {
+          "id": "s19-02",
+          "kind": "still",
+          "frame": "medium",
+          "keyframe": "REF-MIDO in a dark winter coat kneeling in the snow, holding REF-DAESU tightly, his face over her shoulder",
+          "move": "push-in slow",
+          "cue": "holding",
+          "dur": 6
+        },
+        {
+          "id": "s19-03",
+          "kind": "video",
+          "frame": "extreme close-up",
+          "keyframe": "REF-DAESU's face against a white sky, snowflakes in his hair, his expression caught between a smile and a grimace",
+          "motion": "snow falls past his face; his mouth slowly twists",
+          "cue": "smiles",
+          "sfx": [
+            "drip-wind"
+          ],
+          "dur": 8
+        },
+        {
+          "id": "s19-04",
+          "kind": "title",
+          "text": "OLDBOY (2003)\nDirected by Park Chan-wook",
+          "cue": "answer",
+          "dur": 5
+        }
+      ]
+    }
+  ],
+  "shorts": [
+    {
+      "id": "short-1",
+      "title": "He ate the same meal for 15 years",
+      "hook": "Locked in a room for fifteen years. Same meal every day. Nobody ever told him why.",
+      "from": "s04",
+      "to": "s06",
+      "end_card": "The full story is on the channel.",
+      "spoilers": "none"
+    },
+    {
+      "id": "short-2",
+      "title": "He found his kidnappers by taste",
+      "hook": "His only clue was a dumpling. He ate his way across the whole city.",
+      "from": "s09",
+      "to": "s10",
+      "end_card": "Oldboy (2003). Full story on the channel.",
+      "spoilers": "none"
+    },
+    {
+      "id": "short-3",
+      "title": "One man, one hammer, one corridor",
+      "hook": "One way out of the hidden floor. Every one of them was in it.",
+      "from": "s11",
+      "to": "s11",
+      "end_card": "What happens next is in the full story.",
+      "spoilers": "none"
+    }
+  ],
+  "thumbnail": {
+    "keyframe": "REF-DAESU's face, wild hair, half lit by green fluorescent light, a claw hammer held low at his side, a long empty corridor behind him",
+    "text": "15 YEARS",
+    "alt_text": "WHY HIM?"
+  }
+}
