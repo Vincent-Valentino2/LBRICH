@@ -556,6 +556,9 @@ export interface ExplainerProject extends ExplainerSummary {
   look: string
   flow_model: string
   intro?: { on: boolean; words: number; can_restore: boolean }
+  shorts?: { items: number; picked: number; every: boolean; can_restore: boolean }
+  voices?: Record<string, { voice: string; rate: string; pitch: string }>
+  voice_custom?: boolean
   content_ids: Record<string, string>
   style: string
   outputs: Record<string, { kind: string; file: string; url: string | null; created: string; draft: boolean; block: string | null; seconds: number | null; lang: string | null }>
@@ -745,6 +748,10 @@ export const api = {
   labRuns: () => req<LabRun[]>("GET", "/api/explainers/stylelab/runs"),
   labStart: (styles: LabStyle[], samples: string[], model: string | null) =>
     req<{ run: LabRun; job: Job }>("POST", "/api/explainers/stylelab/runs", { styles, samples, model }),
+  setExplainerVoice: (channelId: string, body: { lang: string; voice?: string; rate?: string; pitch?: string; reset?: boolean }) =>
+    req<Record<string, { voice: string; rate: string; pitch: string }>>("PUT", `/api/explainers/channels/${channelId}/voice`, body),
+  setExplainerShorts: (id: string, every: boolean) =>
+    req<{ items: number; picked: number; every: boolean; can_restore: boolean }>("PUT", `/api/explainers/${id}/shorts`, { every }),
   setExplainerIntro: (id: string, on: boolean) =>
     req<{ on: boolean; words: number; can_restore: boolean }>("PUT", `/api/explainers/${id}/intro`, { on }),
   explainerPictureStyles: () => req<PictureStyle[]>("GET", "/api/explainers/picture-styles"),

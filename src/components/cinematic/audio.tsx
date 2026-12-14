@@ -21,8 +21,9 @@ function stop() {
 }
 
 /** Pick the narrator by ear: a grid of voices, each with a play button. */
-export function VoicePicker({ value, rate = "+0%", pitch = "+0Hz", onChange, sample }: {
+export function VoicePicker({ value, rate = "+0%", pitch = "+0Hz", onChange, sample, only }: {
   value?: string; rate?: string; pitch?: string; onChange: (id: string) => void; sample?: string
+  only?: (id: string) => boolean // show just some voices, e.g. one language
 }) {
   const [playing, setPlaying] = useState<string | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
@@ -43,7 +44,7 @@ export function VoicePicker({ value, rate = "+0%", pitch = "+0Hz", onChange, sam
 
   return (
     <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-      {NARRATORS.map((v) => (
+      {NARRATORS.filter((v) => !only || only(v.id)).map((v) => (
         <div
           key={v.id}
           role="button"

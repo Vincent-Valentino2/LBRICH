@@ -11,6 +11,7 @@ import { ChannelPicker } from "@/components/channels/channel-picker"
 import { ThumbnailDesigner } from "@/components/explainer/thumbnail-designer"
 import { ClaudeWriter } from "@/components/scripts/claude-writer"
 import { PictureStyleField } from "@/components/explainer/picture-style"
+import { VoiceSettingsButton } from "@/components/explainer/voice-settings"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import { api, useApi, useJob, type ExplainerBeat, type ExplainerProject } from "@/lib/api"
@@ -83,7 +84,7 @@ export function ExplainerPage() {
       {proj.error && <p className="text-sm text-destructive">{proj.error}</p>}
       {p && (
         <div className="space-y-5">
-          <ExplainerSteps p={p} busy={busy} job={job} jobStep={jobId ? jobStep : undefined} run={run} onRewrite={() => setRewrite(true)} />
+          <ExplainerSteps p={p} busy={busy} job={job} jobStep={jobId ? jobStep : undefined} run={run} onRewrite={() => setRewrite(true)} onChanged={proj.refresh} />
 
           <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
             <Card>
@@ -112,6 +113,25 @@ export function ExplainerPage() {
                 </p>
                 <p className="text-[11px] text-muted-foreground">Changing the look affects new pictures and the next render; redraw pictures to restyle existing ones.</p>
                 <PictureStyleField channelId={p.channel_id ?? null} current={p.style ?? ""} onChanged={proj.refresh} />
+                {p.shorts && p.shorts.items > 1 && (
+                  <div className="flex items-center gap-2 rounded-lg border p-2">
+                    <Switch id="every-short" checked={p.shorts.every} onCheckedChange={async (every) => {
+                      try {
+                        const s = await api.setExplainerShorts(id, every)
+                        toast.success(every ? `A short for all ${s.items} items. Render to make the new ones` : `Back to the script's ${s.picked} picked short${s.picked === 1 ? "" : "s"}`, { duration: 8000 })
+                        proj.refresh()
+                      } catch (e) {
+                        toast.error((e as Error).message)
+                      }
+                    }} />
+                    <label htmlFor="every-short" className="flex-1 text-sm">
+                      A short for every item
+                      <span className="block text-xs text-muted-foreground">
+                        {p.shorts.every ? `${p.shorts.items} shorts per language.${p.shorts.can_restore ? " Off = back to the script's picks" : ""}` : `Now ${p.shorts.picked} of ${p.shorts.items} items get a short (the script's picks)`}
+                      </span>
+                    </label>
+                  </div>
+                )}
                 {p.intro && (p.intro.on || p.intro.can_restore) && (
                   <div className="flex items-center gap-2 rounded-lg border p-2">
                     <Switch id="intro" checked={p.intro.on} onCheckedChange={async (on) => {
@@ -294,13 +314,14 @@ function RewriteDialog({ open, id, channelId, onClose, onDone }: { open: boolean
 }
 
 /** The five steps from script to finished video, in the same step list every format uses. */
-function ExplainerSteps({ p, busy, job, jobStep, run, onRewrite }: {
+function ExplainerSteps({ p, busy, job, jobStep, run, onRewrite, onChanged }: {
   p: ExplainerProject
   busy: boolean
   job: { progress: number; message: string } | null
   jobStep?: string
   run: (body: Parameters<typeof api.buildExplainer>[1], label: string, step?: string) => void
   onRewrite: () => void
+  onChanged: () => void
 }) {
   const st = p.status
   const items = st.items ?? p.items
@@ -345,7 +366,12 @@ function ExplainerSteps({ p, busy, job, jobStep, run, onRewrite }: {
       status: voices.length ? voices.map(([l, v]) => `${l.toUpperCase()} ${v.made ? (v.current ? "✓" : "outdated") : "—"}`).join(" · ") : st.voice ? "Made" : "Not made yet",
       done: voiceDone,
       body: <p className="text-xs text-muted-foreground">The narrator reads every line in each language. Make it again after changing words.</p>,
-      actions: <Button size="sm" variant={voiceDone ? "outline" : "default"} disabled={busy} onClick={() => run({ steps: ["voice"] }, "Making the voice", "voice")}><Mic /> {st.voice ? "Make again" : "Make the voice"}</Button>,
+      actions: (
+        <>
+          <VoiceSettingsButton p={p} disabled={busy} onSaved={onChanged} />
+          <Button size="sm" variant={voiceDone ? "outline" : "default"} disabled={busy} onClick={() => run({ steps: ["voice"] }, "Making the voice", "voice")}><Mic /> {st.voice ? "Make again" : "Make the voice"}</Button>
+        </>
+      ),
     },
     {
       id: "render", icon: Clapperboard, title: "Render",

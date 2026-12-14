@@ -47,6 +47,9 @@ def engine_channel(channel=None) -> pconfig.Channel:
         # the look as it is now (so improving a look reaches every channel using it), then the channel's own choices
         _deep_merge(base, copy.deepcopy(LOOKS.get(ov.get("_look") or "", {})))
         _deep_merge(base, {k: v for k, v in ov.items() if not k.startswith("_") and k not in LOOK_KEYS})
+        for lang, v in (ov.get("_voice") or {}).items():  # the channel's own narrator wins over the look's
+            if isinstance(v, dict) and v.get("voice"):
+                base["voice"]["voices"][lang] = {**(base["voice"]["voices"].get(lang) or {}), **v}
         mine = ov.get("images") or {}
         for k in ("style", "flow_model"):
             if mine.get(k) and (k != "style" or ov.get("_style_id") or not ov.get("_look")):
@@ -352,3 +355,44 @@ def set_intro(st: pstore.ProjectStore, on: bool) -> dict[str, Any]:
     if on and backup.exists() and st.load().manifest.intro:
         backup.unlink()
     return intro_state(st)
+
+
+# ---- shorts: highlighted items only, or every item --------------------------------------------
+SHORTS_BACKUP = "shorts-picked.json"  # the items that were highlights before "a short for every item"
+
+
+def shorts_state(st: pstore.ProjectStore) -> dict[str, Any]:
+    m = st.load().manifest
+    picked = sum(1 for i in m.items if i.is_short_highlight)
+    return {"items": len(m.items), "picked": picked, "every": bool(m.items) and picked == len(m.items),
+            "can_restore": (st.dir / SHORTS_BACKUP).exists()}
+
+
+def set_shorts_every(st: pstore.ProjectStore, every: bool) -> dict[str, Any]:
+    """Make a short of every item (the original picks are kept aside), or go back to the original picks."""
+    import json
+
+    from paintx.schema import Manifest
+
+    backup = st.dir / SHORTS_BACKUP
+
+    def change(p) -> None:
+        d = p.manifest.model_dump(mode="json", by_alias=True, exclude_none=True)
+        items = d.get("items") or []
+        if every:
+            if not backup.exists():
+                backup.write_text(json.dumps([bool(i.get("is_short_highlight")) for i in items]), encoding="utf-8")
+            for i in items:
+                i["is_short_highlight"] = True
+        else:
+            if not backup.exists():
+                return
+            flags = json.loads(backup.read_text(encoding="utf-8"))
+            for i, f in zip(items, flags):
+                i["is_short_highlight"] = bool(f)
+        p.manifest = Manifest.model_validate(d)
+
+    st.update(change)
+    if not every and backup.exists():
+        backup.unlink()
+    return shorts_state(st)

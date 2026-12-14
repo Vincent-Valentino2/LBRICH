@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useSearchParams } from "react-router-dom"
-import { ArrowRight, CalendarClock, Clock, HardDrive, Play, RotateCcw, Search, Send, Smartphone, Trash2, Tv, Video } from "lucide-react"
+import { ArrowRight, CalendarClock, Clock, FolderOpen, HardDrive, Play, RotateCcw, Search, Send, Smartphone, Trash2, Tv, Video } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -26,6 +26,13 @@ const SORTS = {
   oldest: (a: Content, b: Content) => a.created_at.localeCompare(b.created_at),
   longest: (a: Content, b: Content) => b.duration_sec - a.duration_sec,
   largest: (a: Content, b: Content) => b.size_bytes - a.size_bytes,
+}
+
+const LANG_ORDER = ["en", "id", ""]
+const LANG_LABEL: Record<string, string> = { en: "English", id: "Indonesian" }
+/** A video's language from its file name (…-en.mp4 / …-id.mp4); "" when it doesn't say. */
+function langOf(c: Content): string {
+  return c.video_url?.match(/-(en|id)\.(mp4|mov|webm)(\?|$)/)?.[1] ?? ""
 }
 
 export function ContentPage() {
@@ -330,6 +337,10 @@ export function ContentPage() {
           const N = nicheById(fmt)
           const longs = vids.filter((c) => !isShort(c))
           const shorts = vids.filter(isShort)
+          // shorts in folders by language (from the file name: short-i03-id.mp4), easier to check one language at a time
+          const byLang = new Map<string, Content[]>()
+          for (const c of shorts) byLang.set(langOf(c), [...(byLang.get(langOf(c)) ?? []), c])
+          const langGroups = [...byLang.entries()].sort(([a], [b]) => LANG_ORDER.indexOf(a) - LANG_ORDER.indexOf(b))
           return (
             <section key={pid} className="space-y-3">
               <div className="flex flex-wrap items-center gap-2 border-b pb-2">
@@ -347,11 +358,22 @@ export function ContentPage() {
                   {longs.map((c) => renderCard(c, false))}
                 </div>
               )}
-              {shorts.length > 0 && (
+              {shorts.length > 0 && langGroups.length < 2 && (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
                   {shorts.map((c) => renderCard(c, true))}
                 </div>
               )}
+              {langGroups.length >= 2 && langGroups.map(([lg, list]) => (
+                <div key={lg} className="space-y-2 rounded-xl border bg-muted/20 p-3">
+                  <div className="flex items-center gap-2 text-sm font-medium">
+                    <FolderOpen className="size-4 text-muted-foreground" /> shorts-{lg || "other"}
+                    <span className="text-xs font-normal text-muted-foreground">{LANG_LABEL[lg] ?? "Other"} · {list.length} short{list.length === 1 ? "" : "s"}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
+                    {list.map((c) => renderCard(c, true))}
+                  </div>
+                </div>
+              ))}
             </section>
           )
         })}

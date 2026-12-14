@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import {
   ArrowLeft, CalendarClock, ChartLine, Check, Copy, Download, ExternalLink, FileText, Film, Hash, ImageIcon, ListMusic, ListRestart,
@@ -82,6 +82,9 @@ export function ContentDetail({
 }) {
   const [draft, setDraft] = useState<Draft | null>(item ? toDraft(item) : null)
   const [when, setWhen] = useState("")
+  // Safari's date box doesn't always tell React about a picked date, so the box itself is read when it matters
+  const whenRef = useRef<HTMLInputElement>(null)
+  const pickedWhen = () => whenRef.current?.value || when
   const [thumbOpen, setThumbOpen] = useState(false)
   const [saving, setSaving] = useState(false)
   const [pane, setPane] = useState<Pane>("details")
@@ -111,6 +114,19 @@ export function ContentDetail({
     } catch (e) {
       toast.error((e as Error).message)
     }
+  }
+
+  // a picked time is saved right away (no separate Schedule click needed); past times are refused
+  const saveWhen = async (value: string, msg?: string) => {
+    if (!item || !value) return
+    const at = new Date(value)
+    if (Number.isNaN(at.getTime())) return
+    if (at.getTime() < Date.now() + 60_000) {
+      toast.error("That time has already passed. Pick a time in the future")
+      return
+    }
+    if (item.scheduled_at && new Date(item.scheduled_at).getTime() === at.getTime() && item.status === "scheduled") return
+    return patch({ scheduled_at: at.toISOString() }, msg ?? `Scheduled for ${at.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`)
   }
 
   const save = async () => {
@@ -420,6 +436,7 @@ export function ContentDetail({
                               <button key={s} type="button"
                                 onClick={() => {
                                   if (s === item.status) return
+                                  if (s === "scheduled" && pickedWhen() && !item.scheduled_at) return void saveWhen(pickedWhen())
                                   if (s === "scheduled" && !item.scheduled_at) return toast("Pick a publish date below to schedule")
                                   patch({ status: s }, `Marked ${CONTENT_STATUS[s].label.toLowerCase()}`)
                                 }}
@@ -434,8 +451,14 @@ export function ContentDetail({
                         <div className="space-y-2">
                           <Label htmlFor="c-when">Publish date</Label>
                           <div className="flex gap-2">
-                            <Input id="c-when" type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
-                            <Button variant="outline" disabled={!when} onClick={() => patch({ scheduled_at: new Date(when).toISOString() }, "Scheduled")}>
+                            <Input id="c-when" ref={whenRef} type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)}
+                              onInput={(e) => setWhen((e.target as HTMLInputElement).value)}
+                              onBlur={(e) => saveWhen(e.target.value)} onKeyDown={(e) => e.key === "Enter" && saveWhen(pickedWhen())} />
+                            <Button variant="outline" onClick={() => {
+                              const v = pickedWhen()
+                              if (!v) return toast("Fill in the whole date and time first (day, month, year, hour and minute)")
+                              void saveWhen(v, "Scheduled")
+                            }}>
                               <CalendarClock /> Schedule
                             </Button>
                           </div>

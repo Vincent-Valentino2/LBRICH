@@ -174,6 +174,37 @@ def set_picture_style(channel_id: str, body: PictureStyleIn, db: Session = Depen
     return save_style(SaveStyleIn(name=body.name, prompt=body.prompt, channel_id=channel_id), db)
 
 
+class VoiceSetIn(BaseModel):
+    lang: str = Field(pattern="^(en|id)$")
+    voice: str | None = None  # None with reset=True: back to the look's voice
+    rate: str = Field(default="+0%", pattern=r"^[+-]\d{1,2}%$")
+    pitch: str = Field(default="+0Hz", pattern=r"^[+-]\d{1,2}Hz$")
+    reset: bool = False
+
+
+@router.put("/channels/{channel_id}/voice")
+def set_voice(channel_id: str, body: VoiceSetIn, db: Session = Depends(get_db)):
+    """The channel's narrator for one language (voice, speed, pitch); reset = use the look's voice again."""
+    ch = db.get(Channel, channel_id)
+    if not ch:
+        raise HTTPException(404, "Channel not found")
+    exp = dict((ch.visual or {}).get("explainer") or {})
+    voices = dict(exp.get("_voice") or {})
+    if body.reset:
+        voices.pop(body.lang, None)
+    else:
+        if not body.voice:
+            raise HTTPException(422, "Pick a voice")
+        voices[body.lang] = {"voice": body.voice, "rate": body.rate, "pitch": body.pitch}
+    if voices:
+        exp["_voice"] = voices
+    else:
+        exp.pop("_voice", None)
+    ch.visual = {**(ch.visual or {}), "explainer": exp}
+    db.commit()
+    return {lg: v.model_dump() for lg, v in ex.engine_channel(ch).voice.voices.items()}
+
+
 class ModelIn(BaseModel):
     model: str = ""  # "" = whatever Flow has selected
 
@@ -212,6 +243,8 @@ def set_look(channel_id: str, body: LookIn, db: Session = Depends(get_db)):
         over["music"] = prev["music"]
     if (prev.get("images") or {}).get("flow_model"):
         over["images"] = {**(over.get("images") or {}), "flow_model": prev["images"]["flow_model"]}
+    if prev.get("_voice"):  # the channel's own narrator survives a change of look
+        over["_voice"] = prev["_voice"]
     if prev.get("_style_id"):  # a style picked in the style lab wins over the look's default
         over["images"] = {**(over.get("images") or {}), "style": (prev.get("images") or {}).get("style")}
         over["_style_id"] = prev["_style_id"]
@@ -289,7 +322,10 @@ def get_project(pid: str, db: Session = Depends(get_db)):
     data["flow_model"] = ch.images.flow_model
     data["outputs"] = {k: {**o.model_dump(), "url": _url(st, o.file)} for k, o in p.outputs.items()}
     data["style"] = ch.images.style
+    data["voices"] = {lg: v.model_dump() for lg, v in ch.voice.voices.items()}
+    data["voice_custom"] = bool(((row.visual or {}).get("explainer") or {}).get("_voice")) if row else False
     data["intro"] = ex.intro_state(st)
+    data["shorts"] = ex.shorts_state(st)
     blocks_out = []
     for b in ex.blocks(p.manifest):
         icon = p.icons.get(b.id)
@@ -322,6 +358,19 @@ def patch_project(pid: str, body: ProjectPatch, db: Session = Depends(get_db)):
     db.add(ep)
     db.commit()
     return {"ok": True}
+
+
+class ShortsIn(BaseModel):
+    every: bool
+
+
+@router.put("/{pid}/shorts")
+def put_shorts(pid: str, body: ShortsIn):
+    """A short for every item, or only the items the script picked (kept aside, so it can go back)."""
+    try:
+        return ex.set_shorts_every(ex.store(pid), body.every)
+    except FileNotFoundError as e:
+        raise HTTPException(404, str(e)) from e
 
 
 class IntroIn(BaseModel):

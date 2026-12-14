@@ -35,7 +35,11 @@ TIKTOK_REDIRECT_URI = f"{settings.api_base_url}/api/tiktok/auth/callback"
 META_REDIRECT_URI = f"{settings.api_base_url}/api/meta/auth/callback"
 
 TIKTOK_API = "https://open.tiktokapis.com"
-TIKTOK_SCOPES = "user.info.basic,user.info.stats,video.publish,video.upload"
+# Only what uploading needs, so a TikTok app with just Login Kit + Content Posting works. Follower counts need
+# user.info.stats too: add it in the TikTok app and set LBRICH_TIKTOK_SCOPES to ask for it.
+# Drafts (the inbox) need only video.upload; "Post now" also needs video.publish (Direct Post on in the TikTok app):
+# set LBRICH_TIKTOK_SCOPES=user.info.basic,video.upload,video.publish once the app has it.
+TIKTOK_SCOPES = __import__("os").environ.get("LBRICH_TIKTOK_SCOPES", "user.info.basic,video.upload")
 GRAPH_VERSION = "v24.0"
 GRAPH = f"https://graph.facebook.com/{GRAPH_VERSION}"
 GRAPH_VIDEO = f"https://graph-video.facebook.com/{GRAPH_VERSION}"
@@ -239,7 +243,12 @@ def _tt(channel_id: str, path: str, body: dict[str, Any] | None = None, method: 
 
 
 def tiktok_info(channel_id: str) -> dict[str, Any]:
-    fields = "open_id,display_name,avatar_url,follower_count,video_count,username"
+    granted = (_read(token_path(channel_id)) or {}).get("scope", "")
+    fields = "open_id,display_name,avatar_url"
+    if "user.info.profile" in granted:
+        fields += ",username"
+    if "user.info.stats" in granted:  # follower and video counts only when the account allowed them
+        fields += ",follower_count,video_count"
     u = _tt(channel_id, f"/v2/user/info/?fields={fields}", method="GET").get("user", {})
     return {"id": u.get("open_id"), "title": u.get("display_name") or u.get("username"), "thumbnail": u.get("avatar_url"),
             "subscribers": u.get("follower_count"), "videos": u.get("video_count")}

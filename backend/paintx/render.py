@@ -300,7 +300,13 @@ class Painter:
         self.grid_size = (round(mw * self.pic_zoom), round(mh * self.pic_zoom))
         # the grid always sits under the keyword's place, so it does not jump when a keyword comes and goes
         top, bottom = min(pcy - mh / 2, lay.overlay[1] + lay.overlay_size * 0.7), pcy + mh / 2
-        top = max(top, lay.overlay[1] + lay.overlay_size * 0.7)
+        if lay.overlay[1] < pcy:  # keyword above the picture: keep the grid under it
+            top = max(top, lay.overlay[1] + lay.overlay_size * 0.7)
+        else:  # keyword below the picture (e.g. at the bottom): keep the grid above it
+            top = pcy - mh / 2
+            bottom = min(bottom, lay.overlay[1] - lay.overlay_size * 0.7)
+        if bottom - top < mh * 0.3:  # never let the grid collapse (or go negative): use the picture's own space
+            top, bottom = pcy - mh / 2, pcy + mh / 2
         self.grid_k = (bottom - top) / mh
         self.grid_center = (pcx, (top + bottom) / 2)
         gw, gh = self.grid_size
@@ -470,6 +476,20 @@ class Painter:
             if right and oy - o.height / 2 < round(28 * k) + self.mini(bid).height:
                 ox = max(ox, right + o.width / 2)
             L.place(canvas, o, round(ox), oy, ov_pop)
+
+    def _clear_of_keyword(self, pcy: float, mh: float) -> tuple[float, float]:
+        """(centre y, scale) that keep the picture out of the keyword's place: under it when the keyword is at the
+        top, above it when the keyword is at the bottom (the Paint look). Never smaller than 30% of the picture."""
+        lay = self.lay
+        top, bottom = pcy - mh / 2, pcy + mh / 2
+        oy, half = lay.overlay[1], lay.overlay_size * 0.7
+        if oy < pcy:  # keyword above
+            top = max(top, oy + half)
+        else:  # keyword below
+            bottom = min(bottom, oy - half)
+        if bottom - top < mh * 0.3:
+            return pcy, 1.0
+        return (top + bottom) / 2, (bottom - top) / mh
 
     def overlay(self, text: str) -> Image.Image:
         return self._piece(("ov", text), lambda: L.overlay_img(text, self.ch.layout, self.lay.overlay_size,
@@ -658,12 +678,8 @@ class Painter:
             pcx, pcy, _, mh = lay.pic
             k = 1.0
             if extra and extra[0] == "more":
-                if ov:  # keep the pictures below the keyword
-                    limit = lay.overlay[1] + lay.overlay_size * 0.7
-                    bottom = pcy + mh / 2
-                    if pcy - mh / 2 < limit:
-                        k = (bottom - limit) / mh
-                        pcy = (limit + bottom) / 2
+                if ov:  # keep the pictures clear of the keyword
+                    pcy, k = self._clear_of_keyword(pcy, mh)
                 self.more(canvas, extra[1], extra[2], extra[3], pcx, pcy, k, scale, dx, dy)
                 self.chrome(canvas, bid, ov, ov_pop)
                 if cap and self.caps:
@@ -688,12 +704,8 @@ class Painter:
                 if cap and self.caps:
                     L.place(canvas, self.caption(cap, active), lay.w // 2, lay.caption_y)
                 return canvas.convert("RGB").tobytes()
-            if ov and not extra:  # keep the picture below the keyword: shrink it into the space under it
-                limit = lay.overlay[1] + lay.overlay_size * 0.7
-                bottom = pcy + mh / 2
-                if pcy - mh / 2 < limit:
-                    k = (bottom - limit) / mh
-                    pcy = (limit + bottom) / 2
+            if ov and not extra:  # keep the picture clear of the keyword: shrink it into the space left
+                pcy, k = self._clear_of_keyword(pcy, mh)
             L.place(canvas, pic, round(pcx + dx), round(pcy + dy), scale * k / self.pic_zoom)
             self.chrome(canvas, bid, ov, ov_pop)
         if cap and self.caps:
