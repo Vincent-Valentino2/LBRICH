@@ -19,8 +19,9 @@ const LAYOUT_LABEL: Record<ThumbLayout, string> = {
   "big-number": "Big length",
   split: "Split panel",
   minimal: "Minimal",
+  item: "Item card",
 }
-const PLACEHOLDERS = ["{title}", "{length}", "{mood}", "{channel}"]
+const PLACEHOLDERS = ["{title}", "{item}", "{length}", "{mood}", "{channel}"]
 
 /** Font ids → how the browser draws the same Mac font, so the font list shows each font in itself. */
 const FONT_CSS: Record<string, React.CSSProperties> = {
@@ -40,6 +41,7 @@ const FONT_CSS: Record<string, React.CSSProperties> = {
 
 /** Quick starting points — each only changes the look, not the image. */
 const PRESETS: { name: string; patch: Partial<ThumbSpec> }[] = [
+  { name: "Item card", patch: { layout: "item", font: "avenir-heavy", uppercase: false, headline: "{item}", headline_size: 84, headline_color: "#111111", subtitle: "", badge: "", stroke: 0, shadow: false, overlay_strength: 1, vignette: 0 } },
   { name: "Cozy classic", patch: { layout: "classic", font: "avenir-heavy", uppercase: false, headline: "{title}", subtitle: "{length}", badge: "{mood}", headline_color: "#ffffff", subtitle_color: "#ffd36b", stroke: 0, shadow: true } },
   { name: "Bold hours", patch: { layout: "big-number", font: "futura-condensed", uppercase: true, subtitle: "{length}", headline: "{mood}", badge: "", subtitle_color: "#ffd36b", headline_color: "#ffffff" } },
   { name: "Clean minimal", patch: { layout: "minimal", badge: "{mood} · {length}", font: "arial-rounded", uppercase: false } },
@@ -78,6 +80,12 @@ function LayoutSketch({ layout, accent }: { layout: ThumbLayout; accent: string 
         <span className="absolute inset-y-0 left-0 flex w-1/2 flex-col justify-center gap-0.5 px-1.5" style={{ background: accent }}>{bar("1.8rem")}{bar("1.2rem")}</span>
       )}
       {layout === "minimal" && <span className="absolute right-1.5 bottom-1.5 h-1.5 w-6 rounded-full bg-white/90" />}
+      {layout === "item" && (
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 bg-neutral-50">
+          <span className="size-5 rounded-full border-2 border-neutral-900" style={{ background: accent }} />
+          <span className="block h-1.5 w-8 rounded-full bg-neutral-900" />
+        </span>
+      )}
     </div>
   )
 }
@@ -222,6 +230,8 @@ export function ThumbnailEditor({
   const [sources, setSources] = useState<ThumbSourceItem[]>([])
   const [ctx, setCtx] = useState<Record<string, string>>({})
   const [previewUrl, setPreviewUrl] = useState<string>()
+  const vertical = item.kind.endsWith("_short") // Shorts get a 9:16 thumbnail
+  const ar = vertical ? "aspect-[9/16]" : "aspect-video"
   const [presetUrls, setPresetUrls] = useState<Record<string, string>>({})
   const [imageColors, setImageColors] = useState<string[]>([])
   const [bytes, setBytes] = useState(0)
@@ -429,9 +439,9 @@ export function ThumbnailEditor({
           <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_400px]">
             {/* Canvas */}
             <div className="flex min-h-0 flex-col gap-4 overflow-y-auto bg-[repeating-conic-gradient(var(--color-muted)_0%_25%,transparent_0%_50%)] bg-[length:20px_20px] p-4 lg:p-8">
-              <div className="mx-auto w-full max-w-5xl space-y-3">
+              <div className={cn("mx-auto w-full space-y-3", vertical ? "max-w-sm" : "max-w-5xl")}>
                 <div className="relative overflow-hidden rounded-2xl bg-black shadow-xl ring-1 ring-black/10">
-                  {shown ? <img src={shown} alt="Thumbnail preview" className="aspect-video w-full" /> : <div className="aspect-video" />}
+                  {shown ? <img src={shown} alt="Thumbnail preview" className={cn(ar, "w-full")} /> : <div className={ar} />}
                   {overlay && (
                     <span className="pointer-events-none absolute right-[1.5%] bottom-[2.5%] rounded bg-black/80 px-1.5 py-0.5 text-[11px] font-semibold text-white">{lengthBadge}</span>
                   )}
@@ -440,7 +450,7 @@ export function ThumbnailEditor({
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span className={cn("rounded-full px-2 py-0.5", bytes > 2e6 ? "bg-destructive/15 text-destructive" : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300")}>
-                    1280×720 · {bytes ? `${(bytes / 1e6).toFixed(2)} MB` : "…"} {bytes > 2e6 ? "— over YouTube's 2 MB" : "· fits YouTube"}
+                    {vertical ? "1080×1920" : "1280×720"} · {bytes ? `${(bytes / 1e6).toFixed(2)} MB` : "…"} {bytes > 2e6 ? "— over YouTube's 2 MB" : "· fits YouTube"}
                   </span>
                   <button type="button" className="flex items-center gap-1 rounded-full border bg-background px-2.5 py-0.5 hover:bg-accent" onClick={() => setOverlay((o) => !o)}>
                     {overlay ? <EyeOff className="size-3.5" /> : <Eye className="size-3.5" />} Length badge
@@ -457,8 +467,8 @@ export function ThumbnailEditor({
                 <div className="rounded-2xl border bg-background/90 p-4 backdrop-blur">
                   <div className="mb-3 text-xs font-medium">How viewers see it</div>
                   <div className="flex flex-wrap items-start gap-6">
-                    <div className="w-[300px]">
-                      {previewUrl && <img src={previewUrl} alt="" className="aspect-video w-full rounded-xl" />}
+                    <div className={vertical ? "w-[180px]" : "w-[300px]"}>
+                      {previewUrl && <img src={previewUrl} alt="" className={cn(ar, "w-full rounded-xl")} />}
                       <div className="mt-2 flex gap-2">
                         <span className="size-8 shrink-0 rounded-full" style={{ background: channel?.color ?? "#888" }} />
                         <div className="min-w-0">
@@ -467,8 +477,8 @@ export function ThumbnailEditor({
                         </div>
                       </div>
                     </div>
-                    <div className="flex w-[340px] gap-2">
-                      {previewUrl && <img src={previewUrl} alt="" className="aspect-video w-[168px] shrink-0 rounded-lg" />}
+                    <div className={cn("flex gap-2", vertical ? "w-[260px]" : "w-[340px]")}>
+                      {previewUrl && <img src={previewUrl} alt="" className={cn(ar, "shrink-0 rounded-lg", vertical ? "w-[96px]" : "w-[168px]")} />}
                       <div className="min-w-0">
                         <div className="line-clamp-2 text-xs font-medium leading-snug">{item.title}</div>
                         <div className="text-[11px] text-muted-foreground">{channel?.name ?? "Your channel"}</div>
@@ -500,9 +510,9 @@ export function ThumbnailEditor({
                           <button key={p.name} type="button" onClick={() => patch(p.patch)}
                             className="group overflow-hidden rounded-xl border text-left transition-colors hover:border-primary">
                             {presetUrls[p.name] ? (
-                              <img src={presetUrls[p.name]} alt="" className="aspect-video w-full object-cover" />
+                              <img src={presetUrls[p.name]} alt="" className={cn(ar, "w-full object-cover")} />
                             ) : (
-                              <div className="flex aspect-video items-center justify-center bg-muted"><Loader2 className="size-4 animate-spin text-muted-foreground" /></div>
+                              <div className={cn(ar, "flex items-center justify-center bg-muted")}><Loader2 className="size-4 animate-spin text-muted-foreground" /></div>
                             )}
                             <div className="px-2 py-1.5 text-xs font-medium group-hover:text-primary">{p.name}</div>
                           </button>

@@ -312,7 +312,7 @@ class ThumbSpec(BaseModel):
     saturation: float = Field(1.1, ge=0, le=2)
     blur: float = Field(0, ge=0, le=20)
     vignette: float = Field(0.35, ge=0, le=1)
-    layout: Literal["classic", "center", "band", "big-number", "split", "minimal"] = "classic"
+    layout: Literal["classic", "center", "band", "big-number", "split", "minimal", "item"] = "classic"
     font: str = "avenir-heavy"
     headline: str = Field("{title}", max_length=200)
     headline_size: int = Field(92, ge=40, le=180)

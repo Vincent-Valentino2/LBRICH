@@ -3,7 +3,7 @@
 A thumbnail is described by a ThumbSpec (layout, texts, font, colours, image
 adjustments). The same function renders live previews and the final file, so
 the editor is exactly what gets uploaded. Texts may use {title}, {length},
-{mood}, {channel} placeholders, which lets a channel reuse one style.
+{mood}, {channel}, {item} placeholders, which lets a channel reuse one style.
 """
 
 from __future__ import annotations
@@ -16,7 +16,8 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
-W, H = 1280, 720
+W, H = 1280, 720  # YouTube; Shorts use SHORT_SIZE (vertical)
+SHORT_SIZE = (1080, 1920)
 YOUTUBE_MAX_BYTES = 2_000_000
 
 SYS = "/System/Library/Fonts"
@@ -43,7 +44,9 @@ LAYOUTS = {
     "big-number": "Huge length (e.g. 1 HOUR) with a small title",
     "split": "Colour panel on the left, image on the right",
     "minimal": "Image first — just a small label",
+    "item": "Minimal card — the item's round icon and its name (Shorts)",
 }
+PAPER = (248, 249, 250)
 
 DEFAULT_SPEC: dict[str, Any] = {
     "source": None,  # {"kind": "asset", "asset_id": …} | {"kind": "frame", "t": seconds}
@@ -127,7 +130,8 @@ def _background(img: Image.Image, s: dict[str, Any], box=(W, H)) -> Image.Image:
     return img.convert("RGBA")
 
 
-def _vignette(strength: float) -> Image.Image:
+def _vignette(strength: float, size=(W, H)) -> Image.Image:
+    W, H = size
     small = Image.new("L", (128, 72), 0)
     px = small.load()
     for y in range(72):
@@ -140,7 +144,8 @@ def _vignette(strength: float) -> Image.Image:
     return layer
 
 
-def _gradient(direction: str, strength: float, color=(0, 0, 0)) -> Image.Image:
+def _gradient(direction: str, strength: float, color=(0, 0, 0), size=(W, H)) -> Image.Image:
+    W, H = size
     grad = Image.new("L", (1, 256) if direction in ("bottom", "top") else (256, 1))
     for i in range(256):
         t = i / 255
@@ -231,8 +236,53 @@ def _pill(canvas: Image.Image, text: str, xy, f, bg, fg, pad=(22, 10), anchor="t
     d.text((x + pad[0], y + pad[1]), text, font=f, fill=_hex(fg))
 
 
+def _round(img: Image.Image, side: int) -> Image.Image:
+    """The centre square of `img` as a circle `side` px wide (a round icon keeps its own transparency)."""
+    img = img.convert("RGBA")
+    m = min(img.width, img.height)
+    img = img.crop(((img.width - m) // 2, (img.height - m) // 2, (img.width + m) // 2, (img.height + m) // 2))
+    img = img.resize((side, side), Image.LANCZOS)
+    mask = Image.new("L", (side * 4, side * 4), 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, side * 4 - 1, side * 4 - 1], fill=255)
+    mask = mask.resize((side, side), Image.LANCZOS)
+    a = img.getchannel("A")
+    img.putalpha(Image.composite(a, Image.new("L", a.size, 0), mask))
+    return img
+
+
+def _item_card(canvas: Image.Image, s: dict[str, Any], head: str, sub: str, badge: str, icon: Image.Image | None,
+               base: Image.Image, margin: int, k: float = 1.0) -> Image.Image:
+    """Paper (the picture shows through as "Text backdrop" goes down), a big round icon, its name under it."""
+    W, H = canvas.size
+    strength = float(s.get("overlay_strength", 0.65))
+    canvas.alpha_composite(Image.new("RGBA", (W, H), (*PAPER, int(255 * strength))))
+    fid, stroke, shadow = s["font"], s.get("stroke", 0), bool(s.get("shadow", True))
+    f, lines = fit_text(head, fid, int(s["headline_size"] * k), int(W * 0.86), 2 if W > H else 3) if head else (None, [])
+    fs, sub_lines = fit_text(sub, fid, int(s["subtitle_size"] * k), int(W * 0.7), 1) if sub else (None, [])
+    text_h = (_block_height(lines, f) if lines else 0) + (_block_height(sub_lines, fs) + 8 if sub_lines else 0)
+    gap = int(28 * k)
+    side = max(220, min(int(W * 0.62), H - 2 * margin - text_h - gap))
+    top = (H - (side + gap + text_h)) // 2
+    ic = _round(icon if icon is not None else _background(base, s, (side, side)), side)
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(shade).ellipse([(W - side) // 2, top + 10, (W + side) // 2, top + side + 10], fill=(0, 0, 0, 70))
+    canvas.alpha_composite(shade.filter(ImageFilter.GaussianBlur(18)))
+    canvas.alpha_composite(ic, ((W - side) // 2, top))
+    y = top + side + gap
+    if lines:
+        y += _draw_block(canvas, lines, f, (W // 2, y), s["headline_color"], align="center", stroke=stroke, shadow=shadow)
+    if sub_lines:
+        _draw_block(canvas, sub_lines, fs, (W // 2, y + 8), s["subtitle_color"], align="center", stroke=stroke, shadow=shadow)
+    if badge:
+        _pill(canvas, badge, (margin, margin), font(fid, max(26, int(int(s["subtitle_size"]) * 0.62 * k))), s["accent"], s["badge_color"])
+    return canvas
+
+
 # ---------------- render ----------------
-def render(base: Image.Image, spec: dict[str, Any], ctx: dict[str, str]) -> Image.Image:
+def render(base: Image.Image, spec: dict[str, Any], ctx: dict[str, str], icon: Image.Image | None = None,
+           size: tuple[int, int] = (W, H)) -> Image.Image:
+    W, H = size
+    k = min(W, H) / 720  # text and margins grow with the canvas (1.5× on a vertical Short)
     s = {**DEFAULT_SPEC, **{k: v for k, v in spec.items() if v is not None}}
     layout = s["layout"] if s["layout"] in LAYOUTS else "classic"
     head = fill_placeholders(s.get("headline") or "", ctx)
@@ -242,8 +292,8 @@ def render(base: Image.Image, spec: dict[str, Any], ctx: dict[str, str]) -> Imag
         head, sub, badge = head.upper(), sub.upper(), badge.upper()
     fid, accent, stroke, shadow = s["font"], s["accent"], s.get("stroke", 0), bool(s.get("shadow", True))
     strength = float(s.get("overlay_strength", 0.65))
-    hs, ss = int(s["headline_size"]), int(s["subtitle_size"])
-    margin = 64
+    hs, ss = int(s["headline_size"] * k), int(s["subtitle_size"] * k)
+    margin = int(64 * k)
 
     if layout == "split":
         canvas = Image.new("RGBA", (W, H), _hex(accent))
@@ -255,14 +305,17 @@ def render(base: Image.Image, spec: dict[str, Any], ctx: dict[str, str]) -> Imag
         edge.putalpha(ramp)
         canvas.alpha_composite(edge, (W - img.width, 0))
     else:
-        canvas = _background(base, s)
+        canvas = _background(base, s, (W, H))
     if s.get("vignette"):
-        canvas.alpha_composite(_vignette(float(s["vignette"])))
+        canvas.alpha_composite(_vignette(float(s["vignette"]), (W, H)))
 
     small = font(fid, max(26, int(ss * 0.62)))
 
-    if layout == "classic":
-        canvas.alpha_composite(_gradient("bottom", strength))
+    if layout == "item":
+        _item_card(canvas, s, head, sub, badge, icon, base, margin, k)
+
+    elif layout == "classic":
+        canvas.alpha_composite(_gradient("bottom", strength, size=(W, H)))
         f, lines = fit_text(head, fid, hs, int(W * 0.78), 3)
         fs, sub_lines = fit_text(sub, fid, ss, int(W * 0.7), 1) if sub else (None, [])
         total = _block_height(lines, f) + (_block_height(sub_lines, fs) + 10 if sub_lines else 0)
@@ -299,7 +352,7 @@ def render(base: Image.Image, spec: dict[str, Any], ctx: dict[str, str]) -> Imag
         _pill(canvas, badge, (margin, margin), small, accent, s["badge_color"])
 
     elif layout == "big-number":
-        canvas.alpha_composite(_gradient("left", strength))
+        canvas.alpha_composite(_gradient("left", strength, size=(W, H)))
         big, big_lines = fit_text(sub or head, fid, int(ss * 3.2), int(W * 0.55), 2, min_size=60)
         f, lines = fit_text(head if sub else "", fid, int(hs * 0.55), int(W * 0.5), 2) if sub else (None, [])
         bh = _block_height(big_lines, big, 0.95) + (_block_height(lines, f) + 16 if lines else 0)

@@ -248,7 +248,7 @@ export function ContentDetail({
                   <button type="button" onClick={() => setThumbOpen(true)} disabled={item.upload_status === "uploading"}
                     className="group relative block w-full overflow-hidden rounded-xl border bg-muted disabled:cursor-not-allowed">
                     {item.thumbnail_url ? (
-                      <img src={item.thumbnail_url} alt="Thumbnail" className="aspect-video w-full object-cover transition-transform group-hover:scale-[1.02]" />
+                      <img src={item.thumbnail_url} alt="Thumbnail" className={cn("w-full object-cover transition-transform group-hover:scale-[1.02]", short ? "mx-auto aspect-[9/16] max-w-[220px]" : "aspect-video")} />
                     ) : (
                       <div className="flex aspect-video items-center justify-center"><ImageIcon className="size-6 text-muted-foreground" /></div>
                     )}
@@ -474,7 +474,7 @@ export function ContentDetail({
                     {([
                       item.video_url && { icon: SquarePlay, tint: "bg-red-500/15 text-red-600", label: "Video", meta: `${fmtBytes(item.size_bytes)} · MP4`, href: item.video_url },
                       item.audio_url && { icon: ListMusic, tint: "bg-pink-500/15 text-pink-600", label: "Audio", meta: "M4A", href: item.audio_url },
-                      item.thumbnail_url && { icon: ImageIcon, tint: "bg-violet-500/15 text-violet-600", label: "Thumbnail", meta: "1280×720 JPEG", href: item.thumbnail_url },
+                      item.thumbnail_url && { icon: ImageIcon, tint: "bg-violet-500/15 text-violet-600", label: "Thumbnail", meta: short ? "1080×1920 JPEG" : "1280×720 JPEG", href: item.thumbnail_url },
                     ].filter(Boolean) as { icon: typeof Film; tint: string; label: string; meta: string; href: string }[]).map((f) => (
                       <a key={f.label} href={f.href} download className="flex items-center gap-3 rounded-xl border p-3 transition-colors hover:bg-accent">
                         <span className={cn("flex size-9 items-center justify-center rounded-lg", f.tint)}><f.icon className="size-4" /></span>

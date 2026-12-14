@@ -362,7 +362,7 @@ export interface Channel extends ChannelInput {
   created_at: string
 }
 
-export type ThumbLayout = "classic" | "center" | "band" | "big-number" | "split" | "minimal"
+export type ThumbLayout = "classic" | "center" | "band" | "big-number" | "split" | "minimal" | "item"
 
 export interface ThumbSpec {
   source: { kind: "asset" | "frame"; asset_id?: string | null; t?: number | null } | null
