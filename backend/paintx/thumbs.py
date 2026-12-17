@@ -267,36 +267,64 @@ class ThumbItem:
     round_icon: Optional[Image.Image] = None  # the round icon with its transparency (round-icon channels)
 
 
-def circles(items: list[ThumbItem], cfg, lang: str, cols: int = 5, rows: int = 3) -> Image.Image:
-    """The "Every X Explained" thumbnail: round icons with their names under them on white, 5 x 3."""
+def circles(items: list[ThumbItem], cfg, lang: str, max_items: int = 15) -> Image.Image:
+    """The "Every X Explained" thumbnail: round icons with their names under them on white. The rows are
+    balanced (11 -> 6 + 5, 13 -> 5 + 4 + 4) and centred, and the icons are as big as the frame allows."""
     W, H = cfg.width, cfg.height
     c = Image.new("RGBA", (W, H), (255, 255, 255, 255))
-    its = items[: cols * rows]
-    rows = max(1, min(rows, -(-len(its) // cols)))
-    pad = W * 0.03
-    cw, chh = (W - 2 * pad) / cols, (H - 2 * pad) / rows
+    its = items[:max_items]
+    n = max(1, len(its))
+    pad_x, pad_y = W * 0.025, H * 0.04
+    aw, ah = W - 2 * pad_x, H - 2 * pad_y
+    CW, CH = 1.08, 1.46  # a cell is the icon plus room for its name, in icon sides
+
+    def side_for(r: int) -> float:
+        cols = -(-n // r)
+        return min(aw / cols / CW, ah / r / CH)
+
+    rows = max(range(1, min(n, 4) + 1), key=lambda r: (round(side_for(r)), -r))
+    cols = -(-n // rows)
+    side = side_for(rows)
+    # Even rows: the longer ones first (6 + 5, not 5 + 6).
+    base, extra = divmod(n, rows)
+    sizes = [base + (1 if i < extra else 0) for i in range(rows)]
+    cw = aw / cols
+    gap_y = (ah - rows * side * CH) / (rows + 1)  # leftover height spread evenly around the rows
     d = ImageDraw.Draw(c)
-    for i, it in enumerate(its):
-        r_, c_ = divmod(i, cols)
-        x0, y0 = pad + c_ * cw, pad + r_ * chh
-        icon = it.round_icon or it.icon.convert("RGBA")
-        side = round(min(cw, chh) * 0.6)
-        ic = icon.copy()
-        ic.thumbnail((side, side), Image.LANCZOS)
-        c.alpha_composite(ic, (round(x0 + (cw - ic.width) / 2), round(y0 + chh * 0.02)))
-        name = it.names.get(lang) or it.names.get("en") or ""
-        size = round(chh * 0.13)
-        while size > 10:
-            f = _font(size, "Comic Sans MS Bold.ttf")
-            lines = _wrap(name.split(), f, cw * 0.98)
-            if len(lines) <= 2:
-                break
-            size -= 2
-        ty = y0 + chh * 0.02 + ic.height + chh * 0.02
-        for ln in lines[:2]:
-            t = " ".join(ln)
-            d.text((x0 + cw / 2, ty), t, font=f, fill=(17, 17, 17), anchor="ma")
-            ty += size * 1.05
+    cw_text = cw * 0.96
+
+    def fits(name: str, size: int) -> bool:
+        return len(_wrap(name.split(), _font(size, "Comic Sans MS Bold.ttf"), cw_text)) <= 2
+
+    # One label size for every name, so the grid reads evenly; a name that still won't fit shrinks alone.
+    size0, floor = round(side * 0.17), round(side * 0.13)
+    names = [it.names.get(lang) or it.names.get("en") or "" for it in its]
+    while size0 > floor and not all(fits(nm, size0) for nm in names):
+        size0 -= 1
+    i = 0
+    for r_, count in enumerate(sizes):
+        y0 = pad_y + gap_y * (r_ + 1) + r_ * side * CH
+        x_start = pad_x + (aw - count * cw) / 2
+        for k in range(count):
+            it = its[i]
+            i += 1
+            x0 = x_start + k * cw
+            icon = it.round_icon or it.icon.convert("RGBA")
+            ic = icon.copy()
+            ic.thumbnail((round(side), round(side)), Image.LANCZOS)
+            c.alpha_composite(ic, (round(x0 + (cw - ic.width) / 2), round(y0 + (side - ic.height) / 2)))
+            name = it.names.get(lang) or it.names.get("en") or ""
+            size = size0
+            while size > 10:
+                f = _font(size, "Comic Sans MS Bold.ttf")
+                lines = _wrap(name.split(), f, cw_text)
+                if len(lines) <= 2:
+                    break
+                size -= 2
+            ty = y0 + side + side * 0.05
+            for ln in lines[:2]:
+                d.text((x0 + cw / 2, ty), " ".join(ln), font=f, fill=(17, 17, 17), anchor="ma")
+                ty += size * 1.05
     return c
 
 

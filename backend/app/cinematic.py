@@ -95,6 +95,44 @@ def problems(story: dict[str, Any]) -> list[dict[str, str]]:
                     out.append({"where": sh["id"], "what": f"names {r}, who isn't in the cast"})
     if not any((l.get("say") or "").strip() for s in story.get("scenes") or [] for l in s.get("lines") or []):
         out.append({"where": "narration", "what": "no narration written yet"})
+    out.extend(pov_problems(story))
+    return out
+
+
+# ---------------------------------------------------------------- first-person narration
+# A Cinematic story is told from inside one character's head: the narrator says "I" from the first
+# line to the last. These checks catch the usual slip, the narrator turning into "Takabe walks in".
+FIRST_PERSON = re.compile(r"\b(I|me|my|mine|myself)\b")  # "I'm", "I've" match on the I
+QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”")
+
+
+def narrator(story: dict[str, Any]) -> dict[str, Any] | None:
+    """The point-of-view character (the one who says "I"), if the story names one."""
+    cast = [c for c in story.get("cast") or [] if isinstance(c, dict)]
+    return next((c for c in cast if c.get("id") and c.get("id") == story.get("pov")), None) \
+        or next((c for c in cast if "point of view" in str(c.get("role") or "").lower()), None)
+
+
+def pov_problems(story: dict[str, Any]) -> list[dict[str, str]]:
+    """Narration lines that leave first person: the narrator called by name, or a script that never says I."""
+    out: list[dict[str, str]] = []
+    who = narrator(story)
+    names = {w for w in str((who or {}).get("name") or "").split() if len(w) > 2 and w[0].isupper()}
+    name_re = re.compile(r"\b(" + "|".join(map(re.escape, sorted(names))) + r")\b") if names else None
+    lines = [(s.get("id") or "scene", str(l.get("say") or "").strip())
+             for s in story.get("scenes") or [] for l in s.get("lines") or []]
+    lines = [(sid, t) for sid, t in lines if t]
+    if not lines:
+        return out
+    for sid, t in lines:
+        told = QUOTED.sub("", t)  # someone else saying the narrator's name out loud is fine
+        if name_re and name_re.search(told):
+            out.append({"where": sid, "what": f"narration calls the narrator \"{name_re.search(told).group(1)}\": "
+                                              f"say \"I\" instead (\"{t[:70]}\")"})
+    first = sum(1 for _, t in lines if FIRST_PERSON.search(QUOTED.sub("", t)))
+    if len(lines) >= 4 and first / len(lines) < 0.3:
+        out.append({"where": "narration", "what": f"only {first} of {len(lines)} lines say I/me/my: a POV story is "
+                                                  "told in first person from start to finish"})
     return out
 
 
@@ -156,7 +194,9 @@ def new_story(f: dict[str, Any]) -> dict[str, Any]:
         "look": {"aspect": "16:9", "letterbox": "2.39", "grade": g["grade"], "grain": g["grain"],
                  "style": g["style"]},
         "bible": {"logline": (f.get("logline") or "").strip(),
-                  "pov_rule": f"We only see what {pov} sees or is told." if pov else ""},
+                  "pov_rule": (f"Told by {pov} in the first person (\"I\") from start to finish. "
+                               f"We only see what {pov} sees or is told.") if pov else
+                              "Told in the first person (\"I\") from start to finish."},
         "cast": [], "locations": [], "music": {"rule": g["music"], "end_card": "sparse piano, 3 notes, repeat"},
         "scenes": [], "shorts": [], "thumbnail": {"keyframe": "", "text": ""},
     }
@@ -382,8 +422,15 @@ def draw(slug: str, progress: Callable[[float, str], None], *, keys: list[str] |
 
     story = load_story(slug)
     pics = picture_list(story)
+    state_pictures = load_state(slug).get("pictures", {})
     want = [p for p in pics if (keys is None or p["key"] in keys)
             and not (missing_only and _file_for(slug, p["key"]).exists())]
+    # A previous Flow result may already exist in the Flow project. Exclude successful local
+    # files when explicitly retrying failed slots, so they aren't generated a second time.
+    if missing_only and keys is not None:
+        failed_keys = {key for key in keys if state_pictures.get(key, {}).get("error")}
+        if failed_keys:
+            want = [p for p in want if p["key"] in failed_keys or not _file_for(slug, p["key"]).exists()]
     sheets = [p for p in want if p["group"] == "sheet"]
     rest = [p for p in want if p["group"] != "sheet"]
     aspect = (story.get("look") or {}).get("aspect", "16:9")

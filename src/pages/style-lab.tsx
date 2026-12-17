@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
-import { Link } from "react-router-dom"
-import { ArrowLeft, Check, ChevronDown, FlaskConical, Loader2, Plus, RefreshCw, Star } from "lucide-react"
+import { BackButton } from "@/components/layout/back-button"
+import { Check, ChevronDown, FlaskConical, Loader2, Plus, RefreshCw, Star } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -67,7 +67,7 @@ export function StyleLabPage() {
   return (
     <>
       <div className="mb-5 flex items-center gap-3">
-        <Button variant="ghost" size="icon" asChild aria-label="Back"><Link to="/explainers"><ArrowLeft /></Link></Button>
+        <BackButton fallback="/explainers" />
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Style lab</h1>
           <p className="text-sm text-muted-foreground">Draw the same scenes in many styles, compare them side by side, keep the winners.</p>

@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react"
+import { BackButton } from "@/components/layout/back-button"
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import {
-  ArrowLeft, ArrowRight, CalendarDays, CalendarPlus, ChartLine, Clapperboard, Film, LayoutGrid, Loader2, Settings2, Smartphone, Tv, UsersRound, WandSparkles,
+  ArrowRight, CalendarDays, CalendarPlus, ChartLine, Clapperboard, Film, LayoutGrid, Loader2, Settings2, Smartphone, Tv, UsersRound, WandSparkles,
 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -66,9 +67,7 @@ export function BrandPage() {
     <>
       <div className="mb-5 overflow-hidden rounded-xl border bg-card">
         <div className="relative h-16" style={{ background: `linear-gradient(120deg, ${brand.color}, ${brand.color}55)` }}>
-          <Button variant="secondary" size="sm" className="absolute left-3 top-3 h-7 bg-background/80 backdrop-blur" asChild>
-            <Link to="/channels"><ArrowLeft /> Brands</Link>
-          </Button>
+          <BackButton fallback="/channels" label="Back" className="absolute left-3 top-3 h-7 bg-background/80 backdrop-blur" />
         </div>
         <div className="flex flex-wrap items-end gap-4 px-5 pb-4">
           <div className="-mt-8 rounded-full bg-background p-1"><BrandAvatar brand={brand} size={64} /></div>

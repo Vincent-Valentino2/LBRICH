@@ -93,6 +93,8 @@ def fetch(st: ProjectStore, ids: Optional[Iterable[str]] = None, force: bool = F
     for b in blocks(p.manifest):
         if not b.item or (want is not None and b.id not in want):
             continue
+        if want is None and not p.wants_icon(b.id):  # icons are off for this item: nothing to search
+            continue
         cur = p.icons.get(b.id)
         have = cur and cur.file and st.path(cur.file).is_file()
         if have and (not force or (cur.source == "upload" and want is None)):
@@ -148,6 +150,28 @@ def from_tmdb(st: ProjectStore, bid: str, poster: str, title: str = "", tmdb_id:
                       tmdb_id=tmdb_id, query=query_of(next(b.item for b in blocks(st.load().manifest) if b.id == bid)))
     _set(st, bid, state)
     return state
+
+
+def scene_path(st: ProjectStore, p: Project, bid: str) -> Optional[Path]:
+    """The item's own first picture (its first beat that has one): what it shows when it has no icon."""
+    b = next((b for b in blocks(p.manifest) if b.id == bid), None)
+    for k in (b.keys() if b else []):
+        slot = p.images.get(k)
+        v = slot.current() if slot else None
+        if v:
+            f = st.path(v.cut or v.file)
+            if f.is_file():
+                return f
+    return None
+
+
+def item_visual(st: ProjectStore, p: Project, bid: str) -> tuple[Optional[Path], str]:
+    """What stands for an item on cards and grids: (file, "icon" | "scene" | "text"). An item with an icon
+    wanted shows that icon (even while it is missing); one without shows its first picture, else its name."""
+    if p.wants_icon(bid):
+        return icon_path(st, p, bid), "icon"
+    f = scene_path(st, p, bid)
+    return (f, "scene") if f else (None, "text")
 
 
 def icon_path(st: ProjectStore, p: Project, bid: str) -> Optional[Path]:

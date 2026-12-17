@@ -246,7 +246,8 @@ def status(st: ProjectStore, p: Project, ch) -> dict:
                 else:
                     (more_missing if extra else missing).append(pk)
     items = [b for b in blocks(m) if b.item]
-    icons_ok = [b.id for b in items if b.id in p.icons and p.icons[b.id].file
+    icon_items = [b for b in items if p.wants_icon(b.id)]  # icons off: those items need none
+    icons_ok = [b.id for b in icon_items if b.id in p.icons and p.icons[b.id].file
                 and st.path(p.icons[b.id].file).is_file()]
     langs = p.langs()
     voice: dict[str, dict] = {}
@@ -266,8 +267,8 @@ def status(st: ProjectStore, p: Project, ch) -> dict:
             blockers.append(f"the {name} narration changed since its voice was made: make the voice again")
     if missing:
         blockers.append(f"{len(missing)} picture(s) missing")
-    if len(icons_ok) < len(items):
-        blockers.append(f"{len(items) - len(icons_ok)} icon(s) missing")
+    if len(icons_ok) < len(icon_items):
+        blockers.append(f"{len(icon_items) - len(icons_ok)} icon(s) missing")
     shorts = [b.id for b in items if b.item.is_short_highlight]
     return {
         "segments": len(seg_keys),
@@ -278,6 +279,7 @@ def status(st: ProjectStore, p: Project, ch) -> dict:
         "images_stale": stale,
         "items": len(items),
         "icons": len(icons_ok),
+        "icons_wanted": len(icon_items),  # items that get an icon (all of them unless icons are off or some)
         "langs": langs,
         "langs_available": m.langs_available(),
         "voices": voice,

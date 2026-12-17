@@ -19,13 +19,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from paintx import layout as L
 from paintx import media, sfx, thumbs
 from paintx.config import Channel, channel_dir
-from paintx.icons import icon_path
-from paintx.schema import LANG_NAMES, Project, blocks, extra_key, find_block, find_segment, picture_keys
+from paintx.icons import icon_path, item_visual
+from paintx.schema import GROUP_PAGE, LANG_NAMES, Project, blocks, extra_key, find_block, find_segment, picture_keys
 from paintx.store import ProjectStore, grid_intro, now, status
 from paintx.timing import Chunk, Piece, TWord, Timeline, add_cards, build, chunks, time_words
 from paintx.words import load_words
@@ -76,7 +76,7 @@ def timeline(st: ProjectStore, p: Project, ch: Channel, lang: str, cards: bool =
     if cards:  # the long video's timeline, also what the app shows
         lengths = {bid: TITLE_DELAY_S + _spoken_end(st, a) + ch.render.title_gap_s
                    for bid, a in _titles(st, p, ch, lang).items()}
-        if ch.render.transition == "gridpan":
+        if ch.render.transition == "gridpan" and not p.grouped:  # grouped: no fly-over, cards keep their own length
             r = ch.render
             for n, b in enumerate(b for b in blocks(p.manifest) if b.item):
                 least = (r.grid_hold_s + r.card_zoom_s if n == 0 else r.pan_s) + 0.35
@@ -267,7 +267,8 @@ class Painter:
         self.caps = lay.h > lay.w or getattr(ch.captions, "long_enabled", True)  # 16:9 captions can be off
         self.st, self.p, self.ch, self.lay, self.lang = st, p, ch, lay, lang
         self.bg = L.rgb(p.bg(ch.default_bg))
-        self.icons: dict[str, Optional[Path]] = {}
+        self.icons: dict[str, L.Visual] = {}  # what stands for each item: its icon, its first picture, or its name
+        self.visual_kind: dict[str, str] = {}  # "icon" | "scene" | "text"
         self.pics: dict[str, Optional[Path]] = {}
         self.items: list[str] = []  # item ids in order (the grid's cells)
         self.grid_at = grid_at or []
@@ -276,9 +277,17 @@ class Painter:
         for b in blocks(p.manifest):
             if b.item:
                 self.items.append(b.id)
-                self.icons[b.id] = icon_path(st, p, b.id)
-                if not self.icons[b.id]:
-                    missing.append(f"icon {b.id}")
+                f, kind = item_visual(st, p, b.id)
+                self.visual_kind[b.id] = kind
+                if kind == "icon":
+                    self.icons[b.id] = f
+                    if not f:
+                        missing.append(f"icon {b.id}")
+                elif kind == "scene":  # no icon: its own first picture, cut to fit where the icon would be
+                    img = Image.open(f).convert("RGBA")
+                    self.icons[b.id] = L.disc(img) if ch.layout.icon_shape == "circle" else L.trim(img)
+                else:  # no icon, no picture yet: its name
+                    self.icons[b.id] = L.name_tile(b.item.label(lang), ch.layout, round_=ch.layout.icon_shape == "circle")
             for bk, beat in zip(b.keys(), b.segments):
                 for k, _ in picture_keys(bk, beat):
                     slot = p.images.get(k)
@@ -310,7 +319,9 @@ class Painter:
         self.grid_k = (bottom - top) / mh
         self.grid_center = (pcx, (top + bottom) / 2)
         gw, gh = self.grid_size
-        cells = L.grid_cells(len(self.items), gw, gh, gap=max(6, round(min(gw, gh) * 0.035)))
+        # Grouped: the intro grid shows the first page only (151 tiny cells would be unreadable)
+        self.overview = self.items[:GROUP_PAGE[p.group_style]] if p.grouped else self.items
+        cells = L.grid_cells(len(self.overview), gw, gh, gap=max(6, round(min(gw, gh) * 0.035)))
         # cells no bigger than ~70% of a title card's picture, so zooming into one is always a zoom in
         s0 = self.grid_k / self.pic_zoom
         if cells:
@@ -358,6 +369,11 @@ class Painter:
     @property
     def gridpan(self) -> bool:
         return self.ch.render.transition == "gridpan" and self.lay.w > self.lay.h
+
+    @property
+    def grouped(self) -> bool:
+        """Items come in pages (a grid or a list) with the current one lit, instead of a zoom (16:9 only)."""
+        return self.p.grouped and self.lay.w > self.lay.h
 
     @property
     def header(self) -> bool:
@@ -508,6 +524,10 @@ class Painter:
         dur = max(1e-3, sh.end - sh.start)
         extra: tuple = ()
         kind = sh.kind
+        if sh.kind == "card" and self.grouped and sh.block in self.items:
+            # the page this item is on, then the item lights up (a short ease, so few distinct frames)
+            e = _ease(min(1.0, t_in / 0.35))
+            return ("page", sh.block, None, 1.0, 0.0, 0.0, None, 0.0, None, -1, (self.items.index(sh.block), round(e, 2)))
         if sh.kind == "card" and self.gridpan and sh.block in self.items:
             r = self.ch.render
             i = self.items.index(sh.block)
@@ -614,11 +634,129 @@ class Painter:
         part = part.resize(size, Image.BILINEAR)
         canvas.alpha_composite(part, (round(ox + box[0] * s), round(oy + box[1] * s)))
 
+    # ---- grouped layout: pages of items, the current one lit
+    def page_of(self, i: int) -> tuple[int, list[str]]:
+        n = GROUP_PAGE[self.p.group_style]
+        start = (i // n) * n
+        return start, self.items[start:start + n]
+
+    def page_cells(self, count: int) -> tuple[list[tuple[float, float, float, float]], float]:
+        """Where each item of a page sits: (x0, y0, x1, y1) boxes, and the scale k (1 at 1920 wide)."""
+        lay, k = self.lay, self.lay.w / 1920
+        top, bottom, side = round(170 * k), lay.h - round(60 * k), round(70 * k)
+        if self.p.group_style == "list":  # two columns of rows, filled top to bottom
+            per_col = math.ceil(GROUP_PAGE["list"] / 2)
+            rh = (bottom - top) / per_col
+            cw = (lay.w - 3 * side) / 2
+            return [(side + (j // per_col) * (cw + side), top + (j % per_col) * rh,
+                     side + (j // per_col) * (cw + side) + cw, top + (j % per_col + 1) * rh) for j in range(count)], k
+        cols = 4 if count > 6 else max(1, min(3, count))
+        rows = max(1, math.ceil(count / cols))
+        cw, rh = (lay.w - 2 * side) / cols, (bottom - top) / rows
+        out = []
+        for j in range(count):
+            r, c = divmod(j, cols)
+            in_row = min(cols, count - r * cols)
+            x0 = side + (cols - in_row) * cw / 2 + c * cw
+            out.append((x0, top + r * rh, x0 + cw, top + (r + 1) * rh))
+        return out, k
+
+    def page_name_size(self, ids: tuple[str, ...], fname: str, start: int, max_w: int, floor: int) -> int:
+        """One name size for a whole page (the largest at which every name fits on one line), so it reads evenly."""
+        def make():
+            names = [find_block(self.p.manifest, b).item.label(self.lang) for b in ids]
+            size = start
+            while size > floor and any(L.font(fname, size).getlength(n) > max_w for n in names):
+                size -= 2
+            return size
+        return self._piece(("pagesize", ids, fname, start, max_w), make)
+
+    def page_item(self, bid: str, box: tuple[float, float, float, float], k: float) -> Image.Image:
+        """One item on a page: picture and name in a grid cell, or number, picture and name in a list row."""
+        x0, y0, x1, y1 = box
+        w, h = round(x1 - x0), round(y1 - y0)
+        b = find_block(self.p.manifest, bid)
+        lc = self.ch.layout
+        _, ids = self.page_of(self.items.index(bid))
+        ids = tuple(ids)
+
+        def make():
+            img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            if self.p.group_style == "list":
+                pad = round(h * 0.12)
+                d = ImageDraw.Draw(img)
+                f = L.font(lc.title_font, round(h * 0.36))
+                d.text((pad, h // 2), f"#{b.number}", font=f, fill=lc.label_color, anchor="lm")
+                x = pad + round(f.getlength(f"#{len(self.items)}")) + pad
+                if self.visual_kind[bid] != "text":
+                    pic = L.circle_cell(self.icons[bid], h - 2 * pad, "", lc, False) if self.circles else \
+                        L.icon_card(self.icons[bid], h - 2 * pad, round(h * 0.1), max(2, round(h * 0.03)))
+                    img.alpha_composite(pic, (x, (h - pic.height) // 2))
+                    x += pic.width + pad
+                any_pic = any(self.visual_kind[i] != "text" for i in ids)
+                text_x = pad + round(f.getlength(f"#{len(self.items)}")) + pad + (h - pad if any_pic else 0)
+                size = self.page_name_size(ids, lc.title_font, round(h * 0.4), w - text_x - pad, max(10, round(h * 0.2)))
+                t = L.text_img(b.item.label(self.lang), lc.title_font, size, lc.label_color, w - x - pad,
+                               min_size=max(10, round(h * 0.2)), max_lines=1)
+                img.alpha_composite(t, (x, (h - t.height) // 2))
+                return img
+            side = round(min(w * 0.82, h * 0.72))
+            src = self.icons[bid]
+            if self.visual_kind[bid] == "text":  # no picture: its number in the tile, its name under it
+                src = L.name_tile(f"#{b.number}", lc, round_=self.circles)
+            pic = L.circle_cell(src, side, "", lc, False) if self.circles else \
+                L.icon_card(src, side, round(lc.icon_radius * side / 590), max(2, round(lc.icon_outline * side / 590)))
+            img.alpha_composite(pic, ((w - pic.width) // 2, round(h * 0.03)))
+            size = self.page_name_size(ids, lc.label_font, round(48 * k), round(w * 0.94), max(10, round(22 * k)))
+            t = L.text_img(b.item.label(self.lang), lc.label_font, size, lc.label_color, round(w * 0.94),
+                           min_size=max(10, round(22 * k)), max_lines=1)
+            img.alpha_composite(t, ((w - t.width) // 2, min(h - t.height, round(h * 0.03) + pic.height + round(8 * k))))
+            return img
+        return self._piece(("pageitem", bid, w, h), make)
+
+    def page_base(self, start: int, ids: tuple[str, ...]) -> Image.Image:
+        """The page with every item faded and its range at the top ("#13-24 of 151")."""
+        def make():
+            img = Image.new("RGBA", (self.lay.w, self.lay.h), (0, 0, 0, 0))
+            cells, k = self.page_cells(len(ids))
+            for bid, box in zip(ids, cells):
+                it = self.page_item(bid, box, k).copy()
+                it.putalpha(it.getchannel("A").point(lambda v: int(v * 0.32)))
+                img.alpha_composite(it, (round(box[0]), round(box[1])))
+            lc = self.ch.layout
+            rng = f"#{start + 1}–{start + len(ids)} of {len(self.items)}"
+            t = L.text_img(rng, lc.header_font, round(54 * k), lc.label_color, round(self.lay.w * 0.8), max_lines=1)
+            img.alpha_composite(t, ((self.lay.w - t.width) // 2, round(70 * k)))
+            return img
+        return self._piece(("pagebase", start, ids), make)
+
+    def page(self, canvas: Image.Image, i: int, e: float) -> None:
+        start, ids = self.page_of(i)
+        canvas.alpha_composite(self.page_base(start, tuple(ids)))
+        cells, k = self.page_cells(len(ids))
+        box = cells[i - start]
+        bid = self.items[i]
+        x0, y0, x1, y1 = box
+        lit = self.page_item(bid, box, k)
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        canvas.paste((*self.bg, 255), (round(x0), round(y0), round(x1), round(y1)))  # hide its faded copy
+        grow = 1.0 + (0.04 if self.p.group_style == "list" else 0.08) * e
+        if self.p.group_style == "list":  # a highlight bar behind the row, a little wider than it
+            pad = round(lit.height * 0.12)
+            bar = Image.new("RGBA", (lit.width + 2 * pad, lit.height), (0, 0, 0, 0))
+            ImageDraw.Draw(bar).rounded_rectangle((0, round(lit.height * 0.08), bar.width - 1, round(lit.height * 0.92)),
+                                                  radius=round(lit.height * 0.2), fill=L.rgb(self.ch.layout.overlay_color) + (255,))
+            L.place(canvas, bar, round(cx), round(cy), grow * (0.92 + 0.08 * e))
+        L.place(canvas, lit, round(cx), round(cy), grow)
+
     def compose(self, spec: tuple) -> bytes:
         kind, bid, seg, scale, dx, dy, ov, ov_pop, cap, active, extra = spec
         lay = self.lay
         canvas = self.base.copy()
         cx, cy, box = lay.card
+        if kind == "page":
+            self.page(canvas, *extra)
+            return canvas.convert("RGB").tobytes()
         if kind == "gridpan":
             i, e = extra
             g, centres, side, row_imgs = self.pan_grid()
@@ -822,6 +960,8 @@ def _video(st: ProjectStore, p: Project, ch: Channel, lay: L.Layout, shots: list
            total: float, name: str, draft: bool, progress: Progress, lang: str) -> Path:
     fps = ch.render.fps
     n_items = sum(1 for b in blocks(p.manifest) if b.item)
+    if p.grouped:  # the intro grid shows the first page only
+        n_items = min(n_items, GROUP_PAGE[p.group_style])
     painter = Painter(st, p, ch, lay, allow_missing=draft, lang=lang, grid_at=grid_times(shots, n_items))
     specs = frame_specs(painter, shots, total, fps)
     work = st.dir / ".cache" / "work"

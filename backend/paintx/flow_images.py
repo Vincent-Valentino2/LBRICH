@@ -54,6 +54,48 @@ class FlowQuotaError(FlowError):
     """This Google account is out of Flow quota: switch accounts in the Flow window, then build again."""
 
 
+class FlowStalled(FlowError):
+    """No picture finished for STALL_S seconds, or downloads keep failing: stop instead of hanging."""
+
+
+STALL_S = 600  # no picture finished (made or failed) for this long while work remains: stop with an error
+DOWNLOAD_S = 45  # the most one picture's download may take, all tries together
+DOWNLOAD_FAILS_IN_ROW = 6  # this many failed downloads in a row: Flow's links are broken right now, stop
+RETRY_HELP = "The pictures already made are kept: press Retry to continue from where it stopped."
+
+
+# ---------------------------------------------------------------- pictures Flow made that we couldn't download
+# Kept (by prompt) so Retry fetches them again instead of drawing them anew (and spending quota).
+def _unfetched_file() -> Path:
+    state = globals().get("STATE")
+    return (Path(state).parent if state else Path(tempfile.gettempdir())) / "flow-unfetched.json"
+
+
+def _unfetched() -> dict[str, dict]:
+    try:
+        return json.loads(_unfetched_file().read_text())
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _prompt_id(prompt: str) -> str:
+    return hashlib.sha1(flat(prompt).encode()).hexdigest()[:20]
+
+
+def _set_unfetched(prompt: str, entry: Optional[dict]) -> None:
+    try:
+        all_ = _unfetched()
+        cutoff = time.time() - 3 * 86400  # Flow's links don't last forever
+        all_ = {k: v for k, v in all_.items() if v.get("t", 0) > cutoff}
+        if entry:
+            all_[_prompt_id(prompt)] = {**entry, "t": time.time()}
+        else:
+            all_.pop(_prompt_id(prompt), None)
+        _unfetched_file().write_text(json.dumps(all_))
+    except Exception:  # noqa: BLE001
+        pass
+
+
 # What Flow says when a picture fails. Matched against the strings of Flow's own replies and its on-screen alerts.
 QUOTA = re.compile(r"quota|RESOURCE_EXHAUSTED|(daily|usage|generation|monthly) limit|limit (reached|resets|will reset)|"
                    r"out of (credits|generations)|no (credits|generations) (left|remaining)|reached your", re.I)
@@ -469,12 +511,32 @@ def draw(aspect: str, tasks: list[tuple[str, str]], on_done: Callable[[str, Opti
     if len(prompts) < len(tasks):  # two beats with the same prompt cannot be told apart: make them one at a time
         concurrency = 1
     todo = [(k, flat(p)) for k, p in tasks]
+    flat_of = dict(todo)  # key -> the prompt as sent
     with sync_playwright() as pw:
         browser = connect(pw)
         pg = _page(browser)
         _prepare(pg, aspect, progress, model)
         refs = refs or {}
         names = upload(pg, sorted({f for fs in refs.values() for f in fs}), progress)
+        # Pictures Flow already made last time but we couldn't download: fetch those first, don't redraw them.
+        memo, misses = _unfetched(), 0
+        for k, p in list(todo):
+            m = memo.get(_prompt_id(p))
+            if not m or misses >= 3:  # three misses in a row: the old links are gone, just draw again
+                continue
+            progress(f"Flow: fetching {k}, made last time")
+            data = _download(pg, m["mid"], m["link"], budget=12)
+            if data:
+                misses = 0
+                todo.remove((k, p))
+                _set_unfetched(p, None)
+                on_done(k, data, "Flow")
+            else:
+                misses += 1
+        recovered = len(tasks) - len(todo)
+        if not todo:
+            browser.close()
+            return
         sent: dict[str, tuple[str, float]] = {}  # prompt -> (key, time sent)
         seen: set[str] = set()
         ready: list[tuple[str, str, str]] = []  # (key, media id, link)
@@ -529,11 +591,19 @@ def draw(aspect: str, tasks: list[tuple[str, str]], on_done: Callable[[str, Opti
                 if kind:
                     failed.append((hit, kind, text))
         pg.on("requestfinished", on_resp)
-        done = 0
+        done = recovered
+        last_done, done_at = done, time.time()  # the watchdog: when a picture last finished
+        fails_in_row = 0
         try:
             while (todo or sent) and not cancelled():
                 STOP_CHECK()
                 now = time.time()
+                if done != last_done:
+                    last_done, done_at = done, now
+                elif now - done_at > STALL_S:
+                    raise FlowStalled(f"Flow stopped making progress: no picture finished in {STALL_S // 60} minutes "
+                                      f"({done}/{len(tasks)} done). {RETRY_HELP} If it happens again, look at the "
+                                      "Flow Chrome window (signed out, a dialog, or a Relaunch to update button).")
                 while len(sent) < limit:
                     i = next((i for i, (k, _) in enumerate(todo) if wait_until.get(k, 0) <= now), None)
                     if i is None:
@@ -571,9 +641,22 @@ def draw(aspect: str, tasks: list[tuple[str, str]], on_done: Callable[[str, Opti
                     raise FlowQuotaError(f"{QUOTA_HELP} (Flow: {quota[:200]})")
                 while ready:
                     k, mid, link = ready.pop(0)
+                    prompt = flat_of.get(k, "")
                     data = _download(pg, mid, link)
                     done += 1
-                    on_done(k, data, "Flow" if data else "Flow made it but the download failed")
+                    if data:
+                        fails_in_row = 0
+                        _set_unfetched(prompt, None)
+                        on_done(k, data, "Flow")
+                        continue
+                    fails_in_row += 1
+                    _set_unfetched(prompt, {"mid": mid, "link": link})
+                    _log_error("download", k, link)
+                    on_done(k, None, "Flow made it but the download failed. Retry fetches it again without redrawing")
+                    if fails_in_row >= DOWNLOAD_FAILS_IN_ROW:
+                        raise FlowStalled(f"Flow is making pictures but the last {fails_in_row} couldn't be downloaded "
+                                          f"({done}/{len(tasks)} done). {RETRY_HELP} Pictures Flow already made are "
+                                          "fetched again, not redrawn.")
                 now = time.time()
                 for p, (k, t) in list(sent.items()):
                     if now - t > timeout:
@@ -587,18 +670,33 @@ def draw(aspect: str, tasks: list[tuple[str, str]], on_done: Callable[[str, Opti
             browser.close()  # only drops the connection; Chrome stays open and signed in
 
 
-def _download(pg, mid: str, link: str) -> Optional[bytes]:
-    """The full-size picture: Flow's signed link, else the tile's own link at original size."""
+def _download(pg, mid: str, link: str, budget: float = DOWNLOAD_S) -> Optional[bytes]:
+    """The full-size picture: try Flow's signed link, then the tile's own link at original size.
+
+    Flow's signed links can be briefly unavailable just after generation. Retry them before
+    falling back to the rendered tile, which can appear a little later than the response.
+    Gives up after `budget` seconds in all, so one bad picture can't hold up the whole run.
+    """
+    deadline = time.time() + budget
     link = link.replace("\\u0026", "&").replace("\\u003d", "=")
     # asb links serve a small preview unless asked for the original size (=s0)
     first = [link.split("=", 1)[0] + "=s0", link] if ASB_URL.fullmatch(link) else [link]
-    for url in first + _tile_urls(pg, mid):
-        try:
-            r = pg.request.get(url, timeout=30000)
-            if r.ok and r.headers.get("content-type", "").startswith("image/"):
-                return r.body()
-        except Exception:  # noqa: BLE001
-            continue
+    for attempt in range(4):
+        urls = first + _tile_urls(pg, mid)
+        for url in dict.fromkeys(urls):
+            left = deadline - time.time()
+            if left <= 1:
+                return None
+            try:
+                r = pg.request.get(url, timeout=min(15000, left * 1000))
+                if r.ok and r.headers.get("content-type", "").startswith("image/"):
+                    data = r.body()
+                    if data:
+                        return data
+            except Exception:  # noqa: BLE001
+                continue
+        if attempt < 3 and time.time() + attempt + 1 < deadline:
+            pg.wait_for_timeout(1000 * (attempt + 1))
     return None
 
 

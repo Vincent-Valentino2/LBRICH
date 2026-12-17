@@ -1,7 +1,7 @@
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { ProjectMenu } from "@/components/projects/project-bin"
-import { AlertTriangle, Bot, FileText, Shapes, CheckCircle2, Clapperboard, ImagePlus, Lightbulb, Mic, Paintbrush, RefreshCw, Sparkles, Trash2 } from "lucide-react"
+import { AlertTriangle, Bot, FileText, Shapes, CheckCircle2, Clapperboard, ImagePlus, LayoutGrid, Lightbulb, Mic, Paintbrush, RefreshCw, RotateCcw, Sparkles, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -18,6 +18,7 @@ import { api, useApi, useJob, type ExplainerBeat, type ExplainerProject } from "
 import { useNavigate } from "react-router-dom"
 import { cn } from "@/lib/utils"
 import { FlowHeader, FlowSteps, type FlowStep } from "@/components/flow/flow-kit"
+import { ItemLayoutPanel, layoutSummary } from "@/components/explainer/item-layout"
 import { FlowConnect } from "@/components/accounts/flow-connect"
 
 export function ExplainerPage() {
@@ -33,18 +34,52 @@ export function ExplainerPage() {
   const checks = useApi(() => api.explainerChecks(id), [id, proj.data?.updated])
   const p = proj.data
 
+  // The last build that failed stays on screen with Retry until the next build starts.
+  const [failed, setFailed] = useState<{ id: string; message: string } | null>(null)
   const job = useJob(jobId, (j) => {
     setJobId(undefined)
     proj.refresh()
     if (j.status === "done") toast.success(j.message || "Done")
-    else toast.error(j.message || "Build failed", { duration: 12000 })
+    else if (j.status === "failed") setFailed({ id: j.id, message: j.message || "Build failed" })
+    else toast(j.message || "Cancelled")
   })
+  // After a reload (or coming back to this page), pick up a build that's still running, or show the
+  // last one that failed, instead of a page that looks idle or stuck.
+  useEffect(() => {
+    let off = false
+    api.projectJobs(`explainer-${id}`).then((jobs) => {
+      if (off || !jobs.length) return
+      const live = jobs.find((j) => j.status === "queued" || j.status === "running")
+      if (live) {
+        const step = (live.params?.steps as string[] | undefined)?.[0]
+        setJobId((cur) => cur ?? live.id)
+        setJobStep((cur) => cur ?? (step === "images" ? "pictures" : step))
+      } else if (jobs[0].status === "failed") {
+        setFailed((cur) => cur ?? { id: jobs[0].id, message: jobs[0].message || "Build failed" })
+      }
+    }).catch(() => { /* no project jobs: nothing to resume */ })
+    return () => { off = true }
+  }, [id])
+  const retry = async () => {
+    if (!failed) return
+    try {
+      const j = await api.retryJob(failed.id)
+      setFailed(null)
+      setJobId(j.id)
+      const step = (j.params?.steps as string[] | undefined)?.[0]
+      setJobStep(step === "images" ? "pictures" : step ?? "render")
+      toast("Continuing from where it stopped")
+    } catch (e) {
+      toast.error((e as Error).message)
+    }
+  }
 
   const [jobStep, setJobStep] = useState<string>()
   const run = async (body: Parameters<typeof api.buildExplainer>[1], label: string, step = "render") => {
     try {
       setJobId((await api.buildExplainer(id, body)).id)
       setJobStep(step)
+      setFailed(null)
       toast(label)
     } catch (e) {
       toast.error((e as Error).message)
@@ -84,6 +119,19 @@ export function ExplainerPage() {
       {proj.error && <p className="text-sm text-destructive">{proj.error}</p>}
       {p && (
         <div className="space-y-5">
+          {failed && !busy && (
+            <div role="alert" className="flex gap-3 rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm">
+              <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <div className="font-medium text-destructive">The last build stopped</div>
+                <p className="whitespace-pre-line text-muted-foreground">{failed.message}</p>
+                <div className="flex gap-2">
+                  <Button size="sm" onClick={retry}><RotateCcw /> Retry</Button>
+                  <Button size="sm" variant="ghost" onClick={() => setFailed(null)}>Dismiss</Button>
+                </div>
+              </div>
+            </div>
+          )}
           <ExplainerSteps p={p} busy={busy} job={job} jobStep={jobId ? jobStep : undefined} run={run} onRewrite={() => setRewrite(true)} onChanged={proj.refresh} />
 
           <div className="grid gap-4 lg:grid-cols-[1fr_1.4fr]">
@@ -216,10 +264,11 @@ export function ExplainerPage() {
           {p.blocks.map((b) => (
             <Card key={b.id}>
               <CardHeader className="flex flex-row items-center gap-3">
-                {b.icon_url ? <img src={b.icon_url} alt="" className="h-14 w-auto max-w-20 shrink-0 rounded object-contain" /> : b.kind === "item" ? <div className="h-14 w-10 rounded bg-muted" /> : null}
+                {/* icons off for this item (Item layout): no icon slot, it shows its own picture */}
+                {b.wants_icon === false ? null : b.icon_url ? <img src={b.icon_url} alt="" className="h-14 w-auto max-w-20 shrink-0 rounded object-contain" /> : b.kind === "item" ? <div className="h-14 w-10 rounded bg-muted" /> : null}
                 <div className="min-w-0">
                   <CardTitle className="text-base">{b.kind === "item" ? `#${b.number} ${b.name}` : b.name}</CardTitle>
-                  {b.icon_error && <p className="text-xs text-destructive">{b.icon_error}</p>}
+                  {b.icon_error && b.wants_icon !== false && <p className="text-xs text-destructive">{b.icon_error}</p>}
                 </div>
               </CardHeader>
               <CardContent className="grid gap-2 px-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -326,6 +375,7 @@ function ExplainerSteps({ p, busy, job, jobStep, run, onRewrite, onChanged }: {
   const st = p.status
   const items = st.items ?? p.items
   const icons = st.icons ?? 0
+  const wanted = st.icons_wanted ?? items // items that get an icon (none when icons are off)
   const missing = st.images_missing?.length ?? Math.max(0, p.beats - p.pictures)
   const voices = Object.entries(st.voices ?? {})
   const voiceDone = !!st.voice && !!st.voice_current
@@ -343,12 +393,19 @@ function ExplainerSteps({ p, busy, job, jobStep, run, onRewrite, onChanged }: {
       actions: <Button size="sm" variant="outline" disabled={busy} onClick={onRewrite}><Bot /> Rewrite with Claude</Button>,
     },
     {
-      id: "icons", icon: Shapes, title: "Item icons",
-      status: `${Math.min(icons, items)}/${items} icons`,
-      done: items > 0 && icons >= items,
-      body: <p className="text-xs text-muted-foreground">A small picture for each numbered item, used in the list and the shorts.</p>,
-      actions: <Button size="sm" variant={icons >= items ? "outline" : "default"} disabled={busy} onClick={() => run({ steps: ["icons"] }, "Finding item pictures", "icons")}><RefreshCw /> {icons >= items ? "Find again" : "Find icons"}</Button>,
+      id: "layout", icon: LayoutGrid, title: "Item layout",
+      status: layoutSummary(p.layout),
+      done: true, // a choice with a working default, never a blocker
+      body: <ItemLayoutPanel p={p} disabled={busy} onChanged={onChanged} />,
     },
+    // No step asks for icons when they're off: items show their own pictures instead
+    ...(wanted > 0 ? [{
+      id: "icons", icon: Shapes, title: "Item icons",
+      status: `${Math.min(icons, wanted)}/${wanted} icons${wanted < items ? ` (of ${items} items)` : ""}`,
+      done: icons >= wanted,
+      body: <p className="text-xs text-muted-foreground">{wanted < items ? `A small picture for the ${wanted} items you picked. The others show their own picture.` : "A small picture for each numbered item, used in the list and the shorts."}</p>,
+      actions: <Button size="sm" variant={icons >= wanted ? "outline" : "default"} disabled={busy} onClick={() => run({ steps: ["icons"] }, "Finding item pictures", "icons")}><RefreshCw /> {icons >= wanted ? "Find again" : "Find icons"}</Button>,
+    } satisfies FlowStep] : []),
     {
       id: "pictures", icon: Paintbrush, title: "Draw the pictures",
       status: `${p.pictures}/${p.beats} pictures${missing ? ` · ${missing} to draw` : ""}`,

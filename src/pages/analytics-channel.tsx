@@ -1,6 +1,7 @@
 import { useState } from "react"
-import { Link, useParams } from "react-router-dom"
-import { AlertTriangle, ArrowLeft, Clock, Eye, Heart, Link2, MessageCircle, PencilLine, Users } from "lucide-react"
+import { BackButton } from "@/components/layout/back-button"
+import { useParams } from "react-router-dom"
+import { AlertTriangle, Clock, Eye, Heart, Link2, MessageCircle, PencilLine, Users } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -27,7 +28,7 @@ export function ChannelAnalytics({ id, embedded = false }: { id: string; embedde
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        {!embedded && <Button variant="ghost" size="icon" asChild aria-label="Back"><Link to="/analytics"><ArrowLeft /></Link></Button>}
+        {!embedded && <BackButton fallback="/analytics" />}
         {d && !embedded && <ChannelAvatar c={d} size={44} />}
         <div className="min-w-0 flex-1">
           {!embedded && <h1 className="truncate text-2xl font-semibold tracking-tight">{d?.name ?? "Channel"}</h1>}

@@ -1170,6 +1170,9 @@ def analytics_manual(body: ManualStatsIn, db: Session = Depends(get_db)):
 @router.get("/jobs", response_model=list[JobOut])
 def list_jobs(status: str | None = None, limit: int = Query(100, ge=1, le=500), db: Session = Depends(get_db)):
     """Newest first. status: active (queued + running), or one status (failed, done, cancelled...)."""
+    from app.jobs import fail_stale_jobs
+
+    fail_stale_jobs()
     q = select(Job).order_by(Job.created_at.desc()).limit(limit)
     if status == "active":
         q = q.where(Job.status.in_(["queued", "running"]))
@@ -1204,6 +1207,9 @@ def retry_job(job_id: str, db: Session = Depends(get_db)):
 
 @router.get("/jobs/{job_id}", response_model=JobOut)
 def get_job(job_id: str, db: Session = Depends(get_db)):
+    from app.jobs import fail_stale_jobs
+
+    fail_stale_jobs()
     job = db.get(Job, job_id)
     if not job:
         raise HTTPException(404, "Job not found")
@@ -1212,4 +1218,7 @@ def get_job(job_id: str, db: Session = Depends(get_db)):
 
 @router.get("/projects/{project_id}/jobs", response_model=list[JobOut])
 def project_jobs(project_id: str, db: Session = Depends(get_db)):
+    from app.jobs import fail_stale_jobs
+
+    fail_stale_jobs()
     return db.scalars(select(Job).where(Job.project_id == project_id).order_by(Job.created_at.desc()).limit(30)).all()

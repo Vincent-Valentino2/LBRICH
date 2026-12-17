@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import { Outlet, useSearchParams } from "react-router-dom"
+import { Outlet, ScrollRestoration, useSearchParams } from "react-router-dom"
 import { toast } from "sonner"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
@@ -20,6 +20,8 @@ export function AppLayout() {
         <main className="flex-1 p-4 md:p-6">
           <SignInResult />
           <Outlet />
+          {/* Back restores where the page was scrolled to. */}
+          <ScrollRestoration />
         </main>
       </SidebarInset>
     </SidebarProvider>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
-import { Link, useParams } from "react-router-dom"
-import { AlertTriangle, ArrowLeft, CheckCircle2, ExternalLink, Link2, Loader2, Plus, Save, Trash2, Upload } from "lucide-react"
+import { BackButton } from "@/components/layout/back-button"
+import { useParams } from "react-router-dom"
+import { AlertTriangle, CheckCircle2, ExternalLink, Link2, Loader2, Plus, Save, Trash2, Upload } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -77,7 +78,7 @@ export function ChannelManagePage() {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <Button variant="ghost" size="icon" asChild aria-label="Back"><Link to="/channels"><ArrowLeft /></Link></Button>
+        <BackButton fallback="/channels" />
         {d?.avatar && <img src={d.avatar} alt="" referrerPolicy="no-referrer" className="size-12 rounded-full" />}
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-2xl font-semibold tracking-tight">{ch?.name ?? "Channel"}</h1>

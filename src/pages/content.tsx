@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react"
-import { Link, useSearchParams } from "react-router-dom"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
+import { canGoBack } from "@/lib/nav"
 import { ArrowRight, CalendarClock, Clock, FolderOpen, HardDrive, Play, RotateCcw, Search, Send, Smartphone, Trash2, Tv, Video } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -37,6 +38,8 @@ function langOf(c: Content): string {
 
 export function ContentPage() {
   const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
   const status = params.get("status") ?? "all"
   const mood = params.get("mood") ?? "all"
   const openId = params.get("open")
@@ -126,7 +129,15 @@ export function ContentPage() {
     const next = new URLSearchParams(params)
     if (!value || value === "all") next.delete(key)
     else next.set(key, value)
-    setParams(next, { replace: true })
+    // Opening a video from this list marks it, so closing it stays here; filter changes keep that mark.
+    const inPage = key === "open" ? !!value : (location.state as { inPage?: boolean } | null)?.inPage
+    setParams(next, { replace: true, state: inPage ? { inPage: true } : undefined })
+  }
+  /** Close the open video: back to where it was opened from (Planner, Dashboard…), else to this list. */
+  const closeOpen = () => {
+    const openedHere = (location.state as { inPage?: boolean } | null)?.inPage
+    if (!openedHere && canGoBack()) navigate(-1)
+    else set("open", null)
   }
 
   const s = stats.data
@@ -382,7 +393,7 @@ export function ContentPage() {
       <ContentDetail
         item={open}
         channels={channels.data ?? []}
-        onClose={() => set("open", null)}
+        onClose={closeOpen}
         onChanged={(c) => {
           setLocal((l) => ({ ...l, [c.id]: c }))
           stats.refresh()

@@ -54,6 +54,7 @@ class JobOut(BaseModel):
     status: str
     progress: float
     message: str
+    params: dict[str, Any] = {}
     result: dict[str, Any]
     error: str | None
     cancel_requested: bool | None = False

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
+import { BackButton } from "@/components/layout/back-button"
 import { Link, useParams } from "react-router-dom"
-import { ArrowLeft, Clock, Eye, Heart, MessageCircle, Percent, Share2, Timer } from "lucide-react"
+import { Clock, Eye, Heart, MessageCircle, Percent, Share2, Timer } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { TrendChart } from "@/components/charts/trend-chart"
@@ -26,9 +27,7 @@ export function VideoAnalyticsPage() {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-start gap-4">
-        <Button variant="ghost" size="icon" asChild aria-label="Back">
-          <Link to={d?.channel ? `/analytics/channels/${d.channel.id}` : "/analytics"}><ArrowLeft /></Link>
-        </Button>
+        <BackButton fallback={d?.channel ? `/analytics/channels/${d.channel.id}` : "/analytics"} />
         {d?.thumbnail_url && <img src={d.thumbnail_url} alt="" referrerPolicy="no-referrer" className="aspect-video w-32 rounded-lg object-cover sm:w-44" />}
         <div className="min-w-0 flex-1 basis-full space-y-1 sm:basis-0">
           <h1 className="line-clamp-2 text-xl font-semibold tracking-tight">{d?.title ?? "Video"}</h1>

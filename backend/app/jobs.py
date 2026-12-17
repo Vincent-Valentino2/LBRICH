@@ -188,7 +188,8 @@ def _run(job_id: str, fn: Handler) -> None:
         with session_scope() as db:
             job = db.get(Job, job_id)
             assert job
-            job.status, job.message = "cancelled", "Cancelled: what was already finished is kept"
+            if job.status != "failed":  # already marked stuck by fail_stale_jobs: keep that message
+                job.status, job.message = "cancelled", "Cancelled: what was already finished is kept"
     except Exception as exc:  # noqa: BLE001 - surface any failure to the UI
         log.exception("job %s failed", job_id)
         with session_scope() as db:
@@ -199,6 +200,28 @@ def _run(job_id: str, fn: Handler) -> None:
             job.message = str(exc)[:500]
     finally:
         _current.job_id = None
+
+
+STALE_S = 20 * 60  # a Flow (browser) job with no progress update for this long is treated as stuck
+
+
+def fail_stale_jobs() -> None:
+    """A browser job that stopped reporting progress is marked failed (with Retry) instead of showing
+    "running" forever. Flow's own watchdog normally stops it sooner; this catches a hung browser call.
+    Cancel is requested too, so if the thread ever wakes up it stops instead of carrying on."""
+    from datetime import datetime, timedelta, timezone
+
+    cutoff = datetime.now(timezone.utc) - timedelta(seconds=STALE_S)
+    try:
+        with session_scope() as db:
+            for job in db.query(Job).filter(Job.queue == "browser", Job.status == "running"):
+                seen = job.updated_at if job.updated_at.tzinfo else job.updated_at.replace(tzinfo=timezone.utc)
+                if seen < cutoff:
+                    job.status, job.cancel_requested = "failed", True
+                    job.message = (f"Stopped: no progress for {STALE_S // 60} minutes (Flow may be stuck). "
+                                   "The pictures already made are kept: press Retry to continue from where it stopped.")
+    except Exception:  # noqa: BLE001 - never break a job listing over this
+        log.warning("couldn't check for stuck jobs", exc_info=True)
 
 
 def recover_interrupted() -> None:

@@ -39,6 +39,8 @@ export interface Job {
   status: "queued" | "running" | "done" | "failed" | "cancelled"
   progress: number
   message: string
+  /** What the job was started with (e.g. an Explainer build's steps). */
+  params?: Record<string, unknown>
   result: Record<string, unknown>
   error: string | null
   queue?: string
@@ -517,6 +519,8 @@ export interface ExplainerStatus {
   ready?: boolean
   items?: number
   icons?: number
+  /** Items that get an icon (fewer than all when icons are off or only for some). */
+  icons_wanted?: number
   images?: number
   images_missing?: string[]
   voice?: boolean
@@ -557,12 +561,26 @@ export interface ExplainerProject extends ExplainerSummary {
   flow_model: string
   intro?: { on: boolean; words: number; can_restore: boolean }
   shorts?: { items: number; picked: number; every: boolean; can_restore: boolean }
+  layout?: ExplainerLayout
   voices?: Record<string, { voice: string; rate: string; pitch: string }>
   voice_custom?: boolean
   content_ids: Record<string, string>
   style: string
   outputs: Record<string, { kind: string; file: string; url: string | null; created: string; draft: boolean; block: string | null; seconds: number | null; lang: string | null }>
-  blocks: { id: string; kind: string; name: string; number: number; icon_url: string | null; icon_error: string | null; beats: ExplainerBeat[] }[]
+  blocks: { id: string; kind: string; name: string; number: number; wants_icon?: boolean; icon_url: string | null; icon_error: string | null; beats: ExplainerBeat[] }[]
+}
+
+/** How an Explainer's items come on screen, and which get icons. */
+export interface ExplainerLayout {
+  item_layout: "zoom" | "grouped"
+  group_style: "grid" | "list"
+  item_icons: "all" | "none" | "some"
+  icon_items: string[]
+  items: number
+  /** Items on one grouped page. */
+  page: number
+  /** A big list: the app suggests grouped with icons off. */
+  suggest_grouped: boolean
 }
 
 export interface LabStyle { id: string; name: string; prompt: string }
@@ -752,6 +770,8 @@ export const api = {
     req<Record<string, { voice: string; rate: string; pitch: string }>>("PUT", `/api/explainers/channels/${channelId}/voice`, body),
   setExplainerShorts: (id: string, every: boolean) =>
     req<{ items: number; picked: number; every: boolean; can_restore: boolean }>("PUT", `/api/explainers/${id}/shorts`, { every }),
+  setExplainerLayout: (id: string, body: Partial<Pick<ExplainerLayout, "item_layout" | "group_style" | "item_icons" | "icon_items">>) =>
+    req<ExplainerLayout>("PUT", `/api/explainers/${id}/layout`, body),
   setExplainerIntro: (id: string, on: boolean) =>
     req<{ on: boolean; words: number; can_restore: boolean }>("PUT", `/api/explainers/${id}/intro`, { on }),
   explainerPictureStyles: () => req<PictureStyle[]>("GET", "/api/explainers/picture-styles"),

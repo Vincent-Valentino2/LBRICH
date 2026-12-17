@@ -140,6 +140,8 @@ export function packPrompt(f: { title: string; genre: string; pov: string; film?
 Story: ${f.title}${f.film ? `\nSource film: ${f.film} (retell it in original words; never quote or translate its dialogue)` : ""}
 Genre: ${genre}
 Point of view: ${f.pov || "one main character"} — we only see what they see or are told.
+Narration: FIRST PERSON, told by ${f.pov || "that character"} as "I", from the first line to the last.
+${POV_RULES}
 ${f.logline ? `Logline: ${f.logline}\n` : ""}Length: about ${f.minutes ?? 9} minutes of narration (about ${Math.round((f.minutes ?? 9) * 140)} words).
 
 Shape:
@@ -150,7 +152,7 @@ Shape:
   "voice": { "engine": "edge", "id": "en-US-AndrewNeural", "rate": "-10%", "pitch": "+0Hz" },
   "look": { "aspect": "16:9", "letterbox": "2.39", "grade": "cold-green" | "warm" | "none", "grain": 0.3,
             "style": "one line of visual style added to every picture" },
-  "bible": { "logline": "…", "pov_rule": "…" },
+  "bible": { "logline": "…", "pov_rule": "Told by … in the first person (\"I\") from start to finish. …" },
   "cast": [ { "id": "takabe", "ref": "REF-TAKABE", "name": "Takabe", "role": "…",
               "design": "an ORIGINAL look: age, face, hair, clothes, posture (never an actor's likeness)" } ],
   "locations": [ { "id": "hotel", "desc": "…", "ambience": one of BEDS or null } ],
@@ -177,8 +179,17 @@ Shape:
 BEDS: footsteps-corridor, rain-window, office-hum, fridge-hum, room-tone-low, waves-far, hospital-hum, drip-wind, diner-murmur, clock-room, washer-spin-empty, film-projector, phonograph-crackle, drone-low, flame-breath, cutlery
 HITS: lighter-click, lid-close, phone-ring-far, chair-scrape, punch-muffled, water-spill, drone-rise, stinger-hit, gunshot-room, tinnitus, knife-lift
 
-Rules: 3-4 shots per scene, 5-8 s each; violence implied, never shown; narration in present tense, short sentences, room for silence.`
+Rules: 3-4 shots per scene, 5-8 s each; violence implied, never shown; narration in present tense, short sentences, room for silence.
+Before you answer, read every "say" line again: any line that calls the narrator by name or "he"/"she" gets rewritten as "I".`
 }
+
+/** How a POV narration must sound; part of every pack prompt. */
+export const POV_RULES = `First-person rules for every "say" line:
+- The narrator is "I" / "me" / "my" in every scene, the cold open and the outro included. Never switch to third person.
+- Never call the narrator by name and never describe them from outside ("he walks in", "her hands shake" → "I walk in", "my hands shake"). Other characters may say the narrator's name in quoted speech.
+- Tell it from inside: what I see, hear, smell and feel, and what I think in the moment. Inner thoughts, not a summary of events.
+- I only know what I see or am told. No scenes I'm not in, no other people's thoughts.
+- Short lines that build tension. Leave room for silence.`
 
 /** "s03-02" -> "Scene 3 (The hotel), shot 2"; "REF-OH" -> "Oh Dae-su"; for to-do lists people read. */
 export function friendlyWhere(

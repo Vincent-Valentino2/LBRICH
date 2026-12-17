@@ -149,6 +149,7 @@ def round_icons(st: pstore.ProjectStore, ch: pconfig.Channel, *, force: bool = F
     items = [b for b in blocks(p.manifest) if b.item]
     color = {b.id: ICON_COLORS[n % len(ICON_COLORS)] for n, b in enumerate(items)}
     todo = [b for b in items if (only is None or b.id in only)
+            and (only is not None or p.wants_icon(b.id))  # icons off for an item: draw none for it
             and (force or only is not None or not picons.icon_path(st, p, b.id))]
     out: dict[str, str] = {}
     if not todo:
@@ -396,3 +397,35 @@ def set_shorts_every(st: pstore.ProjectStore, every: bool) -> dict[str, Any]:
     if not every and backup.exists():
         backup.unlink()
     return shorts_state(st)
+
+
+# ---- item layout (zoom one by one, or grouped pages) and per-item icons ------------------------
+def layout_state(st: pstore.ProjectStore) -> dict[str, Any]:
+    from paintx.schema import GROUP_PAGE, LARGE_LIST
+
+    p = st.load()
+    n = len(p.manifest.items)
+    return {"item_layout": p.item_layout, "group_style": p.group_style, "item_icons": p.item_icons,
+            "icon_items": [b for b in p.icon_items], "items": n, "page": GROUP_PAGE[p.group_style],
+            # a big list fights the zoom-in-on-every-icon format: suggest grouped with icons off (never forced)
+            "suggest_grouped": n >= LARGE_LIST and (p.item_layout != "grouped" or p.item_icons == "all")}
+
+
+def set_layout(st: pstore.ProjectStore, **changes: Any) -> dict[str, Any]:
+    """Change how items come on screen and which get icons. Pictures, icons and the voice are all kept."""
+    from paintx.schema import Project
+
+    item_ids = {b.id for b in blocks(st.load().manifest) if b.item}
+
+    def change(p) -> None:
+        d = p.model_dump()
+        for k, v in changes.items():
+            if v is not None:
+                d[k] = [i for i in v if i in item_ids] if k == "icon_items" else v
+        q = Project.model_validate(d)  # validates the choices
+        for k in ("item_layout", "group_style", "item_icons", "icon_items"):
+            setattr(p, k, getattr(q, k))
+
+    st.update(change)
+    return layout_state(st)
+

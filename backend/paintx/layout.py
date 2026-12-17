@@ -13,7 +13,7 @@ import math
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Union
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -103,10 +103,59 @@ def contain(img: Image.Image, box: int) -> Image.Image:
     return img.resize((max(1, round(img.width * s)), max(1, round(img.height * s))), Image.LANCZOS)
 
 
-def icon_card(path: Optional[Path], box: int, radius: int, outline: int, label_for_missing: str = "") -> Image.Image:
+Visual = Union[Path, Image.Image, None]  # an item's icon file, or a picture already prepared for it
+
+
+def open_visual(src: Visual) -> Optional[Image.Image]:
+    if isinstance(src, Image.Image):
+        return src.convert("RGBA")
+    if src and src.exists():
+        return Image.open(src).convert("RGBA")
+    return None
+
+
+def square(img: Image.Image) -> Image.Image:
+    """The middle square of a picture (a scene shown where an icon would be)."""
+    s = min(img.width, img.height)
+    x, y = (img.width - s) // 2, (img.height - s) // 2
+    return img.crop((x, y, x + s, y + s))
+
+
+def disc(img: Image.Image, size: int = 640, ring: str = "#111111") -> Image.Image:
+    """A picture cut to a circle with a black ring, like the round icons LBRich draws."""
+    sq = square(img.convert("RGBA")).resize((size, size), Image.LANCZOS)
+    flat = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+    flat.alpha_composite(sq)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.paste(flat, (0, 0), mask)
+    w = round(size * 0.035)
+    ImageDraw.Draw(out).ellipse((w // 2, w // 2, size - 1 - w // 2, size - 1 - w // 2), outline=ring, width=w)
+    return out
+
+
+def name_tile(name: str, lc, size: int = 640, round_: bool = False) -> Image.Image:
+    """An item with no picture: its name, big, on a white tile (a disc for the round look)."""
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    w = max(3, round(size * 0.035))
+    if round_:
+        d.ellipse((w // 2, w // 2, size - 1 - w // 2, size - 1 - w // 2), fill=(255, 255, 255, 255),
+                  outline=(17, 17, 17, 255), width=w)
+    else:
+        d.rounded_rectangle((0, 0, size - 1, size - 1), radius=round(size * 0.08), fill=(255, 255, 255, 255))
+    t = text_img(name, lc.header_font if round_ else lc.title_font, round(size * 0.2), lc.label_color,
+                 round(size * (0.7 if round_ else 0.86)), min_size=max(8, size // 24), max_lines=3)
+    img.alpha_composite(t, ((size - t.width) // 2, (size - t.height) // 2))
+    return img
+
+
+def icon_card(path: Visual, box: int, radius: int, outline: int, label_for_missing: str = "") -> Image.Image:
     """The icon fitted in a box, rounded corners and a black frame. A grey card if missing."""
-    if path and path.exists():
-        img = contain(Image.open(path).convert("RGBA"), box - 2 * outline)
+    src = open_visual(path)
+    if src is not None:
+        img = contain(src, box - 2 * outline)
     else:
         img = Image.new("RGBA", (box - 2 * outline, box - 2 * outline), (215, 218, 224, 255))
         d = ImageDraw.Draw(img)
@@ -129,12 +178,13 @@ def icon_card(path: Optional[Path], box: int, radius: int, outline: int, label_f
     return card
 
 
-def circle_cell(path: Optional[Path], box: int, label: str, lc, with_label: bool) -> Image.Image:
+def circle_cell(path: Visual, box: int, label: str, lc, with_label: bool) -> Image.Image:
     """A round icon (already a coloured circle, made by LBRich) in a square cell, its name under it."""
     img = Image.new("RGBA", (box, box), (0, 0, 0, 0))
     d = box * (0.66 if with_label else 0.92)
-    if path and path.exists():
-        ic = contain(Image.open(path).convert("RGBA"), round(d))
+    src = open_visual(path)
+    if src is not None:
+        ic = contain(src, round(d))
     else:
         ic = Image.new("RGBA", (round(d), round(d)), (0, 0, 0, 0))
         ImageDraw.Draw(ic).ellipse((0, 0, ic.width - 1, ic.height - 1), fill=(215, 218, 224, 255),
@@ -236,15 +286,15 @@ def caption_img(words: list[str], active: int, cc, size: int, max_w: int) -> Ima
     return img
 
 
-def mini_title(poster: Optional[Path], name: str, h: int) -> Image.Image:
+def mini_title(poster: Visual, name: str, h: int) -> Image.Image:
     """A white rounded chip with a black outline: the item's poster, then its name. `h` is its height."""
     ink = (17, 17, 17, 255)
     pad, ol = round(h * 0.1), max(2, h // 28)
     f = font("Inter-Bold.otf", round(h * 0.34))
     ph = h - 2 * pad
     pim = None
-    if poster and poster.exists():
-        im = Image.open(poster).convert("RGBA")
+    im = open_visual(poster)
+    if im is not None:
         pw = max(1, round(im.width * ph / im.height))
         im = im.resize((pw, ph), Image.LANCZOS)
         m = Image.new("L", (pw, ph), 0)

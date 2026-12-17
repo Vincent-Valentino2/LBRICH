@@ -326,6 +326,7 @@ def get_project(pid: str, db: Session = Depends(get_db)):
     data["voice_custom"] = bool(((row.visual or {}).get("explainer") or {}).get("_voice")) if row else False
     data["intro"] = ex.intro_state(st)
     data["shorts"] = ex.shorts_state(st)
+    data["layout"] = ex.layout_state(st)
     blocks_out = []
     for b in ex.blocks(p.manifest):
         icon = p.icons.get(b.id)
@@ -341,6 +342,7 @@ def get_project(pid: str, db: Session = Depends(get_db)):
                 "error": slot.error if slot else None,
             })
         blocks_out.append({"id": b.id, "kind": b.kind, "name": b.name, "number": b.number,
+                           "wants_icon": bool(b.item) and p.wants_icon(b.id),
                            "icon_url": _url(st, icon.file) if icon and icon.file else None,
                            "icon_error": icon.error if icon else None, "beats": beats})
     data["blocks"] = blocks_out
@@ -371,6 +373,26 @@ def put_shorts(pid: str, body: ShortsIn):
         return ex.set_shorts_every(ex.store(pid), body.every)
     except FileNotFoundError as e:
         raise HTTPException(404, str(e)) from e
+
+
+class LayoutIn(BaseModel):
+    item_layout: str | None = None  # zoom | grouped
+    group_style: str | None = None  # grid | list
+    item_icons: str | None = None  # all | none | some
+    icon_items: list[str] | None = None  # with "some": the items that get an icon
+
+
+@router.put("/{pid}/layout")
+def put_layout(pid: str, body: LayoutIn):
+    """How items come on screen (one by one, or grouped in pages) and which items get icons."""
+    from pydantic import ValidationError
+
+    try:
+        return ex.set_layout(ex.store(pid), **body.model_dump())
+    except FileNotFoundError as e:
+        raise HTTPException(404, str(e)) from e
+    except ValidationError as e:
+        raise HTTPException(422, "; ".join(x["msg"] for x in e.errors())) from e
 
 
 class IntroIn(BaseModel):

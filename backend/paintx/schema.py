@@ -27,6 +27,11 @@ LANGS = ("en", "id")
 LANG_NAMES = {"en": "English", "id": "Indonesian"}
 CAMERAS = ("auto", "none", "zoom_in", "zoom_out", "pan_left", "pan_right", "shake")
 ICON_SOURCES = ("web", "wiki", "fandom", "tmdb", "openverse")
+ITEM_LAYOUTS = ("zoom", "grouped")
+GROUP_STYLES = ("grid", "list")
+ITEM_ICONS = ("all", "none", "some")
+GROUP_PAGE = {"grid": 12, "list": 10}  # items on one page of the grouped layout
+LARGE_LIST = 40  # from this many items, the app suggests grouped with icons off
 
 
 def _clean(v: Optional[str]) -> Optional[str]:
@@ -405,6 +410,43 @@ class Project(BaseModel):
     thumb_style: Optional[str] = None  # a thumbs.STYLES key; None = the channel's default
     thumb_words: dict[str, str] = Field(default_factory=dict)  # "<template>:<lang>" -> its words on this video
     thumb_films: list[str] = Field(default_factory=list)  # item ids the templates feature, in order (empty = automatic)
+    # How items come on screen. "zoom": one by one, each with its own title card (zooming into its icon);
+    # "grouped": pages of items (a grid or a list) with the current one lit, no zoom. Big lists suit grouped.
+    item_layout: str = "zoom"
+    group_style: str = "grid"  # grouped only: "grid" (pictures and names) or "list" (numbered names)
+    # Per-item icons. "all": every item has one (as before); "none": no icons, an item shows its own first
+    # picture, or just its name; "some": only the items in icon_items (e.g. the starters and legendaries).
+    item_icons: str = "all"
+    icon_items: list[str] = Field(default_factory=list)
+
+    @field_validator("item_layout")
+    @classmethod
+    def _layout(cls, v: str) -> str:
+        if v not in ITEM_LAYOUTS:
+            raise ValueError(f"item_layout must be one of {', '.join(ITEM_LAYOUTS)}")
+        return v
+
+    @field_validator("group_style")
+    @classmethod
+    def _gstyle(cls, v: str) -> str:
+        if v not in GROUP_STYLES:
+            raise ValueError(f"group_style must be one of {', '.join(GROUP_STYLES)}")
+        return v
+
+    @field_validator("item_icons")
+    @classmethod
+    def _icons(cls, v: str) -> str:
+        if v not in ITEM_ICONS:
+            raise ValueError(f"item_icons must be one of {', '.join(ITEM_ICONS)}")
+        return v
+
+    def wants_icon(self, bid: str) -> bool:
+        """Does this item get its own icon (searched or drawn)?"""
+        return self.item_icons == "all" or (self.item_icons == "some" and bid in self.icon_items)
+
+    @property
+    def grouped(self) -> bool:
+        return self.item_layout == "grouped"
 
     @field_validator("languages")
     @classmethod

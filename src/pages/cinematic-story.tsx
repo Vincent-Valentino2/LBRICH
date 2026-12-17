@@ -252,7 +252,7 @@ function Steps({ s, busy, job, jobStep, onWrite, draw, clips, cut, finalEdit }: 
           {framesLeft > 0 && <FlowConnect className="max-w-2xl" why="Drawing uses your Google Flow account." />}
         </div>
       ),
-      actions: framesLeft > 0 && <Button size="sm" disabled={busy} onClick={() => draw(null, true, `${framesLeft} pictures`)}><Sparkles /> Draw {framesLeft} picture{framesLeft === 1 ? "" : "s"}</Button>,
+      actions: framesLeft > 0 && <Button size="sm" disabled={busy} onClick={() => draw(frames.filter((p) => !p.url).map((p) => p.key), true, `${framesLeft} pictures`)}><Sparkles /> Draw {framesLeft} picture{framesLeft === 1 ? "" : "s"}</Button>,
     },
     {
       id: "clips", icon: Clapperboard, title: "Bring them to life",

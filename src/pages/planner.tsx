@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useNavigate, useSearchParams } from "react-router-dom"
 import { CalendarPlus, Check, ChevronLeft, ChevronRight, GripVertical, Lightbulb, Plus, Smartphone, Trash2, Tv } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
@@ -43,7 +43,18 @@ export function PlannerPage() {
   const content = useApi(() => api.content(), [])
   const ideas = useApi(() => api.ideas(), [])
   const channels = useApi(() => api.channels(), [])
-  const [cursor, setCursor] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1) })
+  // The month shown lives in the URL (?month=2026-12), so Back from a video returns to the same month.
+  const [params, setParams] = useSearchParams()
+  const cursor = useMemo(() => {
+    const m = /^(\d{4})-(\d{2})$/.exec(params.get("month") ?? "")
+    const d = new Date()
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, 1) : new Date(d.getFullYear(), d.getMonth(), 1)
+  }, [params])
+  const setCursor = (d: Date) => {
+    const next = new URLSearchParams(params)
+    next.set("month", `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`)
+    setParams(next, { replace: true })
+  }
   const [drag, setDrag] = useState<Drag | null>(null)
   const [over, setOver] = useState<string | null>(null)
   const [scheduling, setScheduling] = useState<Content | null>(null)

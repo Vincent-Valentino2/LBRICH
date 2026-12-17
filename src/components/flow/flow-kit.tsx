@@ -4,9 +4,8 @@
  * only the colour (the format's gradient) changes.
  */
 import { useState } from "react"
-import { Link } from "react-router-dom"
-import { ArrowLeft, Check, ChevronDown, Loader2, Lock } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Check, ChevronDown, Loader2, Lock } from "lucide-react"
+import { BackButton } from "@/components/layout/back-button"
 import { Progress } from "@/components/ui/progress"
 import { nicheById } from "@/lib/presets"
 import { cn } from "@/lib/utils"
@@ -16,6 +15,7 @@ export function FlowHeader({ format, title, meta, back, actions, tabs }: {
   format: string
   title: React.ReactNode
   meta?: React.ReactNode
+  /** Where Back goes when there is no earlier page to return to (a direct link). */
   back?: string
   actions?: React.ReactNode
   tabs?: { value: string; onChange: (v: string) => void; items: { id: string; label: string; icon?: typeof Check; dot?: boolean }[] }
@@ -25,7 +25,7 @@ export function FlowHeader({ format, title, meta, back, actions, tabs }: {
     <div className="mb-5 overflow-hidden rounded-2xl border bg-card">
       <div className={cn("h-1.5 bg-gradient-to-r", N.gradient)} />
       <div className="flex flex-wrap items-center gap-3 p-4">
-        {back && <Button variant="ghost" size="icon" asChild aria-label="Back"><Link to={back}><ArrowLeft /></Link></Button>}
+        {back && <BackButton fallback={back} />}
         <div className={cn("flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm", N.gradient)}>
           <N.icon className="size-5" />
         </div>

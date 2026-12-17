@@ -1,4 +1,5 @@
-import { NavLink, useLocation } from "react-router-dom"
+import { NavLink } from "react-router-dom"
+import { useActiveSection } from "@/lib/nav"
 import {
   CalendarDays,
   Clapperboard,
@@ -29,27 +30,26 @@ import { Button } from "@/components/ui/button"
 
 const NAV = [
   { to: "/", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/videos", label: "Projects", icon: Clapperboard, also: ["/explainers", "/cinematic"] },
+  { to: "/videos", label: "Projects", icon: Clapperboard },
   { to: "/content", label: "Finished videos", icon: LibraryBig },
   { to: "/planner", label: "Planner", icon: CalendarDays },
-  { to: "/channels", label: "Brands", icon: RadioTower, also: ["/analytics", "/brands"] },
-] as { to: string; label: string; icon: typeof Layers; also?: string[] }[]
+  { to: "/channels", label: "Brands", icon: RadioTower },
+] as { to: string; label: string; icon: typeof Layers }[]
 
 /** Setup: how pictures look. */
 const SETUP = [
   { to: "/styles", label: "Image styles", icon: Palette },
   { to: "/jobs", label: "Jobs", icon: ListChecks },
-] as { to: string; label: string; icon: typeof Layers; also?: string[] }[]
+] as { to: string; label: string; icon: typeof Layers }[]
 
 export function AppSidebar() {
-  const { pathname } = useLocation()
-
-  const isActive = (to: string, also: string[] = []) =>
-    to === "/" ? pathname === "/" : [to, ...also].some((p) => pathname.startsWith(p))
+  // The section the user is in: a detail page opened from Planner keeps Planner lit (see lib/nav).
+  const section = useActiveSection()
+  const isActive = (to: string) => section === to
 
   const navItem = (item: (typeof NAV)[number]) => (
     <SidebarMenuItem key={item.to}>
-      <SidebarMenuButton asChild tooltip={item.label} isActive={isActive(item.to, item.also)}>
+      <SidebarMenuButton asChild tooltip={item.label} isActive={isActive(item.to)}>
         <NavLink to={item.to}>
           <item.icon />
           <span>{item.label}</span>
@@ -95,7 +95,7 @@ export function AppSidebar() {
                 <SidebarMenuButton
                   asChild
                   tooltip="New video"
-                  isActive={isActive("/create", ["/formats"])}
+                  isActive={isActive("/create")}
                   className="border-2 border-dashed border-primary text-primary hover:text-primary"
                 >
                   <NavLink to="/create">

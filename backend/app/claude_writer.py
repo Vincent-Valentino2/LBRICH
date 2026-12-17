@@ -412,6 +412,22 @@ def _import(d: dict[str, Any], text: str) -> dict[str, Any]:
             "count": len(res)}
 
 
+def _check_first_person(text: str) -> None:
+    """A Cinematic story is narrated as "I" from start to finish: send slips back to Claude to fix."""
+    from app import cinematic as cin
+
+    try:
+        story = json.loads(text)
+    except json.JSONDecodeError:
+        return  # the importer reports bad JSON itself
+    if not isinstance(story, dict):
+        return
+    slips = cin.pov_problems(story)
+    if slips:
+        raise WriterError("the narration must stay in first person (\"I\") the whole way through. Rewrite these: "
+                          + "; ".join(f"{x['where']}: {x['what']}" for x in slips[:12]))
+
+
 # ---------------- jobs ----------------
 def _failed(did: str, e: BaseException) -> None:
     d = load(did)
@@ -477,6 +493,8 @@ def write_job(ctx: JobContext, params: dict[str, Any]) -> dict[str, Any]:
             text = res.get("result") or ""
             try:
                 ctx.progress(85, "Checking the script and importing it…")
+                if d["format"] == "cinematic" and attempt < 2:
+                    _check_first_person(extract_json(text))
                 out = _import(d, extract_json(text))
                 d = load(d["id"])
                 d.update(status="done", project_id=out["id"], result=out, session_id=session)
